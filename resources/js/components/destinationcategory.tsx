@@ -30,7 +30,7 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
                 <img src={image} alt={title} className="h-48 w-full object-cover" />
                 <div className="p-4 text-left">
                     <h3 className="mb-5 text-xl font-semibold">{title}</h3>
-                    <Link href={href} className="hover:cursor-alias">
+                    <Link href={href} className="cursor-pointer">
                         <Button
                             className="mb-[2px] border-1 border-black bg-gray-100 px-4 font-bold hover:cursor-auto text-black transition-colors hover:bg-black hover:text-[#f3f4f6]"
                             style={{ borderRadius: '0.8rem' }}
