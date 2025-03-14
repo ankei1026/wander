@@ -3,7 +3,7 @@ import React from "react";
 const LandingFooter: React.FC = () => {
     return (
         <section
-            className="bg-white"
+            className="bg-white pb-10"
         >
             <div className="px-24 py-10 text-center border-b border-black-100 mb-20">
                 <p className="text-center italic">

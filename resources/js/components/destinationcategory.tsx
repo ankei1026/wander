@@ -32,7 +32,7 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
                     <h3 className="mb-5 text-xl font-semibold">{title}</h3>
                     <Link href={href} className="hover:cursor-alias">
                         <Button
-                            className="mb-[2px] border-1 border-black bg-[#f3f4f6] px-4 font-bold hover:cursor-auto text-black transition-colors hover:bg-black hover:text-[#f3f4f6]"
+                            className="mb-[2px] border-1 border-black bg-gray-100 px-4 font-bold hover:cursor-auto text-black transition-colors hover:bg-black hover:text-[#f3f4f6]"
                             style={{ borderRadius: '0.8rem' }}
                         >
                             Discover Destinations
@@ -51,7 +51,7 @@ const DestinationCategoryContainer: React.FC = () => {
             title: "Choose your Destination based on your heart's desire!",
             description: 'Traveling to Surigao del Sur offers a lot of destinations, it is for you to discover.',
             isUnique: true,
-            href: '/destinations/all',
+            href: '/destinations',
         },
         {
             image: '/assets/images/Enchanted-River.jpg',

@@ -5,31 +5,52 @@ import {
     AccordionTrigger,
   } from "@/components/ui/accordion"
 
-  export function AccordionDemo() {
-    return (
-      <Accordion type="single" collapsible className="w-full">
-        <AccordionItem value="item-1">
-          <AccordionTrigger>Is it accessible?</AccordionTrigger>
-          <AccordionContent>
-            Yes. It adheres to the WAI-ARIA design pattern.
-          </AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="item-2">
-          <AccordionTrigger>Is it styled?</AccordionTrigger>
-          <AccordionContent>
-            Yes. It comes with default styles that matches the other
-            components&apos; aesthetic.
-          </AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="item-3">
-          <AccordionTrigger>Is it animated?</AccordionTrigger>
-          <AccordionContent>
-            Yes. It&apos;s animated by default, but you can disable it if you
-            prefer.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    )
-  }
+const FaqsData = [
+  {
+    question: "Are they any rules or restrictions when visiting tourist spots?",
+    answer: "Environmental Rules – No littering, picking plants/corals, or disturbing wildlife."
+  },
+  {
+    question: "What is the best time to visit Surigao Del Sur?",
+    answer: "Summer Time it falls in the month of April & May."
+  },
+  {
+    question: "What are the top tourist destinations in Surigao Del Sur?",
+    answer: "Enchanted River (Hinatuan), Tinuy-an Falls (Bislig City), Britania Group of Islands (San Agustin), Laswitan Lagoon (Cortes), Lanuza Surfing Spot (Lanuza), Cagwait White Beach (Cagwait), Magkawas Falls (Lanuza), Blue Lagoon (Cantilan), Ayoke Island (Cantilan), Turtle Island (Barobo)."
+  },
+  {
+    question: "What emergency number should I know in Surigao Del Sur?",
+    answer: "211-3947 (Province of Tourism Office) and (Provincial Disaster Risk Reduction and Management Office (PDRRMO): (+63) 86-826-5065)."
+  },
+  {
+    question: "Are there areas that tourist should avoid for safety reasons?",
+    answer: "Remote or Isolated Areas – Some remote mountains, forests, and far-flung coastal villages may have limited police presence and weak mobile signals."
+  },
+  {
+    question: "What are the main languages spoken in Surigao Del Sur?",
+    answer: "Logical Dialect - Cantilanon (waya-waya), Tandaganon, Kamayo."
+  },
+  {
+    question: "Are people in Surigao Del Sur friendly to tourists?",
+    answer: "Yes! People in Surigao del Sur are known for their warmth and hospitality toward tourists. Locals are generally welcoming, helpful, and take pride in sharing their province’s beauty."
+  },
+  {
+    question: "What are the must-try local dishes in Surigao Del Sur?",
+    answer: "Seafoods."
+  },
+];
 
-  export default AccordionDemo;
+export function AccordionDemo() {
+  return (
+    <Accordion type="single" collapsible className="w-full">
+      {FaqsData.map((faq, index) => (
+        <AccordionItem key={index} value={`item-${index + 1}`}>
+          <AccordionTrigger className="text-lg"><strong>{faq.question}</strong></AccordionTrigger>
+          <AccordionContent>{faq.answer}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  )
+}
+
+export default AccordionDemo;

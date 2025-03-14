@@ -8,6 +8,14 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+Route::get('destinations', function() {
+    return Inertia::render('Destinations/Index');
+});
+
+Route::get('maps', function() {
+    return Inertia::render('Maps/Index');
+});
+
 Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
