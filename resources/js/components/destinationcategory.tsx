@@ -14,7 +14,7 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
     <div className="font-montserrat m-2 mx-auto h-80 w-full flex-shrink-0 overflow-hidden border border-black sm:w-80">
         {isUnique ? (
             <div className="flex h-full flex-col justify-start p-4 text-left">
-                <h3 className="mb-2 text-xl font-semibold">{title}</h3>
+                <h3 className="mb-[14px] text-xl font-semibold">{title}</h3>
                 <p className="mb-20">{description}</p>
                 <Link href={href} className="hover:cursor-alias">
                     <Button
@@ -49,7 +49,7 @@ const DestinationCategoryContainer: React.FC = () => {
         {
             image: '',
             title: "Choose your Destination based on your heart's desire!",
-            description: 'Traveling to Surigao del Sur offers a lot of destinations it is for you to discover.',
+            description: 'Traveling to Surigao del Sur offers a lot of destinations, it is for you to discover.',
             isUnique: true,
             href: '/destinations/all',
         },
