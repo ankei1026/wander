@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
-import LandingNavbar from "../../../Components/LandingNavbar";
+import React from "react";
+import LandingNavbar from "@/components/own-navbar";
 import { Head, Link } from "@inertiajs/react";
-import SpotsMap from "../../../components/spotsmap";
+import { Button } from "@/components/ui/button";
+import SpotsMap from "@/components/SpotsMap";
 import { FaHeart, FaStar } from "react-icons/fa";
-import SignInDialog from "../../../Components/SignInDialog";
 import axios from "axios";
-import AlertComponent from "../../../Components/Alert";
-import CommentSection from "../../../Components/CommentSection";
 
 interface User {
     id: number;
@@ -199,24 +198,6 @@ export default function Index({ auth }: { auth: Auth }) {
                         center={center}
                     />
                 </div>
-                {isSignInDialogOpen && (
-                    <SignInDialog
-                        isOpen={isSignInDialogOpen}
-                        onClose={() => setIsSignInDialogOpen(false)}
-                    />
-                )}
-                {alert && (
-                    <AlertComponent
-                        title={alert.title}
-                        description={alert.description}
-                    />
-                )}
-            </div>
-            <div className="px-24 sm:px-3 md:px-24 xl:px-[13.2rem]">
-                {/* add input here that user can comment */}
-                {auth?.user?.id !== undefined && (
-                    <CommentSection userId={0} token={""} />
-                )}
             </div>
         </>
     );

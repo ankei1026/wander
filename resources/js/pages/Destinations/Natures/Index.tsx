@@ -10,7 +10,7 @@ interface DestinationCategoryProps {
 }
 
 const DestinationNatures: React.FC<DestinationCategoryProps> = ({ image, title, href }) => (
-    <div className="font-montserrat mx-auto h-80 w-full flex-shrink-0 overflow-hidden border border-black sm:w-80">
+    <div className="mx-auto h-80 w-full flex-shrink-0 overflow-hidden border border-black sm:w-80">
         <div className="flex h-full flex-col justify-between">
             <img src={image} alt={title} className="h-48 w-full object-cover" />
             <div className="p-4 text-left">
@@ -47,11 +47,11 @@ const DestinationCardContainer: React.FC = () => {
             title: 'Lodestone Shores Resort',
             href: '/destinations/natures/lodestone',
         },
-        {
-            image: '/assets/images/Rock Island Resort.jpg',
-            title: 'Rock Island Resort',
-            href: '/destinations/natures/rock-island-resort',
-        },
+        // {
+        //     image: '/assets/images/Rock Island Resort.jpg',
+        //     title: 'Rock Island Resort',
+        //     href: '/destinations/natures/rock-island-resort',
+        // },
         // {
         //     image: "/assets/images/Butuan.webp",
         //     title: "Lubcon Falls",
@@ -145,7 +145,7 @@ const DestinationCardContainer: React.FC = () => {
     ];
 
     return (
-        <div className="px-4 py-8 text-center" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+        <div className="px-4 py-8 text-center">
             <div className="flex justify-center">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-1 lg:grid-cols-3">
                     {DestinationCardItems.map((item, index) => (
@@ -162,9 +162,9 @@ const DestinationCardContainer: React.FC = () => {
 export default function Index() {
     return (
         <>
-            <Head title="Destinations" />
+            <Head title="Hi" />
             <LandingNavbar />
-            <div className="px-24 pt-24 pb-8 md:px-6 xl:px-[13.2rem]" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+            <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem] border-1 border-black">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home
@@ -179,7 +179,7 @@ export default function Index() {
                     </Link>
                 </div>
             </div>
-            <div style={{ fontFamily: 'Montserrat, sans-serif' }}>
+            <div>
                 <div className="flex items-center justify-center">
                     <h1 className="text-lg font-bold md:text-2xl lg:text-2xl">Natures Destinations</h1>
                 </div>

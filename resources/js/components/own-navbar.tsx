@@ -76,8 +76,8 @@ export default function Navbar() {
                 <div className="md:hidden">
                     <Sheet>
                         <SheetTrigger>
-                            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
-                                {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                            <Button variant="ghost" size="icon">
+                                <Menu className="h-6 w-6" />
                             </Button>
                         </SheetTrigger>
                         <SheetContent side="left" className="w-64 bg-white p-6">

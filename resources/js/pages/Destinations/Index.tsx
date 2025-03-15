@@ -41,7 +41,7 @@ const DestinationCategoryContainer = () => {
 
     return (
         <div className="bg-gray-white px-24 py-8 pt-16 text-center">
-            <div className="grid grid-cols-1 gap-4 px-24 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 px-1 lg:px-24 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-3">
                 {categories.map((item, index) => (
                     <DestinationCategory key={index} image={item.image} title={item.title} href={item.href} />
                 ))}
@@ -55,7 +55,7 @@ export default function Index() {
         <>
             <Head title="Destinations" />
             <LandingNavbar />
-            <div className="px-24 pt-24 pb-8 md:px-6 xl:px-[13.2rem]">
+            <div className="px-10 pt-24 sm:px-10 pb-8 md:px-24 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home
@@ -63,7 +63,7 @@ export default function Index() {
                     <span>&gt;</span>
                     <Link href="/destinations" className="hover:underline">
                         Destinations
-                    </Link>
+                    </Link>px-10 pt-24 sm:px-10 pb-8 md:px-24 xl:px-[13.2rem]
                 </div>
             </div>
             <div className="flex items-center justify-center">
