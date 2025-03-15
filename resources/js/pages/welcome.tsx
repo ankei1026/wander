@@ -1,13 +1,13 @@
 import ComparativeChart from '@/components/comparativechart';
 import DestinationCarouselContainer from '@/components/destinationcategory';
-import LandingFooter from '@/components/own-footer';
-import ResearchersAndDeveloper from '@/components/researchers';
 import FAQAccordion from '@/components/faq';
+import LandingFooter from '@/components/own-footer';
+import Navbar from '@/components/own-navbar';
+import ResearchersAndDeveloper from '@/components/researchers';
 import ThreeWaysCarouselContainer from '@/components/threewaysurigaodelsur';
 import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
-import Navbar from '@/components/own-navbar';
 
 export default function Welcome() {
     const { auth } = usePage<SharedData>().props;
@@ -19,7 +19,7 @@ export default function Welcome() {
                 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
             </Head>
 
-            <Navbar/>
+            <Navbar />
 
             <div className="flex h-[70vh] items-center justify-center bg-[url('/assets/images/SDSbanner.gif')] bg-cover bg-center">
                 <div className="items-center text-center text-white">
@@ -28,7 +28,7 @@ export default function Welcome() {
                 </div>
             </div>
 
-            <div className="bg-white p-24 text-center">
+            <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
                 <h2 className="mb-8 text-2xl font-bold">
                     Welcome to <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Surigao del Sur</span> Where
                     Adventure Meets Serenity!
@@ -40,7 +40,7 @@ export default function Welcome() {
                 </p>
             </div>
 
-            <div className="bg-gray-100 px-24 pt-24 text-center">
+            <div className="bg-gray-100 px-10 pt-24 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
                 <h2 className="mb-8 text-center text-3xl">
                     Tourist <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Destinations</span> in
                     Surigao del Sur
@@ -50,22 +50,22 @@ export default function Welcome() {
                 </div>
             </div>
 
-            <div className="bg-white px-24 pb-24 text-center">
-                <div className="flex items-center justify-center">
+            <div className="bg-white px-8 pb-24 text-center">
+                <div className='px-20'>
                     <ThreeWaysCarouselContainer />
                 </div>
             </div>
 
-            <div className="flex h-[50vh] flex-col items-center justify-center bg-gray-100 px-24 md:flex-row">
-                <div className="hidden justify-center md:flex md:w-1/2">
+            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
+                <div className="justify-center md:flex md:w-1/2">
                     <img src="/assets/images/SurigaodelSur.png" alt="Surigao del Sur" className="h-auto max-w-full sm:max-w-[80%] md:max-w-[80%]" />
                 </div>
 
-                <div className="mt-8 text-center md:mt-0 md:ml-8 md:w-3/4 md:text-left">
-                    <h2 className="mb-4 text-3xl font-bold">Surigao del Sur Itinerary Planner</h2>
+                <div className="text-center md:mt-0 md:ml-8 md:w-3/4 md:text-left">
+                    <h2 className="mb-4 text-3xl font-bold">Surigao del Sur Maps</h2>
                     <p className="mb-10 text-lg">
-                        For better and efficient travel experience, plan your trip ahead of time. Use our Itinerary Planner to help you organize your
-                        trip and make the most out of your stay in Surigao del Sur.
+                        Discover breathtaking destinations on our interactive map and experience the power of AI-driven recommendations! Find the
+                        nearest must-visit tourist spots from any location in easy steps.
                     </p>
                     <Button
                         className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-white hover:text-[#EC0001]"
@@ -84,8 +84,10 @@ export default function Welcome() {
                 <ComparativeChart />
             </div>
 
-            <div className="p-24 bg-gray-100">
-                <h1 className="text-3xl mb-10">Surigao del Sur Tourist FAQs <span className=' font-bold'>(Frequently Asked Questions)</span></h1>
+            <div className="bg-gray-100 p-24">
+                <h1 className="mb-10 text-3xl">
+                    Surigao del Sur Tourist FAQs <span className="font-bold">(Frequently Asked Questions)</span>
+                </h1>
                 <FAQAccordion />
             </div>
 
@@ -97,11 +99,9 @@ export default function Welcome() {
                 <ResearchersAndDeveloper />
             </div>
 
-            <div
-                className="flex h-[50vh] flex-col items-center justify-center bg-gray-100 px-24 md:flex-row"
-            >
-                <div className="hidden justify-center md:flex md:w-1/2">
-                    <img src='/assets/images/online-survey-icon.svg' className="text-red-900 size-70" />
+            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
+                <div className="justify-center md:flex md:w-1/2">
+                    <img src="/assets/images/online-survey-icon.svg" className="size-70 text-red-900" />
                 </div>
 
                 <div className="mt-8 text-center md:mt-0 md:ml-8 md:w-3/4 md:text-left">
@@ -114,7 +114,7 @@ export default function Welcome() {
                         className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-white hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
                     >
-                        <Link href=''>Start</Link>
+                        <Link href="">Start</Link>
                     </Button>
                 </div>
             </div>

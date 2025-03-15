@@ -11,7 +11,7 @@ interface DestinationCategoryProps {
 }
 
 const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title, href, isUnique, description }) => (
-    <div className="font-montserrat m-2 mx-auto h-80 w-full flex-shrink-0 overflow-hidden border border-black sm:w-80">
+    <div className="m-2 mx-auto h-80 w-80 flex-shrink-0 overflow-hidden border border-black sm:w-80">
         {isUnique ? (
             <div className="flex h-full flex-col justify-start p-4 text-left">
                 <h3 className="mb-[14px] text-xl font-semibold">{title}</h3>
@@ -21,7 +21,7 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
                         className="rounded-lg border-1 border-[#EC0001] bg-[#EC0001] px-4 py-3 font-bold text-white transition-colors hover:bg-[#F2F2F2] hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
                     >
-                        <span className="hidden sm:block">Discover</span> All Destinations
+                        Discover All Destinations
                     </Button>
                 </Link>
             </div>
