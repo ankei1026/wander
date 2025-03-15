@@ -11,7 +11,7 @@ interface DestinationCategoryProps {
 
 const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title, href }) => {
     return (
-        <div className="m-2 mx-auto h-80 w-full flex-shrink-0 overflow-hidden border border-black sm:w-80">
+        <div className="m-2 mx-auto h-80 w-80 flex-shrink-0 overflow-hidden border border-black sm:w-80">
             <div className="flex h-full flex-col justify-between">
                 <img src={image} alt={title} className="h-48 w-full object-cover" />
                 <div className="p-4 text-left">
@@ -33,17 +33,23 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
 const DestinationCategoryContainer = () => {
     const categories = [
         { image: '/assets/images/Enchanted-River.jpg', title: 'Nature', href: '/destinations/natures' },
-        { image: '/assets/images/Davao.jpeg', title: 'Industrial Tourism', href: '/destinations/industrial-tourism' },
-        { image: '/assets/images/Butuan.webp', title: 'Recreational Facilities', href: '/destinations/recreational-facilities' },
-        { image: '/assets/images/Surigao.jpg', title: 'Customs and Traditions', href: '/destinations/customs-traditions' },
-        { image: '/assets/images/Surigao.jpg', title: 'Health and Wellness', href: '/destinations/health-wellness' },
+        { image: '/assets/images/Amparitas Integrated Nature Park.jpg', title: 'Industrial Tourism', href: '/destinations/industrial-tourism' },
+        { image: '/assets/images/harip ocean beach.jpg', title: 'Recreational Facilities', href: '/destinations/recreational-facilities' },
+        { image: '/assets/images/Kubo Cafe.jpg', title: 'Customs and Traditions', href: '/destinations/customs-traditions' },
+        { image: '/assets/images/Bogac Cold Spring And Beto Lagoon.jpg', title: 'Health and Wellness', href: '/destinations/health-wellness' },
     ];
 
     return (
-        <div className="bg-gray-white px-24 py-8 pt-16 text-center">
-            <div className="grid grid-cols-1 gap-4 px-1 lg:px-24 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 xl:grid-cols-3">
+        <div className="bg-gray-white px-2 sm:px-6 md:px-24 lg:px-48 py-8 pt-16 flex flex-col justify-center text-center">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
                 {categories.map((item, index) => (
-                    <DestinationCategory key={index} image={item.image} title={item.title} href={item.href} />
+                    <div key={index} className="col-span-2 row-span-5 xl:col-span-2">
+                        <DestinationCategory
+                            image={item.image}
+                            title={item.title}
+                            href={item.href}
+                        />
+                    </div>
                 ))}
             </div>
         </div>

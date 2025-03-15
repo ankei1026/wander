@@ -34,7 +34,7 @@ export default function Navbar() {
                     <Link href="/maps" className={isActive('/maps')}>
                         Maps
                     </Link>
-                    <Link href="/wishlist" className={isActive('/wishlist')}>
+                    <Link href="/wishlists" className={isActive('/wishlists')}>
                         Wishlists
                     </Link>
                 </div>
@@ -52,8 +52,7 @@ export default function Navbar() {
                             <DropdownMenuContent>
                                 <DropdownMenuItem>{auth.user.name}</DropdownMenuItem>
                                 <DropdownMenuItem>
-                                    <Link className="block w-full" method="post" href={route('logout')} as="button" onClick={cleanup}>
-                                        <LogOut className="mr-2" />
+                                    <Link className="block w-full text-red-600" method="post" href={route('logout')} as="button" onClick={cleanup}>
                                         Log out
                                     </Link>
                                 </DropdownMenuItem>
@@ -90,7 +89,7 @@ export default function Navbar() {
                                 <Link href="/maps" className={isActive('/maps')}>
                                     Maps
                                 </Link>
-                                <Link href="/wishlist" className={isActive('/wishlist')}>
+                                <Link href="/wishlists" className={isActive('/wishlists')}>
                                     Wishlists
                                 </Link>
 

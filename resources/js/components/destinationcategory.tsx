@@ -59,30 +59,34 @@ const DestinationCategoryContainer: React.FC = () => {
             href: '/destinations/natures',
         },
         {
-            image: '/assets/images/Davao.jpeg',
+            image: '/assets/images/Amparitas Integrated Nature Park.jpg',
             title: 'Industrial Tourism',
             href: '/destinations/industrial-tourism',
         },
         {
-            image: '/assets/images/Butuan.webp',
+            image: '/assets/images/harip ocean beach.jpg',
             title: 'Recreational Facilities',
             href: '/destinations/recreational-facilities',
         },
         {
-            image: '/assets/images/Surigao.jpg',
+            image: '/assets/images/Kubo Cafe.jpg',
             title: 'Customs and Traditions',
             href: '/destinations/customs-traditions',
         },
         {
-            image: '/assets/images/Surigao.jpg',
+            image: '/assets/images/Bogac Cold Spring And Beto Lagoon.jpg',
             title: 'Health and Wellness',
             href: '/destinations/health-wellness',
         },
     ];
 
     return (
-        <div className="bg-gray-white px-4 py-8 pt-16 text-center">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="bg-gray-white px-2 sm:px-6 md:px-24 lg:px-48 py-8 pt-16 flex flex-col justify-center text-center">
+            <h2 className="mb-8 text-center text-3xl">
+                    Tourist <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Destinations</span> in
+                    Surigao del Sur
+                </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
                 {categories.map((item, index) => (
                     <div key={index} className="col-span-2 row-span-5 xl:col-span-2">
                         <DestinationCategory

@@ -28,7 +28,7 @@ export default function Index() {
             return;
         }
 
-        router.post('/wishlist', data, {
+        router.post('/wishlists', data, {
             onSuccess: () => {
                 console.log('Added to Wishlist!');
             },

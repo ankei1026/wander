@@ -40,20 +40,12 @@ export default function Welcome() {
                 </p>
             </div>
 
-            <div className="bg-gray-100 px-10 pt-24 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-8 text-center text-3xl">
-                    Tourist <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Destinations</span> in
-                    Surigao del Sur
-                </h2>
-                <div className="flex items-center justify-center pb-20">
-                    <DestinationCarouselContainer />
-                </div>
+            <div className="bg-gray-100">
+                <DestinationCarouselContainer />
             </div>
 
-            <div className="bg-white px-8 pb-24 sm:px-2 md:px-2 text-center">
-                <div className='px-20 sm:px-2 md:px-2'>
-                    <ThreeWaysCarouselContainer />
-                </div>
+            <div className="bg-white">
+                <ThreeWaysCarouselContainer />
             </div>
 
             <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
@@ -68,10 +60,10 @@ export default function Welcome() {
                         nearest must-visit tourist spots from any location in easy steps.
                     </p>
                     <Button
-                        className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-white hover:text-[#EC0001]"
+                        className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
                     >
-                        <Link href="/itinerary-planner">Check it out</Link>
+                        <Link href="/maps">Check it out</Link>
                     </Button>
                 </div>
             </div>
@@ -94,7 +86,7 @@ export default function Welcome() {
             <div className="bg-white px-16 py-24 text-center">
                 <h2 className="mb-8 text-center text-3xl">
                     Developer and Researchers of{' '}
-                    <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">WanderSurSur</span>
+                    <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">WanderSur-Sur</span>
                 </h2>
                 <ResearchersAndDeveloper />
             </div>
@@ -111,7 +103,7 @@ export default function Welcome() {
                         confidential.
                     </p>
                     <Button
-                        className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-white hover:text-[#EC0001]"
+                        className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
                     >
                         <Link href="">Start</Link>

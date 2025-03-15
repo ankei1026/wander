@@ -24,13 +24,15 @@ class WishlistController extends Controller
         // Get authenticated user
         $user = Auth::user();
 
+        $wishlists = Wishlist::where('user_id', $user->id)->get(['id', 'destination_name', 'route', 'image']);
+
         // Retrieve wishlists for the user based on workos_id
 
         $wishlists = Wishlist::where('user_id', $user->id)->get();;
 
         return inertia('Wishlists/Index', [
             'wishlists' => $wishlists,
-            'message' => null
+            'message' => session('success') ?? null
         ]);
     }
 
@@ -57,7 +59,7 @@ class WishlistController extends Controller
 
         $wishlist = Wishlist::create($fields);
 
-        return redirect()->route('wishlist.index');
+        return redirect()->route('wishlists.index');
 
     }
 
@@ -90,6 +92,8 @@ class WishlistController extends Controller
      */
     public function destroy(Wishlist $wishlist)
     {
-        //
+        $wishlist->delete();
+
+        return redirect()->route('wishlists.index')->with('success', 'Wishlist item removed successfully.');
     }
 }

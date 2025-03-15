@@ -164,7 +164,7 @@ export default function Index() {
         <>
             <Head title="Hi" />
             <LandingNavbar />
-            <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem] border-1 border-black">
+            <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home

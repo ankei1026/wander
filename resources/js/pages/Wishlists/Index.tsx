@@ -1,11 +1,18 @@
 import Navbar from '@/components/own-navbar';
 import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { FaTrash } from 'react-icons/fa';
 
 export default function Wishlist({ wishlists, message }) {
     const { auth } = usePage<SharedData>().props;
+
+    const { delete: destroy } = useForm();
+
+    function submit(e: React.FormEvent<HTMLFormElement>, id: number) {
+        e.preventDefault();
+        destroy(`/wishlists/${id}`);
+    }
 
     return (
         <>
@@ -21,33 +28,32 @@ export default function Wishlist({ wishlists, message }) {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                         {wishlists.length > 0 ? (
                             wishlists.map((wishlist, index) => (
-                                <div
-                                    key={index}
-                                    className="h-80 w-80 flex-shrink-0 overflow-hidden border border-black sm:w-80"
-                                >
+                                <div key={index} className="h-80 w-80 flex-shrink-0 overflow-hidden border border-black sm:w-80">
                                     <div className="flex h-full flex-col justify-between">
                                         <img src={wishlist.image} alt={wishlist.name} className="h-48 w-full object-cover" />
                                         <div className="p-4 text-left">
                                             <h3 className="mb-5 text-xl font-semibold text-gray-700">{wishlist.destination_name}</h3>
 
-                                            <Link href={wishlist.route}>
-                                                <Button
-                                                    className="mb-[2px] rounded-lg border-1 border-black bg-white px-4 py-2 font-bold text-black transition-colors hover:bg-black hover:text-white"
-                                                    style={{ borderRadius: '0.8rem' }}
-                                                >
-                                                    View Destination
-                                                </Button>
-                                            </Link>
+                                            <div className='flex flex-row justify-between'>
+                                                <Link href={wishlist.route}>
+                                                    <Button
+                                                        className="mb-[2px] rounded-lg border-1 border-black bg-white px-4 py-2 font-bold text-black transition-colors hover:bg-black hover:text-white"
+                                                        style={{ borderRadius: '0.8rem' }}
+                                                    >
+                                                        View Destination
+                                                    </Button>
+                                                </Link>
 
-                                            <Link href={`/wishlist/remove/${wishlist.id}`}>
-                                                <Button
-                                                    className="text-red mb-[2px] ml-10 rounded-lg bg-transparent px-4 py-2 text-xl font-bold"
-                                                    title="Remove from wishlist"
-                                                    style={{ borderRadius: '0.8rem' }}
-                                                >
-                                                    <FaTrash />
-                                                </Button>
-                                            </Link>
+                                                <form onSubmit={(e) => submit(e, wishlist.id)}>
+                                                    <Button
+                                                        className="rounded-lg bg-transparent px-4 py-2 text-xl font-bold text-red-600 hover:bg-red-600 hover:text-white"
+                                                        title="Remove from wishlist"
+                                                        style={{ borderRadius: '0.8rem' }}
+                                                    >
+                                                        <FaTrash />
+                                                    </Button>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

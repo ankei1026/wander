@@ -13,15 +13,35 @@ Route::get('destinations/', function() {
     return Inertia::render('Destinations/Index');
 });
 
-Route::get('destinations/natures/lodestone', function() {
-    return Inertia::render('Destinations/Natures/Lodestone');
-});
-
 Route::get('destinations/natures', function() {
     return Inertia::render('Destinations/Natures/Index');
 });
 
-Route::resource('wishlist', WishlistController::class);
+Route::get('destinations/natures/lodestone', function() {
+    return Inertia::render('Destinations/Natures/Lodestone');
+});
+
+Route::get('destinations/industrial-tourism', function() {
+    return Inertia::render('Destinations/Industrial-Tourism/Index');
+});
+
+Route::get('destinations/industrial-tourism/amparitas-integrated-nature-park', function() {
+    return Inertia::render('Destinations/Industrial-Tourism/Amparitas-Integrated-Nature-Park');
+});
+
+Route::get('destinations/customs-and-traditions', function() {
+    return Inertia::render('Destinations/Customs-And-Traditions/Index');
+});
+
+Route::get('destinations/health-and-wellness', function() {
+    return Inertia::render('Destinations/Health-And-Wellness/Index');
+});
+
+Route::get('destinations/recreational-facilities', function() {
+    return Inertia::render('Destinations/Recreational-Facilities/Index');
+});
+
+Route::resource('wishlists', WishlistController::class);
 
 Route::get('maps', function() {
     return Inertia::render('Maps/Index');
