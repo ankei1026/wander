@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use App\Models\Wishlist;
-use App\Http\Requests\StoreWishlistRequest;
-use App\Http\Requests\UpdateWishlistRequest;
+use Illuminate\Http\Request;
 
 class WishlistController extends Controller
 {
@@ -13,7 +13,25 @@ class WishlistController extends Controller
      */
     public function index()
     {
-        //
+        // Check if user is authenticated
+        if (!Auth::check()) {
+            return inertia('Wishlists/Index', [
+                'wishlists' => [],
+                'message' => 'Sign in to view your wishlist.'
+            ]);
+        }
+
+        // Get authenticated user
+        $user = Auth::user();
+
+        // Retrieve wishlists for the user based on workos_id
+
+        $wishlists = Wishlist::where('user_id', $user->id)->get();;
+
+        return inertia('Wishlists/Index', [
+            'wishlists' => $wishlists,
+            'message' => null
+        ]);
     }
 
     /**
@@ -27,9 +45,19 @@ class WishlistController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreWishlistRequest $request)
+    public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'destination_name' => ['required'],
+            'route' => ['required'],
+            'image' => ['required'],
+        ]);
+
+        $fields['user_id'] = auth()->id();
+
+        $wishlist = Wishlist::create($fields);
+
+        return redirect('wishlist');
     }
 
     /**
@@ -51,7 +79,7 @@ class WishlistController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateWishlistRequest $request, Wishlist $wishlist)
+    public function update(Request $request, Wishlist $wishlist)
     {
         //
     }

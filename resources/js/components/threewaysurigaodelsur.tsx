@@ -74,14 +74,14 @@ const ThreeWaysCarouselContainer: React.FC = () => {
   ];
 
   return (
-    <div className="px-4 py-8 pt-16 bg-gray-white text-center">
+    <div className="px-4 py-8 pt-16 bg-gray-white flex flex-col justify-center text-center">
       <h2 className="text-3xl text-center mb-2">
         3 Ways To Enter Surigao del Sur
       </h2>
       <p className="mb-8 text-lg">
         You can enter Surigao del Sur in these entry points if you are outside in Surigao del Sur.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-1 md:px-18 md:grid-cols-1 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-1 md:px-24 md:grid-cols-1 lg:grid-cols-4 xl:grid-cols-6 gap-4">
         <div className="col-span-2 xl:col-span-2 row-span-5">
           <ThreeWaysCarousel image={carouselItems[0].image} title={carouselItems[0].title} />
         </div>

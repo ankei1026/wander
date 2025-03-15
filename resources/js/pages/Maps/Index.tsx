@@ -84,7 +84,7 @@ const ItineraryPlanner = () => {
 
     return (
         <>
-            <Head title="Itinerary Planner" />
+            <Head title="Maps" />
             <LandingNavbar />
 
             <div className="mt-20 flex">

@@ -6,13 +6,12 @@ import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { LogOut, Menu, X } from 'lucide-react';
-import { useState } from 'react';
 
 export default function Navbar() {
     const cleanup = useMobileNavigation();
     const { url } = usePage<SharedData>();
     const { auth } = usePage<SharedData>().props;
-    const [isOpen, setIsOpen] = useState(false);
+
 
     // Function to determine if a link is active
     const isActive = (path: string) => (url === path ? 'text-red-600 font-bold' : 'text-gray-700 hover:text-gray-900');
@@ -35,7 +34,7 @@ export default function Navbar() {
                     <Link href="/maps" className={isActive('/maps')}>
                         Maps
                     </Link>
-                    <Link href="/contact" className={isActive('/contact')}>
+                    <Link href="/wishlist" className={isActive('/wishlist')}>
                         Wishlists
                     </Link>
                 </div>
@@ -91,7 +90,7 @@ export default function Navbar() {
                                 <Link href="/maps" className={isActive('/maps')}>
                                     Maps
                                 </Link>
-                                <Link href="/contact" className={isActive('/contact')}>
+                                <Link href="/wishlist" className={isActive('/wishlist')}>
                                     Wishlists
                                 </Link>
 

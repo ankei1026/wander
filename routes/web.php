@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
@@ -8,9 +9,19 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
-Route::get('destinations', function() {
+Route::get('destinations/', function() {
     return Inertia::render('Destinations/Index');
 });
+
+Route::get('destinations/natures/lodestone', function() {
+    return Inertia::render('Destinations/Natures/Lodestone');
+});
+
+Route::get('destinations/natures', function() {
+    return Inertia::render('Destinations/Natures/Index');
+});
+
+Route::resource('wishlist', WishlistController::class);
 
 Route::get('maps', function() {
     return Inertia::render('Maps/Index');

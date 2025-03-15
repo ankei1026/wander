@@ -50,8 +50,8 @@ export default function Welcome() {
                 </div>
             </div>
 
-            <div className="bg-white px-8 pb-24 sm:px-2 text-center">
-                <div className='px-20 sm:px-2 '>
+            <div className="bg-white px-8 pb-24 sm:px-2 md:px-2 text-center">
+                <div className='px-20 sm:px-2 md:px-2'>
                     <ThreeWaysCarouselContainer />
                 </div>
             </div>

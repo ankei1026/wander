@@ -9,4 +9,18 @@ class Wishlist extends Model
 {
     /** @use HasFactory<\Database\Factories\WishlistFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'id',
+        'destination_name',
+        'route',
+        'image',
+        'user_id',
+    ];
+
+    // Define the relationship as a method
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
