@@ -31,9 +31,9 @@ Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::get('/', function () {
+        return Inertia::render('welcome');
+    })->name('authenticated');
 });
 
 require __DIR__.'/settings.php';
