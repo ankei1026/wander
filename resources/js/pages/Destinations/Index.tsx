@@ -63,7 +63,7 @@ export default function Index() {
                     <span>&gt;</span>
                     <Link href="/destinations" className="hover:underline">
                         Destinations
-                    </Link>px-10 pt-24 sm:px-10 pb-8 md:px-24 xl:px-[13.2rem]
+                    </Link>
                 </div>
             </div>
             <div className="flex items-center justify-center">
