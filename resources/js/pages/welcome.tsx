@@ -21,7 +21,7 @@ export default function Welcome() {
 
             <Navbar />
 
-            <div className="flex h-[70vh] items-center justify-center bg-[url('/assets/images/SDSbanner.gif')] bg-cover bg-center">
+            <div className="flex h-[70vh] items-center justify-center bg-[url('/assets/SDSbanner.gif')] bg-cover bg-center">
                 <div className="items-center text-center text-white">
                     <h1 className="text-4xl font-bold">Wander Surigao del Sur</h1>
                     <p className="mt-2 text-xl">The shangri-la by the pacific</p>
@@ -50,8 +50,8 @@ export default function Welcome() {
                 </div>
             </div>
 
-            <div className="bg-white px-8 pb-24 text-center">
-                <div className='px-20'>
+            <div className="bg-white px-8 pb-24 sm:px-2 text-center">
+                <div className='px-20 sm:px-2 '>
                     <ThreeWaysCarouselContainer />
                 </div>
             </div>
