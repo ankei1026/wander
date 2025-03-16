@@ -1,25 +1,31 @@
 import LandingNavbar from '@/components/own-navbar';
 import SpotsMap from '@/components/SpotsMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { FaHeart, FaStar } from 'react-icons/fa';
 
-export default function Index() {
+export default function Index({ comments }: { comments: { id: number; content: string; user: { name: string } }[] }) {
     const { auth } = usePage<SharedData>().props;
     const user = auth?.user;
 
     const [showAlert, setShowAlert] = useState(false);
 
-    const { data, setData, post, errors, processing } = useForm({
+    const wishlistForm = useForm({
         destination_name: '',
         route: '',
         image: '',
         user_id: user?.id,
     });
 
-    function submit(e: React.FormEvent<HTMLFormElement>) {
+    const commentForm = useForm({
+        content: '',
+    });
+
+    function handleWishlistSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
         if (!user) {
@@ -28,12 +34,27 @@ export default function Index() {
             return;
         }
 
-        router.post('/wishlists', data, {
+        router.post('/wishlists', wishlistForm.data, {
             onSuccess: () => {
                 console.log('Added to Wishlist!');
             },
             onError: (errors) => {
                 console.error('Failed to add:', errors);
+            },
+        });
+    }
+
+    function submit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        if (!user) {
+            alert('Please sign in to post a comment.');
+            return;
+        }
+
+        commentForm.post('/comments', {
+            onSuccess: () => {
+                commentForm.setData('content', ''); // Clear input after successful submission
             },
         });
     }
@@ -87,13 +108,13 @@ export default function Index() {
                     <p className="flex items-center gap-2">
                         Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
-                    <form onSubmit={submit}>
+                    <form onSubmit={handleWishlistSubmit}>
                         <button
                             type="submit"
-                            className="flex items-center gap-2 font-bold hover:underline cursor-pointer"
+                            className="flex cursor-pointer items-center gap-2 font-bold hover:underline"
                             onClick={() => {
                                 if (!user) return;
-                                setData({
+                                wishlistForm.setData({
                                     destination_name: SpotData[0].name,
                                     route: SpotData[0].route,
                                     image: SpotData[0].image,
@@ -104,14 +125,13 @@ export default function Index() {
                             <FaHeart className="text-red-600" />
                             Add to Wishlist
                         </button>
-
                     </form>
                     {showAlert && (
-                            <Alert className="fixed top-5 left-1/2 -translate-x-1/2 transform rounded-lg bg-red-500 px-4 py-2 text-white shadow-lg">
-                                <AlertTitle className="font-bold">Sign in required</AlertTitle>
-                                <AlertDescription>Please sign in to add to wishlist.</AlertDescription>
-                            </Alert>
-                        )}
+                        <Alert className="fixed top-5 left-1/2 -translate-x-1/2 transform rounded-lg bg-red-500 px-4 py-2 text-white shadow-lg">
+                            <AlertTitle className="font-bold">Sign in required</AlertTitle>
+                            <AlertDescription>Please sign in to add to wishlist.</AlertDescription>
+                        </Alert>
+                    )}
                 </div>
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p>
@@ -142,9 +162,38 @@ export default function Index() {
                         </p>
                     </div>
                 </div>
-                <div className="relative z-10 mb-36 h-[40vh] w-full px-24 pt-8 pb-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                <div className="relative z-10 mb-24 h-[40vh] w-full px-24 pt-8 pb-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <h3 className="mb-4 text-lg font-bold md:text-xl lg:text-2xl">{SpotData[0].name} on Maps</h3>
                     <SpotsMap selectedTypes={['Nature']} destinationsData={SpotData} center={center} />
+                </div>
+
+                <div className="relative z-10 mb-12 h-[40vh] w-full px-24 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                    <h3 className="mb-4 text-lg font-bold md:text-xl lg:text-2xl">Comments</h3>
+                    <form onSubmit={submit}>
+                        <Textarea
+                            className="mt-2 mb-4"
+                            placeholder="Type your thoughts here."
+                            value={commentForm.data.content}
+                            onChange={(e) => commentForm.setData('content', e.target.value)}
+                        />
+                        <Button className="w-full" type="submit">
+                            Submit
+                        </Button>
+                    </form>
+
+                    {/* ✅ Render Comments */}
+                    <div className="mt-6 space-y-4">
+                        {comments && comments.length > 0 ? (
+                            comments.map((comment) => (
+                                <div key={comment.id} className="border-b pb-2">
+                                    <p className="font-bold">{comment.user.name}</p>
+                                    <p>{comment.content}</p>
+                                </div>
+                            ))
+                        ) : (
+                            <p>No comments yet.</p>
+                        )}
+                    </div>
                 </div>
             </div>
         </>

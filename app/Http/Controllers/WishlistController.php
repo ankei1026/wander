@@ -60,7 +60,6 @@ class WishlistController extends Controller
         $wishlist = Wishlist::create($fields);
 
         return redirect()->route('wishlists.index');
-
     }
 
     /**
