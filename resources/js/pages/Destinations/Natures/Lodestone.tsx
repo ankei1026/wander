@@ -1,19 +1,40 @@
+import CommentSection from '@/pages/Destinations/commentsection';
 import LandingNavbar from '@/components/own-navbar';
 import SpotsMap from '@/components/SpotsMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FaHeart, FaStar } from 'react-icons/fa';
 
-export default function Index({ comments }: { comments: { id: number; content: string; user: { name: string } }[] }) {
+export default function Index() {
     const { auth } = usePage<SharedData>().props;
     const user = auth?.user;
 
-    const [showAlert, setShowAlert] = useState(false);
+    const [comments, setComments] = useState([]);
 
+    useEffect(() => {
+        fetch(`/comments/fetch/${SpotData[0].name}`)
+            .then(response => response.json())
+            .then(data => setComments(data))
+            .catch(error => console.error('Error fetching comments:', error));
+    }, []);
+
+    const SpotData = [
+        {
+            typesOfAttraction: 'Nature',
+            name: 'Lodestone Shores Resort',
+            municipality: 'Hinatuan',
+            image: '/assets/images/Lodestone.jpg',
+            route: '/destinations/natures/lodestone',
+            image_source: 'https://phshirt.com/surigao-del-sur/hinatuan/lodgestone-shores-resort-hinatuan/',
+            latitude: 8.3742,
+            longitude: 126.3345,
+            Reviews: '4.6 (41)',
+        },
+    ];
+
+    const [showAlert, setShowAlert] = useState(false);
     const wishlistForm = useForm({
         destination_name: '',
         route: '',
@@ -22,6 +43,7 @@ export default function Index({ comments }: { comments: { id: number; content: s
     });
 
     const commentForm = useForm({
+        destination_name: SpotData[0].name, // Ensure destination_name is included
         content: '',
     });
 
@@ -58,20 +80,6 @@ export default function Index({ comments }: { comments: { id: number; content: s
             },
         });
     }
-
-    const SpotData = [
-        {
-            typesOfAttraction: 'Nature',
-            name: 'Lodestone Shores Resort',
-            municipality: 'Hinatuan',
-            image: '/assets/images/Lodestone.jpg',
-            route: '/destinations/natures/lodestone',
-            image_source: 'https://phshirt.com/surigao-del-sur/hinatuan/lodgestone-shores-resort-hinatuan/',
-            latitude: 8.3742,
-            longitude: 126.3345,
-            Reviews: '4.6 (41)',
-        },
-    ];
 
     const center = [SpotData[0].latitude, SpotData[0].longitude];
 
@@ -162,38 +170,13 @@ export default function Index({ comments }: { comments: { id: number; content: s
                         </p>
                     </div>
                 </div>
-                <div className="relative z-10 mb-24 h-[40vh] w-full px-24 pt-8 pb-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                <div className="relative z-10 mb-24 h-[40vh] w-full px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <h3 className="mb-4 text-lg font-bold md:text-xl lg:text-2xl">{SpotData[0].name} on Maps</h3>
                     <SpotsMap selectedTypes={['Nature']} destinationsData={SpotData} center={center} />
                 </div>
 
-                <div className="relative z-10 mb-12 h-[40vh] w-full px-24 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
-                    <h3 className="mb-4 text-lg font-bold md:text-xl lg:text-2xl">Comments</h3>
-                    <form onSubmit={submit}>
-                        <Textarea
-                            className="mt-2 mb-4"
-                            placeholder="Type your thoughts here."
-                            value={commentForm.data.content}
-                            onChange={(e) => commentForm.setData('content', e.target.value)}
-                        />
-                        <Button className="w-full" type="submit">
-                            Submit
-                        </Button>
-                    </form>
-
-                    {/* ✅ Render Comments */}
-                    <div className="mt-6 space-y-4">
-                        {comments && comments.length > 0 ? (
-                            comments.map((comment) => (
-                                <div key={comment.id} className="border-b pb-2">
-                                    <p className="font-bold">{comment.user.name}</p>
-                                    <p>{comment.content}</p>
-                                </div>
-                            ))
-                        ) : (
-                            <p>No comments yet.</p>
-                        )}
-                    </div>
+                <div className="relative z-10 mb-12 h-[40vh] w-full px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                    <CommentSection destinationName={SpotData[0].name} comments={comments} />
                 </div>
             </div>
         </>

@@ -17,7 +17,9 @@ class Comment extends Model
         'user_id',
     ];
 
-    // Define the relationship as a method
+    /**
+     * Get the user that owns the comment.
+     */
     public function user()
     {
         return $this->belongsTo(User::class);

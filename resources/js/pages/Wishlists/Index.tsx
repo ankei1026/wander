@@ -7,6 +7,8 @@ import { FaTrash } from 'react-icons/fa';
 export default function Wishlist({ wishlists, message }) {
     const { auth } = usePage<SharedData>().props;
 
+    console.log('Wishlists:', wishlists);
+
     const { delete: destroy } = useForm();
 
     function submit(e: React.FormEvent<HTMLFormElement>, id: number) {

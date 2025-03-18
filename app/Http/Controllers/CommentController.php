@@ -11,18 +11,10 @@ class CommentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index($destination_name)
+    public function index()
     {
-        $user = Auth::user();
-
-        $comments = Comment::where('user_id', $user->id)->get(['id', 'content', 'destination_name']);
-        // Get authenticated user
-
-        $comments = Comment::where('user_id', $user->id)->get();;
-
-        return inertia('Destinations/Natures/Lodestone', [
-            'comments' => $comments,
-        ]);
+        $comments = Comment::with('user')->get(['id', 'destination_name', 'content', 'created_at', 'user_id']);
+        return inertia('Destinations/commentsection', ['comments' => $comments]);
     }
 
 
@@ -39,18 +31,19 @@ class CommentController extends Controller
      */
     public function store(Request $request)
     {
-        $fields = $request->validate([
+        $request->validate([
             'destination_name' => 'required|string',
             'content' => 'required|string',
         ]);
 
-        $fields['user_id'] = auth()->id();
-
-        $comments = Comment::create($fields);
+        Comment::create([
+            'destination_name' => $request->destination_name,
+            'content' => $request->content,
+            'user_id' => auth()->id(),
+        ]);
 
         return redirect()->back()->with('success', 'Comment added successfully.');
     }
-
 
     /**
      * Display the specified resource.
@@ -81,6 +74,23 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
-        //
+        if ($comment->user_id === auth()->id()) {
+            $comment->delete();
+            return redirect()->back()->with('success', 'Comment deleted successfully.');
+        }
+
+        return redirect()->back()->with('error', 'You are not authorized to delete this comment.');
+    }
+
+    /**
+     * Fetch comments for a specific destination.
+     */
+    public function fetchComments($destinationName)
+    {
+        $comments = Comment::with('user')
+            ->where('destination_name', $destinationName)
+            ->get(['id', 'destination_name', 'content', 'created_at', 'user_id']);
+
+        return response()->json($comments);
     }
 }

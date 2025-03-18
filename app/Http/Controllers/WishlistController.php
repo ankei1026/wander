@@ -27,8 +27,7 @@ class WishlistController extends Controller
         $wishlists = Wishlist::where('user_id', $user->id)->get(['id', 'destination_name', 'route', 'image']);
 
         // Retrieve wishlists for the user based on workos_id
-
-        $wishlists = Wishlist::where('user_id', $user->id)->get();;
+        $wishlists = Wishlist::where('user_id', $user->id)->get();
 
         return inertia('Wishlists/Index', [
             'wishlists' => $wishlists,

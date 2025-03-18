@@ -14,7 +14,12 @@ export default function Navbar() {
 
 
     // Function to determine if a link is active
-    const isActive = (path: string) => (url === path ? 'text-red-600 font-bold' : 'text-gray-700 hover:text-gray-900');
+    const isActive = (path: string) => {
+        if (path === '/') {
+            return url === path ? 'text-red-600 font-bold' : 'text-gray-700 hover:text-gray-900';
+        }
+        return url.startsWith(path) ? 'text-red-600 font-bold' : 'text-gray-700 hover:text-gray-900';
+    };
 
     return (
         <nav className="fixed top-0 z-50 w-full bg-white shadow-md">

@@ -33,9 +33,9 @@ const LeafletMap = ({ selectedTypes }) => {
                 .map((destination, index) => (
                     <Marker key={index} position={[destination.latitude, destination.longitude]} icon={customIcon}>
                         <Popup>
-                            <div>
+                            <div className='h-auto w-[150px]'>
                                 {destination.image && (
-                                    <img src={destination.image} alt={destination.name} className="h-24 w-full object-cover" />
+                                    <img src={destination.image} alt={destination.name} className="h-24 w-36 object-cover" />
                                 )}
                                 <div className="text-left pt-2">
                                     <strong className='mb-4'>{destination.name}</strong><br />

@@ -14,6 +14,14 @@ Route::middleware([
         return Inertia::render('welcome');
     })->name('authenticated');
 
+    Route::get('/wander/dashboard', function () {
+        return Inertia::render('dashboard');
+    });
+
+    Route::get('survey', function() {
+        return Inertia::render('Survey/Survey');
+    });
+
     Route::get('destinations/', function () {
         return Inertia::render('Destinations/Index');
     });
@@ -52,7 +60,11 @@ Route::middleware([
     Route::get('maps', function () {
         return Inertia::render('Maps/Index');
     });
+
+    Route::get('/comments/{destination_name}', [CommentController::class, 'index']);
+    Route::get('/comments/fetch/{destinationName}', [CommentController::class, 'fetchComments']);
 });
+
 
 require __DIR__ . '/settings.php';
 require __DIR__ . '/auth.php';

@@ -106,7 +106,7 @@ export default function Welcome() {
                         className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
                     >
-                        <Link href="">Start</Link>
+                        <Link href="/survey">Start</Link>
                     </Button>
                 </div>
             </div>
