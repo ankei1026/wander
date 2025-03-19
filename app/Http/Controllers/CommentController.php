@@ -42,7 +42,7 @@ class CommentController extends Controller
             'user_id' => auth()->id(),
         ]);
 
-        return redirect()->back()->with('success', 'Comment added successfully.');
+        return redirect()->back()->with('success', 'Comment added successfully.')->withInput();
     }
 
     /**
@@ -76,10 +76,10 @@ class CommentController extends Controller
     {
         if ($comment->user_id === auth()->id()) {
             $comment->delete();
-            return redirect()->back()->with('success', 'Comment deleted successfully.');
+            return redirect()->back()->with('success', 'Comment deleted successfully.')->withInput();
         }
 
-        return redirect()->back()->with('error', 'You are not authorized to delete this comment.');
+        return redirect()->back()->withErrors(['error' => 'You are not authorized to delete this comment.'])->withInput();
     }
 
     /**
