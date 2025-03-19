@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
@@ -18,10 +19,6 @@ Route::middleware([
         return Inertia::render('dashboard');
     });
 
-    Route::get('survey', function() {
-        return Inertia::render('Survey/Survey');
-    });
-
     Route::get('destinations/', function () {
         return Inertia::render('Destinations/Index');
     });
@@ -32,6 +29,10 @@ Route::middleware([
 
     Route::get('destinations/natures/lodestone', function () {
         return Inertia::render('Destinations/Natures/Lodestone');
+    });
+
+    Route::get('destinations/natures/enchanted', function () {
+        return Inertia::render('Destinations/Natures/Enchanted');
     });
 
     Route::get('destinations/industrial-tourism', function () {
@@ -54,8 +55,13 @@ Route::middleware([
         return Inertia::render('Destinations/Recreational-Facilities/Index');
     });
 
+    Route::get('survey', function() {
+        return Inertia::render('Survey/Survey');
+    });
+
     Route::resource('wishlists', WishlistController::class);
     Route::resource('comments', CommentController::class)->except('index');
+    Route::resource('surveys', SurveyController::class)->except('index');
 
     Route::get('maps', function () {
         return Inertia::render('Maps/Index');

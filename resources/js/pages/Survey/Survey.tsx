@@ -1,18 +1,30 @@
 import Navbar from '@/components/own-navbar';
-import { Link } from '@inertiajs/react';
+import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
-const questions = [
-    'How satisfied are you with our service?',
-    'How easy was it to navigate our website?',
-    'How likely are you to recommend us to a friend?',
-    'How satisfied are you with our customer support?',
-    'How would you rate your overall experience?',
-];
+const RatingQuestion = ({ question, index, responses, handleResponseChange }) => (
+    <div className="mb-4">
+        <p>{question}</p>
+        <div className="flex space-x-2">
+            {[1, 2, 3, 4, 5].map((value) => (
+                <button
+                    key={value}
+                    type="button"
+                    aria-label={`Rate ${value}`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-md border ${
+                        responses[index] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
+                    }`}
+                    onClick={() => handleResponseChange(index, value)}
+                >
+                    {value}
+                </button>
+            ))}
+        </div>
+    </div>
+);
 
 export default function SurveyForm() {
-    const [responses, setResponses] = useState<{ [key: string]: number | null }>({});
-    const [formData, setFormData] = useState({
+    const { data, setData, post } = useForm({
         travelerType: '',
         ageGroup: '',
         destinationCategory: '',
@@ -21,29 +33,63 @@ export default function SurveyForm() {
         travelFrequency: '',
         usedRecommender: '',
         recommenderDetails: '',
+        responses: {},
+        comments: '',
     });
 
+    const [errors, setErrors] = useState({});
+
+    const responses = data.responses;
+
     const handleResponseChange = (questionIndex: string, value: number) => {
-        setResponses({
-            ...responses,
-            [questionIndex]: responses[questionIndex] === value ? null : value,
+        setData('responses', {
+            ...data.responses,
+            [questionIndex]: data.responses[questionIndex] === value ? null : value,
         });
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement | HTMLTextAreaElement>) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+        setData(e.target.name, e.target.value);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Survey Responses:', responses, 'Form Data:', formData);
-        alert('Survey Submitted! Thank you for your feedback.');
+        console.log('Form data before submission:', data);
+
+        try {
+            const formData = {
+                ...data,
+                functional_responses: JSON.stringify(data.responses.functional || []),
+                compatibility_responses: JSON.stringify(data.responses.compatibility || []),
+                performance_responses: JSON.stringify(data.responses.performance || []),
+                portability_responses: JSON.stringify(data.responses.portability || []),
+                reliability_responses: JSON.stringify(data.responses.reliability || []),
+                security_responses: JSON.stringify(data.responses.security || []),
+                usability_responses: JSON.stringify(data.responses.usability || []),
+            };
+            delete formData.responses;
+
+            post('/surveys', {
+                data: formData,
+                onSuccess: (response) => {
+                    console.log('Form submitted successfully', response);
+                    alert(response.success);
+                },
+                onError: (errors) => {
+                    console.error('Form submission errors:', errors);
+                    alert(errors.error);
+                },
+            });
+        } catch (error) {
+            console.error('Error stringifying responses:', error);
+            alert('There was an error processing your responses. Please try again.');
+        }
     };
 
     return (
         <>
             <Navbar />
-            <div className="text-sm pt-24 mx-auto w-sm md:w-md lg:w-lg xl:w-xl">
+            <div className="mx-auto w-sm pt-24 text-sm md:w-md lg:w-lg xl:w-xl">
                 <h2 className="mb-4 text-base font-bold">
                     THESIS TITLE: WANDER SURIGAO DEL SUR: AN AI-BASED TOURIST ATTRACTION RECOMMENDER SYSTEM USING PATH OPTIMIZATION AND K-NEAREST
                     NEIGHBORS ALGORITHM
@@ -80,21 +126,22 @@ export default function SurveyForm() {
                     <span className="font-bold">Directions:</span> Please read each statement carefully and select the response and check the
                     indicators that represents your experience with the system. Your honest feedback is highly valued.{' '}
                 </p>
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} method="post">
                     <strong className="text-sm">Respondents Information</strong>
                     <div className="mb-4">
                         <label>What type of traveler are you?</label>
-                        <select name="travelerType" onChange={handleChange} className="w-full border p-2">
+                        <select name="travelerType" onChange={handleChange} className="w-full border p-2" required aria-label="Traveler Type">
                             <option value="">Select</option>
                             <option value="Solo">Solo</option>
                             <option value="With Friends">With Friends</option>
                             <option value="With Family">With Family</option>
                             <option value="Couple">Couple</option>
                         </select>
+                        {errors.travelerType && <p className="text-red-500">{errors.travelerType}</p>}
                     </div>
                     <div className="mb-4">
                         <label>What is your age group?</label>
-                        <select name="ageGroup" onChange={handleChange} className="w-full border p-2">
+                        <select name="ageGroup" onChange={handleChange} className="w-full border p-2" required aria-label="Age Group">
                             <option value="">Select</option>
                             <option value="18-24">18-24</option>
                             <option value="25-34">25-34</option>
@@ -102,10 +149,11 @@ export default function SurveyForm() {
                             <option value="45-54">45-54</option>
                             <option value="55+">55 and above</option>
                         </select>
+                        {errors.ageGroup && <p className="text-red-500">{errors.ageGroup}</p>}
                     </div>
                     <div className="mb-4">
                         <label>Which destination category do you prefer?</label>
-                        <select name="destinationCategory" onChange={handleChange} className="w-full border p-2">
+                        <select name="destinationCategory" onChange={handleChange} className="w-full border p-2" required aria-label="Destination Category">
                             <option value="">Select</option>
                             <option value="Nature">Nature</option>
                             <option value="Industrial Tourism">Industrial Tourism</option>
@@ -113,19 +161,21 @@ export default function SurveyForm() {
                             <option value="Customs and Traditions">Customs and Traditions</option>
                             <option value="Health and Wellness">Health and Wellness</option>
                         </select>
+                        {errors.destinationCategory && <p className="text-red-500">{errors.destinationCategory}</p>}
                     </div>
                     <div className="mb-4">
                         <label>Have you visited Surigao del Sur before?</label>
-                        <select name="visitedSurigao" onChange={handleChange} className="w-full border p-2">
+                        <select name="visitedSurigao" onChange={handleChange} className="w-full border p-2" required aria-label="Visited Surigao">
                             <option value="">Select</option>
                             <option value="Yes">Yes</option>
                             <option value="No">No</option>
                         </select>
+                        {errors.visitedSurigao && <p className="text-red-500">{errors.visitedSurigao}</p>}
                     </div>
-                    {formData.visitedSurigao === 'Yes' && (
+                    {data.visitedSurigao === 'Yes' && (
                         <div className="mb-4">
                             <label>Which entry point did you use?</label>
-                            <select name="entryPoint" onChange={handleChange} className="w-full border p-2">
+                            <select name="entryPoint" onChange={handleChange} className="w-full border p-2" required aria-label="Entry Point">
                                 <option value="">Select</option>
                                 <option value="Already in Surigao del Sur">Already in Surigao del Sur</option>
                                 <option value="Agusan del Sur">Agusan del Sur</option>
@@ -133,23 +183,25 @@ export default function SurveyForm() {
                                 <option value="Surigao del Norte">Surigao del Norte</option>
                                 <option value="Davao Region">Davao Region</option>
                             </select>
+                            {errors.entryPoint && <p className="text-red-500">{errors.entryPoint}</p>}
                         </div>
                     )}
                     <div className="mb-4">
                         <label>Have you used a tourist recommender system before?</label>
-                        <select name="usedRecommender" onChange={handleChange} className="w-full border p-2">
+                        <select name="usedRecommender" onChange={handleChange} className="w-full border p-2" required aria-label="Used Recommender">
                             <option value="">Select</option>
                             <option value="Yes">Yes</option>
                             <option value="No">No</option>
                         </select>
+                        {errors.usedRecommender && <p className="text-red-500">{errors.usedRecommender}</p>}
                     </div>
-                    {formData.usedRecommender === 'Yes' && (
+                    {data.usedRecommender === 'Yes' && (
                         <div className="mb-4">
                             <label>Which tourist recommender system did you use before?</label>
-                            <input type="text" name="recommenderDetails" onChange={handleChange} className="w-full border p-2" />
+                            <input type="text" name="recommenderDetails" onChange={handleChange} className="w-full border p-2" required aria-label="Recommender Details" />
+                            {errors.recommenderDetails && <p className="text-red-500">{errors.recommenderDetails}</p>}
                         </div>
                     )}
-
                     <p>
                         Below is the research instrument adapted from ISO25010 software product quality assessment using the following parameters:
                         Functional Suitability, Performance Efficiency, Compatibility, Usability, Reliability, Security, and Portability.
@@ -171,23 +223,13 @@ export default function SurveyForm() {
                         '4. The AI-Based tourist recommender system provides sufficient information about the recommended destination.',
                         '5. The AI-based tourist recommender system provides sufficient information about the recommended destinations.',
                     ].map((question, index) => (
-                        <div key={`functional-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`functional-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`functional-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`functional-${index}`}
+                            question={question}
+                            index={`functional-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Performance Efficiency</strong>
                     {[
@@ -197,23 +239,13 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system appears quickly on your device.',
                         '5. The AI-based tourist recommender system minimizes loading times, allowing users to access recommendations with minimal wait time.',
                     ].map((question, index) => (
-                        <div key={`performance-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`performance-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`performance-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`performance-${index}`}
+                            question={question}
+                            index={`performance-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Compatibility</strong>
                     {[
@@ -223,23 +255,13 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system provides a smooth and visually consistent experience on your device.',
                         '5. The AI-based tourist recommender system integrate well with other apps or services you use (e.g., Google Maps).',
                     ].map((question, index) => (
-                        <div key={`compatibility-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`compatibility-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`compatibility-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`compatibility-${index}`}
+                            question={question}
+                            index={`compatibility-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Usability</strong>
                     {[
@@ -249,23 +271,13 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system is convenient to search for a specific destination.',
                         '5. The AI-based tourist recommender system is easy to use without additional assistance.',
                     ].map((question, index) => (
-                        <div key={`usability-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`usability-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`usability-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`usability-${index}`}
+                            question={question}
+                            index={`usability-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Reliability</strong>
                     {[
@@ -275,23 +287,13 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system maintains functionality and delivers recommendations without unexpected interruptions or failures.',
                         '5. The AI-based tourist recommender system consistently provide accurate and up-to-date information each time you used it.',
                     ].map((question, index) => (
-                        <div key={`reliability-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`reliability-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`reliability-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`reliability-${index}`}
+                            question={question}
+                            index={`reliability-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Security</strong>
                     {[
@@ -301,23 +303,13 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system effectively protects our login credentials and personal information.',
                         '5. The AI-based tourist recommender system does not exhibit any noticeable vulnerabilities or security flaws.',
                     ].map((question, index) => (
-                        <div key={`security-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`security-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`security-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`security-${index}`}
+                            question={question}
+                            index={`security-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <strong className="text-sm">Portability</strong>
                     {[
@@ -327,27 +319,17 @@ export default function SurveyForm() {
                         '4. The AI-based tourist recommender system function consistently when accessed from different operating systems (Android, iOS, web).',
                         '5. The AI-based tourist recommender system require minimal effort to access on different platforms.',
                     ].map((question, index) => (
-                        <div key={`portability-${index}`} className="mb-4">
-                            <p>{question}</p>
-                            <div className="flex space-x-2">
-                                {[1, 2, 3, 4, 5].map((value) => (
-                                    <button
-                                        key={value}
-                                        type="button"
-                                        className={`flex h-10 w-10 items-center justify-center rounded-md border ${
-                                            responses[`portability-${index}`] === value ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-                                        }`}
-                                        onClick={() => handleResponseChange(`portability-${index}`, value)}
-                                    >
-                                        {value}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
+                        <RatingQuestion
+                            key={`portability-${index}`}
+                            question={question}
+                            index={`portability-${index}`}
+                            responses={responses}
+                            handleResponseChange={handleResponseChange}
+                        />
                     ))}
                     <div className="mb-4">
                         <label>Comments/Recommendations</label>
-                        <textarea name="comments" onChange={handleChange} className="w-full border p-2" rows={4}></textarea>
+                        <textarea name="comments" className="w-full border p-2" rows={4} aria-label="Comments"></textarea>
                     </div>
                     <button type="submit" className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white">
                         Submit

@@ -35,8 +35,8 @@ const destinationsData = [
         municipality: "Barobo",
         image:'assets/images/Turtle IslandVanishing Island.jpg',
         image_source:'https://www.facebook.com/photo/?fbid=831462447535255&set=pb.100063633473038.-2207520000',
-        latitude: 8.5,
-        longitude: 126.12,
+        latitude: 8.5500,
+        longitude: 126.13,
         Reviews: "4.9 (45)"
     },
     {
@@ -250,28 +250,6 @@ const destinationsData = [
     },
     {
         typesOfAttraction: "Nature",
-        name: "PANUGMAKAN FALLS",
-        municipality: "SAN AGUSTIN",
-        image:'assets/images/PANUGMAKAN FALLS.jpg',
-        image_source:'https://lgusanagustin.com/other-tourism-destinations/',
-        latitude: 8.2036,
-        longitude: 126.4694,
-        Reviews: "None"
-        // Unchange
-    },
-    {
-        typesOfAttraction: "Nature",
-        name: "SUA",
-        municipality: "BAROBO",
-        image:'assets/images/',
-        image_source:'',
-        latitude: 8.1453,
-        longitude: 126.3392,
-        Reviews: "None"
-        // Unchange
-    },
-    {
-        typesOfAttraction: "Nature",
         name: "LIBUACAN FALLS",
         municipality: "TAGBINA",
         image:'assets/images/LIBUACAN FALLS.jpg',
@@ -280,32 +258,14 @@ const destinationsData = [
         longitude: 126.1591,
         Reviews: "4.3 (163)"
     },
-    // {
-    //   typesOfAttraction: "Nature",
-    //   name: "HOLM FALLS",
-    //   municipality: "TAGBINA",
-    //   latitude: null,
-    //   "longitude": null
-    // },
-    {
-        typesOfAttraction: "Nature",
-        name: "DAP-DAP",
-        municipality: "BAROBO",
-        image:'assets/images/',
-        image_source:'',
-        latitude: 8.1453,
-        longitude: 126.3392,
-        Reviews: "None"
-        // Unchnage
-    },
     {
         typesOfAttraction: "Industrial Tourism",
         name: "AMPARITAS INTEGRATED NATURE PARK",
         municipality: "HINATUAN",
         image:'assets/images/AMPARITAS INTEGRATED NATURE PARK.jpg',
         image_source:'https://www.google.com/search?q=AMPARITAS+INTEGRATED+NATURE+PARK&rlz=1C1KNTJ_enPH1033PH1033&oq=AMPARITAS+INTEGRATED+NATURE+PARK&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MgYIARBFGEAyCggCEAAYogQYiQUyCggDEAAYgAQYogQyCggEEAAYgAQYogQyCggFEAAYgAQYogTSAQgyMjc0ajBqOagCALACAQ&sourceid=chrome&ie=UTF-8#lpg=cid:CgIgAQ%3D%3D,ik:CAoSK0FGMVFpcE9tS3lacDc1YXVXN240RzRuSHFJSV8yRUdJQ3dzQVFRV1lvSzg%3D',
-        latitude: 8.3837,
-        longitude: 126.3715,
+        latitude: 8.3761,
+        longitude: 126.3317,
         Reviews: "4.8 (23)"
     },
     {
@@ -397,8 +357,8 @@ const destinationsData = [
         municipality: "Hinatuan",
         image:'assets/images/Hinatuan adventure park .jpg',
         image_source:'https://www.tripadvisor.com.ph/Attraction_Review-g2223522-d24144519-Reviews-Hinatuan_Adventure_Park-Hinatuan_Surigao_del_Sur_Province_Mindanao.html#/media/24144519/618120268:p/?albumid=-160&type=0&category=-160',
-        latitude: 8.3837,
-        longitude: 126.3715,
+        latitude:  8.3742,
+        longitude: 126.335,
         Reviews: "4.8 (36)"
     },
     {

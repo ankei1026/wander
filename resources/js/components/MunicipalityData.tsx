@@ -1,8 +1,8 @@
 const municipalityData = [
     {
         municipality: "Hinatuan",
-        latitude: 8.3508,
-        longitude: 126.4732,
+        latitude: 8.3669,
+        longitude: 126.3360,
     },
     {
         municipality: "Tandag",

@@ -27,7 +27,7 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
 
   return (
     <>
-      <div className="border-1 border-gray-400 w-80 flex-shrink-0 mx-auto">
+      <div className="border-1 border-black w-80 flex-shrink-0 mx-auto">
         <img src={image} alt={title} className="w-full h-48 object-cover" />
         <div className="py-2">
           <h3 className="text-xl font-semibold mb-4 mt-2">{title}</h3>
@@ -45,7 +45,7 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
 
       {showModal && (
         <>
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-40">
+          <div style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }} className="mt-16 fixed inset-0 flex justify-center items-center z-40">
             <div className="bg-white p-6 rounded-lg relative max-w-lg w-full">
               <img src={image} alt={title} className="w-full h-48 object-cover mb-4" />
               <h2 className="text-2xl font-semibold mb-4">{title}</h2>

@@ -100,10 +100,6 @@ export default function Index() {
                     <Link href="/destinations/natures" className="hover:underline">
                         Natures
                     </Link>
-                    <span>&gt;</span>
-                    <Link href={SpotData[0].route} className="hover:underline">
-                        {SpotData[0].name}
-                    </Link>
                 </div>
             </div>
             <div>

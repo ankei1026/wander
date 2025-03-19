@@ -40,7 +40,7 @@ const DestinationCardContainer: React.FC = () => {
         {
             image: '/assets/images/Enchanted-River.jpg',
             title: 'Enchanted River ',
-            href: '/destinations/natures/enchanted-river',
+            href: '/destinations/natures/enchanted',
         },
         {
             image: '/assets/images/Lodestone.jpg',
@@ -164,7 +164,7 @@ export default function Index() {
         <>
             <Head title="Hi" />
             <LandingNavbar />
-            <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
+            <div className="px-3 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home
