@@ -1,10 +1,10 @@
-import CommentSection from '@/pages/Destinations/commentsection';
 import LandingNavbar from '@/components/own-navbar';
 import SpotsMap from '@/components/SpotsMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import CommentSection from '@/pages/Destinations/commentsection';
 import { type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FaHeart, FaStar } from 'react-icons/fa';
 
 export default function Index() {
@@ -15,23 +15,23 @@ export default function Index() {
 
     useEffect(() => {
         fetch(`/comments/fetch/${SpotData[0].name}`)
-            .then(response => response.json())
-            .then(data => setComments(data))
-            .catch(error => console.error('Error fetching comments:', error));
+            .then((response) => response.json())
+            .then((data) => setComments(data))
+            .catch((error) => console.error('Error fetching comments:', error));
     }, []);
 
     const SpotData = [
         {
-            typesOfAttraction: "Nature",
-            name: "Enchanted River & Underwater Cave System (HERCUS)",
-            municipality: "Hinatuan",
-            image: "/assets/images/Enchanted-River.jpg",
+            typesOfAttraction: 'Nature',
+            name: 'Enchanted River & Underwater Cave System (HERCUS)',
+            municipality: 'Hinatuan',
+            image: '/assets/images/Enchanted-River.jpg',
             image_source: 'https://www.taraletsanywhere.com/wp-content/uploads/2022/11/enchanted-river.jpg',
             route: '/destinations/natures/enchanted',
             latitude: 8.4588191,
             longitude: 126.3547751,
-            Reviews: "4.6 (1, 696)"
-        }
+            Reviews: '4.6 (1, 696)',
+        },
     ];
 
     const [showAlert, setShowAlert] = useState(false);
@@ -149,20 +149,18 @@ export default function Index() {
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <div>
                         <p className="pb-4 text-lg md:text-base">
-                            <span className="font-bold">Lodestone Shores Resort</span> is a beautiful seaside retreat located in{' '}
-                            <span className="font-bold">Hinatuan, Surigao del Sur, in the Philippines</span>
-                            {', '}Situated along the pristine coastline, this resort offers stunning views of the Pacific Ocean, making it a perfect
-                            getaway for travelers seeking relaxation and adventure. It is easily accessible from the town center and is a great stop
-                            for those exploring Hinatuan’s famous attractions, such as the Enchanted River and nearby island destinations. With its
-                            peaceful ambiance and natural beauty, Lodestone Shores Resort provides a refreshing escape from the busy city life.
+                            The Enchanted River & Underwater Cave System (HERCUS) is a mesmerizing natural attraction located in Hinatuan, Surigao del
+                            Sur, Philippines. Known for its crystal-clear blue waters and mystical underwater cave formations, this river is a
+                            must-visit destination for nature lovers and adventure seekers. The river's enchanting beauty is enhanced by the
+                            surrounding lush greenery and the serene ambiance, making it a perfect spot for relaxation and exploration.
                         </p>
 
                         <p className="text-lg md:text-base">
-                            It is known for its cozy accommodations, well-maintained beachfront, and a variety of activities that allow guests to
-                            fully enjoy their stay. Visitors can take a dip in the clear waters, lounge on the sandy shore, or engage in water
-                            activities like snorkeling and kayaking. The resort also offers delicious local seafood dishes and has spaces for
-                            gatherings, making it an ideal spot for families, couples, and groups. Whether you’re looking to unwind by the sea or
-                            explore the wonders of Hinatuan, Lodestone Shores Resort provides a perfect balance of comfort and adventure.
+                            Visitors to the Enchanted River can enjoy activities such as swimming in the cool, refreshing waters, snorkeling to view
+                            the vibrant marine life, and exploring the underwater caves. The site also offers picnic areas and boat tours, allowing
+                            guests to fully immerse themselves in the natural splendor of the area. Whether you're looking to unwind in a tranquil
+                            setting or embark on an adventurous journey, the Enchanted River & Underwater Cave System provides an unforgettable
+                            experience.
                         </p>
                     </div>
                 </div>

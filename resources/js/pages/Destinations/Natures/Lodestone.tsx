@@ -1,10 +1,10 @@
-import CommentSection from '@/pages/Destinations/commentsection';
 import LandingNavbar from '@/components/own-navbar';
 import SpotsMap from '@/components/SpotsMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import CommentSection from '@/pages/Destinations/commentsection';
 import { type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FaHeart, FaStar } from 'react-icons/fa';
 
 export default function Index() {
@@ -15,9 +15,9 @@ export default function Index() {
 
     useEffect(() => {
         fetch(`/comments/fetch/${SpotData[0].name}`)
-            .then(response => response.json())
-            .then(data => setComments(data))
-            .catch(error => console.error('Error fetching comments:', error));
+            .then((response) => response.json())
+            .then((data) => setComments(data))
+            .catch((error) => console.error('Error fetching comments:', error));
     }, []);
 
     const SpotData = [
@@ -149,12 +149,11 @@ export default function Index() {
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <div>
                         <p className="pb-4 text-lg md:text-base">
-                            <span className="font-bold">Lodestone Shores Resort</span> is a beautiful seaside retreat located in{' '}
-                            <span className="font-bold">Hinatuan, Surigao del Sur, in the Philippines</span>
-                            {', '}Situated along the pristine coastline, this resort offers stunning views of the Pacific Ocean, making it a perfect
-                            getaway for travelers seeking relaxation and adventure. It is easily accessible from the town center and is a great stop
-                            for those exploring Hinatuan’s famous attractions, such as the Enchanted River and nearby island destinations. With its
-                            peaceful ambiance and natural beauty, Lodestone Shores Resort provides a refreshing escape from the busy city life.
+                            Lodestone Shores Resort is a beautiful seaside retreat located in Hinatuan, Surigao del Sur, in the Philippines Situated
+                            along the pristine coastline, this resort offers stunning views of the Pacific Ocean, making it a perfect getaway for
+                            travelers seeking relaxation and adventure. It is easily accessible from the town center and is a great stop for those
+                            exploring Hinatuan’s famous attractions, such as the Enchanted River and nearby island destinations. With its peaceful
+                            ambiance and natural beauty, Lodestone Shores Resort provides a refreshing escape from the busy city life.
                         </p>
 
                         <p className="text-lg md:text-base">

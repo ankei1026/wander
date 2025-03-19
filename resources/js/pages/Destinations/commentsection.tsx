@@ -55,7 +55,7 @@ export default function CommentSection({ destinationName, comments }) {
                     onChange={(e) => commentForm.setData('content', e.target.value)}
                 />
                 {commentForm.errors.content && <p className="text-red-500">{commentForm.errors.content}</p>}
-                <button type="submit" className="mt-2 rounded-md bg-blue-500 px-4 py-2 text-white" disabled={commentForm.processing}>
+                <button type="submit" className="cursor-pointer w-full text-center mt-2 rounded-md bg-blue-500 px-4 py-2 text-white" disabled={commentForm.processing}>
                     {commentForm.processing ? 'Posting...' : 'Post Comment'}
                 </button>
             </form>
