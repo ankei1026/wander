@@ -40,38 +40,33 @@ const DestinationCardContainer: React.FC = () => {
         {
             image: '/assets/images/Enchanted-River.jpg',
             title: 'Enchanted River ',
-            href: '/destinations/natures/enchanted',
+            href: '/destinations/natures/enchanted-river',
         },
         {
             image: '/assets/images/Lodestone.jpg',
             title: 'Lodestone Shores Resort',
             href: '/destinations/natures/lodestone',
         },
-        // {
-        //     image: '/assets/images/Rock Island Resort.jpg',
-        //     title: 'Rock Island Resort',
-        //     href: '/destinations/natures/rock-island-resort',
-        // },
-        // {
-        //     image: "/assets/images/Butuan.webp",
-        //     title: "Lubcon Falls",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Vanishing Island",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Britania Group of Islet",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Enchanted-River.jpg",
-        //     title: "Japanese Rock Formation",
-        //     href: "/",
-        // },
+        {
+            image: '/assets/images/Rock Island Resort.jpg',
+            title: 'Rock Island Resort',
+            href: '/destinations/natures/rock-island',
+        },
+        {
+            image: "/assets/images/Turtle IslandVanishing Island.jpg",
+            title: "Turtle Island/Vanishing Island",
+            href: "/destinations/natures/vanishing-island",
+        },
+        {
+            image: "/assets/images/Britania Group of Islets.jpg",
+            title: "Britania Group of Islets",
+            href: "/destinations/natures/britania-group-of-islets",
+        },
+        {
+            image: "/assets/images/Japanese Rock Formationjpg.jpg",
+            title: "Japanese Rock Formation",
+            href: "/destinations/natures/japanese-rock-formation",
+        },
         // {
         //     image: "/assets/images/Davao.jpeg",
         //     title: "Puting Buhangin Beach",
@@ -162,7 +157,7 @@ const DestinationCardContainer: React.FC = () => {
 export default function Index() {
     return (
         <>
-            <Head title="Hi" />
+            <Head title="Natures" />
             <LandingNavbar />
             <div className="px-3 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">

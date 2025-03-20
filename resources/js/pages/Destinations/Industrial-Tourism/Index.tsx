@@ -38,7 +38,7 @@ const DestinationsIndustrialTourism: React.FC<DestinationCategoryProps> = ({ ima
 const DestinationCardContainer: React.FC = () => {
     const DestinationCardItems = [
         {
-            image: '/assets/images/Amparitas Integrated Nature Park.jpg',
+            image: '/assets/images/Amparitas.jpg',
             title: 'Amparitas Integrated Nature Park',
             href: '/destinations/industrial-tourism/amparitas-integrated-nature-park',
         },
@@ -62,7 +62,7 @@ const DestinationCardContainer: React.FC = () => {
 export default function Index() {
     return (
         <>
-            <Head title="Hi" />
+            <Head title="Industrial Tourism" />
             <LandingNavbar />
             <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
@@ -74,7 +74,7 @@ export default function Index() {
                         Destinations
                     </Link>
                     <span>&gt;</span>
-                    <Link href="/destinations/natures" className="hover:underline">
+                    <Link href="/destinations/industrial-tourism" className="hover:underline">
                         Industrial Tourism
                     </Link>
                 </div>

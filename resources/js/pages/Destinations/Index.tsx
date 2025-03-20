@@ -33,10 +33,10 @@ const DestinationCategory: React.FC<DestinationCategoryProps> = ({ image, title,
 const DestinationCategoryContainer = () => {
     const categories = [
         { image: '/assets/images/Enchanted-River.jpg', title: 'Nature', href: '/destinations/natures' },
-        { image: '/assets/images/Amparitas Integrated Nature Park.jpg', title: 'Industrial Tourism', href: '/destinations/industrial-tourism' },
-        { image: '/assets/images/harip ocean beach.jpg', title: 'Recreational Facilities', href: '/destinations/recreational-facilities' },
-        { image: '/assets/images/Kubo Cafe.jpg', title: 'Customs and Traditions', href: '/destinations/customs-traditions' },
-        { image: '/assets/images/Bogac Cold Spring And Beto Lagoon.jpg', title: 'Health and Wellness', href: '/destinations/health-wellness' },
+        { image: '/assets/images/Amparitas.jpg', title: 'Industrial Tourism', href: '/destinations/industrial-tourism' },
+        { image: '/assets/images/Harip Ocean Side Beach.jpg', title: 'Recreational Facilities', href: '/destinations/recreational-facilities' },
+        { image: '/assets/images/Kubo Cafe.jpg', title: 'Customs and Traditions', href: '/destinations/customs-and-traditions' },
+        { image: '/assets/images/malinawa-cool-spring.jpg', title: 'Health and Wellness', href: '/destinations/health-and-wellness' },
     ];
 
     return (

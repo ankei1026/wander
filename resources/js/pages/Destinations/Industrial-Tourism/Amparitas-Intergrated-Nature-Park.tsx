@@ -1,25 +1,53 @@
 import LandingNavbar from '@/components/own-navbar';
 import SpotsMap from '@/components/SpotsMap';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import CommentSection from '@/pages/Destinations/commentsection';
 import { type SharedData } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaHeart, FaStar } from 'react-icons/fa';
 
 export default function Index() {
     const { auth } = usePage<SharedData>().props;
     const user = auth?.user;
 
-    const [showAlert, setShowAlert] = useState(false);
+    const [comments, setComments] = useState([]);
 
-    const { data, setData, post, errors, processing } = useForm({
+    useEffect(() => {
+        fetch(`/comments/fetch/${SpotData[0].name}`)
+            .then((response) => response.json())
+            .then((data) => setComments(data))
+            .catch((error) => console.error('Error fetching comments:', error));
+    }, []);
+
+    const SpotData = [
+        {
+            typesOfAttraction: 'Industrial Tourism',
+            name: 'AMPARITAS INTEGRATED NATURE PARK',
+            municipality: 'HINATUAN',
+            image: '/assets/images/Amparitas.jpg',
+            route: '/destinations/industrial-tourism/amparitas-integrated-nature-park',
+            image_source: 'https://visithinatuan.com/tourist-assistance-center/',
+            latitude: 8.383715,
+            longitude: 126.371475,
+            Reviews: '4.8 (23)',
+        },
+    ];
+
+    const [showAlert, setShowAlert] = useState(false);
+    const wishlistForm = useForm({
         destination_name: '',
         route: '',
         image: '',
         user_id: user?.id,
     });
 
-    function submit(e: React.FormEvent<HTMLFormElement>) {
+    const commentForm = useForm({
+        destination_name: SpotData[0].name, // Ensure destination_name is included
+        content: '',
+    });
+
+    function handleWishlistSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
         if (!user) {
@@ -28,7 +56,7 @@ export default function Index() {
             return;
         }
 
-        router.post('/wishlists', data, {
+        router.post('/wishlists', wishlistForm.data, {
             onSuccess: () => {
                 console.log('Added to Wishlist!');
             },
@@ -38,25 +66,26 @@ export default function Index() {
         });
     }
 
-    const SpotData = [
-        {
-            typesOfAttraction: 'Nature',
-            name: 'Lodestone Shores Resort',
-            municipality: 'Hinatuan',
-            image: '/assets/images/Lodestone.jpg',
-            route: '/destinations/natures/lodestone',
-            image_source: 'https://phshirt.com/surigao-del-sur/hinatuan/lodgestone-shores-resort-hinatuan/',
-            latitude: 8.3742,
-            longitude: 126.3345,
-            Reviews: '4.6 (41)',
-        },
-    ];
+    function submit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        if (!user) {
+            alert('Please sign in to post a comment.');
+            return;
+        }
+
+        commentForm.post('/comments', {
+            onSuccess: () => {
+                commentForm.setData('content', ''); // Clear input after successful submission
+            },
+        });
+    }
 
     const center = [SpotData[0].latitude, SpotData[0].longitude];
 
     return (
         <>
-            <Head title="Lodestone Shores Resort" />
+            <Head title={SpotData[0].name} />
             <LandingNavbar />
             <div className="px-3 pt-24 pb-8 text-sm sm:px-3 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
@@ -68,12 +97,8 @@ export default function Index() {
                         Destinations
                     </Link>
                     <span>&gt;</span>
-                    <Link href="/destinations/natures" className="hover:underline">
-                        Natures
-                    </Link>
-                    <span>&gt;</span>
-                    <Link href={SpotData[0].route} className="hover:underline">
-                        {SpotData[0].name}
+                    <Link href="/destinations/industrial-tourism" className="hover:underline">
+                        Industrial Tourism
                     </Link>
                 </div>
             </div>
@@ -87,13 +112,13 @@ export default function Index() {
                     <p className="flex items-center gap-2">
                         Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
-                    <form onSubmit={submit}>
+                    <form onSubmit={handleWishlistSubmit}>
                         <button
                             type="submit"
-                            className="flex items-center gap-2 font-bold hover:underline cursor-pointer"
+                            className="flex cursor-pointer items-center gap-2 font-bold hover:underline"
                             onClick={() => {
                                 if (!user) return;
-                                setData({
+                                wishlistForm.setData({
                                     destination_name: SpotData[0].name,
                                     route: SpotData[0].route,
                                     image: SpotData[0].image,
@@ -104,14 +129,13 @@ export default function Index() {
                             <FaHeart className="text-red-600" />
                             Add to Wishlist
                         </button>
-
                     </form>
                     {showAlert && (
-                            <Alert className="fixed top-5 left-1/2 -translate-x-1/2 transform rounded-lg bg-red-500 px-4 py-2 text-white shadow-lg">
-                                <AlertTitle className="font-bold">Sign in required</AlertTitle>
-                                <AlertDescription>Please sign in to add to wishlist.</AlertDescription>
-                            </Alert>
-                        )}
+                        <Alert className="fixed top-5 left-1/2 -translate-x-1/2 transform rounded-lg bg-red-500 px-4 py-2 text-white shadow-lg">
+                            <AlertTitle className="font-bold">Sign in required</AlertTitle>
+                            <AlertDescription>Please sign in to add to wishlist.</AlertDescription>
+                        </Alert>
+                    )}
                 </div>
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p>
@@ -125,26 +149,27 @@ export default function Index() {
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <div>
                         <p className="pb-4 text-lg md:text-base">
-                            <span className="font-bold">Lodestone Shores Resort</span> is a beautiful seaside retreat located in{' '}
-                            <span className="font-bold">Hinatuan, Surigao del Sur, in the Philippines</span>
-                            {', '}Situated along the pristine coastline, this resort offers stunning views of the Pacific Ocean, making it a perfect
-                            getaway for travelers seeking relaxation and adventure. It is easily accessible from the town center and is a great stop
-                            for those exploring Hinatuan’s famous attractions, such as the Enchanted River and nearby island destinations. With its
-                            peaceful ambiance and natural beauty, Lodestone Shores Resort provides a refreshing escape from the busy city life.
+                            Amparitas Integrated Nature Park is a stunning natural attraction located in Hinatuan, Surigao del Sur, Philippines. Known
+                            for its lush greenery, diverse wildlife, and serene ambiance, this park is a must-visit destination for nature lovers and
+                            adventure seekers. The park's enchanting beauty is enhanced by the surrounding forests and the tranquil environment,
+                            making it a perfect spot for relaxation and exploration.
                         </p>
 
                         <p className="text-lg md:text-base">
-                            It is known for its cozy accommodations, well-maintained beachfront, and a variety of activities that allow guests to
-                            fully enjoy their stay. Visitors can take a dip in the clear waters, lounge on the sandy shore, or engage in water
-                            activities like snorkeling and kayaking. The resort also offers delicious local seafood dishes and has spaces for
-                            gatherings, making it an ideal spot for families, couples, and groups. Whether you’re looking to unwind by the sea or
-                            explore the wonders of Hinatuan, Lodestone Shores Resort provides a perfect balance of comfort and adventure.
+                            Visitors to Amparitas Integrated Nature Park can enjoy activities such as hiking through scenic trails, bird watching, and
+                            exploring the diverse flora and fauna. The site also offers picnic areas and guided tours, allowing guests to fully
+                            immerse themselves in the natural splendor of the area. Whether you're looking to unwind in a peaceful setting or embark
+                            on an adventurous journey, Amparitas Integrated Nature Park provides an unforgettable experience.
                         </p>
                     </div>
                 </div>
-                <div className="relative z-10 mb-36 h-[40vh] w-full px-24 pt-8 pb-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                <div className="relative z-10 mb-24 h-[40vh] w-full px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <h3 className="mb-4 text-lg font-bold md:text-xl lg:text-2xl">{SpotData[0].name} on Maps</h3>
-                    <SpotsMap selectedTypes={['Nature']} destinationsData={SpotData} center={center} />
+                    <SpotsMap selectedTypes={SpotData[0].typesOfAttraction} destinationsData={SpotData} center={center} />
+                </div>
+
+                <div className="relative z-10 mb-12 h-[40vh] w-full px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
+                    <CommentSection destinationName={SpotData[0].name} comments={comments} />
                 </div>
             </div>
         </>

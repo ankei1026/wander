@@ -76,7 +76,7 @@ export default function Index() {
 
         commentForm.post('/comments', {
             onSuccess: () => {
-                commentForm.setData('content', ''); // Clear input after successful submission
+                commentForm.setData('content', '');
             },
         });
     }
@@ -85,7 +85,7 @@ export default function Index() {
 
     return (
         <>
-            <Head title="Lodestone Shores Resort" />
+            <Head title={SpotData[0].name} />
             <LandingNavbar />
             <div className="px-3 pt-24 pb-8 text-sm sm:px-3 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">

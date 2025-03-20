@@ -59,24 +59,24 @@ const DestinationCategoryContainer: React.FC = () => {
             href: '/destinations/natures',
         },
         {
-            image: '/assets/images/Amparitas Integrated Nature Park.jpg',
+            image: '/assets/images/Amparitas.jpg',
             title: 'Industrial Tourism',
             href: '/destinations/industrial-tourism',
         },
         {
-            image: '/assets/images/harip ocean beach.jpg',
+            image: '/assets/images/Harip Ocean Side Beach.jpg',
             title: 'Recreational Facilities',
             href: '/destinations/recreational-facilities',
         },
         {
             image: '/assets/images/Kubo Cafe.jpg',
             title: 'Customs and Traditions',
-            href: '/destinations/customs-traditions',
+            href: '/destinations/customs-and-traditions',
         },
         {
-            image: '/assets/images/Bogac Cold Spring And Beto Lagoon.jpg',
+            image: '/assets/images/malinawa-cool-spring.jpg',
             title: 'Health and Wellness',
-            href: '/destinations/health-wellness',
+            href: '/destinations/health-and-wellness',
         },
     ];
 

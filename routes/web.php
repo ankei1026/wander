@@ -30,31 +30,62 @@ Route::middleware([
         return Inertia::render('Destinations/Natures/Lodestone');
     });
 
-    Route::get('destinations/natures/enchanted', function () {
+    Route::get('destinations/natures/enchanted-river', function () {
         return Inertia::render('Destinations/Natures/Enchanted');
+    });
+
+    Route::get('destinations/natures/rock-island', function () {
+        return Inertia::render('Destinations/Natures/Rock-Island');
+    });
+
+    Route::get('/destinations/natures/japanese-rock-formation', function () {
+        return Inertia::render('Destinations/Natures/Japanese-Rock');
+    });
+
+
+    Route::get('/destinations/natures/britania-group-of-islets', function () {
+        return Inertia::render('Destinations/Natures/Britania-Island');
+    });
+
+    Route::get('destinations/natures/vanishing-island', function () {
+        return Inertia::render('Destinations/Natures/Vanishing-Island');
     });
 
     Route::get('destinations/industrial-tourism', function () {
         return Inertia::render('Destinations/Industrial-Tourism/Index');
     });
 
-    Route::get('destinations/industrial-tourism/amparitas-integrated-nature-park', function () {
-        return Inertia::render('Destinations/Industrial-Tourism/Amparitas-Integrated-Nature-Park');
+    Route::get('/destinations/industrial-tourism/amparitas-integrated-nature-park', function () {
+        return Inertia::render('Destinations/Industrial-Tourism/Amparitas-Intergrated-Nature-Park');
     });
 
     Route::get('destinations/customs-and-traditions', function () {
         return Inertia::render('Destinations/Customs-And-Traditions/Index');
     });
 
+
+    Route::get('destinations/health-and-wellness/kubo-kafe', function () {
+        return Inertia::render('Destinations/Customs-And-Traditions/Kubo-Cafe');
+    });
+
     Route::get('destinations/health-and-wellness', function () {
         return Inertia::render('Destinations/Health-And-Wellness/Index');
+    });
+
+
+    Route::get('destinations/health-and-wellness/malinawa-cool-spring', function () {
+        return Inertia::render('Destinations/Health-And-Wellness/Malinawa-Cool-Spring');
     });
 
     Route::get('destinations/recreational-facilities', function () {
         return Inertia::render('Destinations/Recreational-Facilities/Index');
     });
 
-    Route::get('survey', function() {
+    Route::get('destinations/recreational-facilities/harip-ocean-side-beach', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Harip-Ocean-Beach');
+    });
+
+    Route::get('survey', function () {
         return Inertia::render('Survey/Survey');
     });
 
