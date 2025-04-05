@@ -11,7 +11,7 @@ const FaqsData = [
     answer: "Environmental Rules – No littering, picking plants/corals, or disturbing wildlife."
   },
   {
-    question: "What is the best time to visit Surigao Del Sur?",
+    question: "What is the best month to visit Surigao Del Sur?",
     answer: "Summer Time it falls in the month of April & May."
   },
   {

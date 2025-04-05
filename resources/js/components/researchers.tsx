@@ -173,14 +173,8 @@ export default function ResearchersAndDeveloper() {
             src: '/assets/images/Kenneth.png',
         },
         {
-            quote: 'Transforming raw data into powerful insights—because numbers tell stories, and I make them speak loud and clear.',
-            name: 'Kenneth Borlado',
-            designation: 'Data Analyst',
-            src: '/assets/images/Galela.jpeg',
-        },
-        {
             quote: 'Innovating with data to drive success—because the future belongs to those who analyze.',
-            name: 'Galela',
+            name: 'Ronnel Galela',
             designation: 'Data Scientist',
             src: '/assets/images/Galela.jpeg',
         },

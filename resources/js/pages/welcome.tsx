@@ -12,6 +12,33 @@ import { Head, Link, usePage } from '@inertiajs/react';
 export default function Welcome() {
     const { auth } = usePage<SharedData>().props;
 
+    const festivals = [
+        { city: 'Surigao del Sur', festival: "Araw ng Surigao del Sur Ka'liga Tu Sur Festival", date: 'June 19' },
+        { city: 'Carrascal', festival: 'Pahinungod Festival', date: 'July 14-16(every 2 years)' },
+        { city: 'Cantilan', festival: 'Sirong Festival', date: 'August 14' },
+        { city: 'Madrid', festival: 'Magdadaro Festival', date: 'May 15' },
+        { city: 'Carmen', festival: 'Makong Kaumahan Festival', date: 'November 17' },
+        { city: 'Lanuza', festival: 'Lanuza Surfing Festival', date: '2nd week of November' },
+        { city: 'Cortes', festival: 'Kadagatan Festival', date: 'September 29 - October 1' },
+        { city: 'Tandag City', festival: 'Sangka-an Festival', date: '2nd week of September' },
+        { city: 'Tandag City', festival: 'Patronal Fiesta Celebration', date: 'September 8-10' },
+        { city: 'Tandag City', festival: 'Charter Day', date: 'June 23' },
+        { city: 'Tandag City', festival: 'Diwatahan Festival', date: '3rd Sunday of January' },
+        { city: 'Tago', festival: 'Kasuba-an Festival', date: 'August 23' },
+        { city: 'San Miguel', festival: 'Humayanon Festival', date: 'June 16' },
+        { city: 'Bayabas', festival: 'Gakit Festival', date: '2nd week of November' },
+        { city: 'Cagwait', festival: 'Kaliguan Festival', date: 'June 24' },
+        { city: 'Marihatag', festival: 'Abaca Festival', date: 'August 5' },
+        { city: 'San Augustin', festival: 'Kalumonan Festival', date: 'August 24 - 28' },
+        { city: 'Lianga', festival: 'Inato Festival', date: 'October 17' },
+        { city: 'Barobo', festival: 'Sarapang Festival', date: 'October 24' },
+        { city: 'Tagbina', festival: 'Kaalimayon Festival', date: 'June 21' },
+        { city: 'Hinatuan', festival: 'Paladong Festival', date: 'August 28' },
+        { city: 'Bislig City', festival: 'Tinuy-an Sayaw Festival', date: '3rd week of September' },
+        { city: 'Lingig', festival: 'Sidong Festival', date: 'August 10' },
+
+    ];
+
     return (
         <>
             <Head title="Home">
@@ -65,6 +92,37 @@ export default function Welcome() {
                     >
                         <Link href="/maps">Check it out</Link>
                     </Button>
+                </div>
+            </div>
+
+            <div className="bg-gray-white flex flex-col justify-center px-2 py-8 pt-16 text-center sm:px-6 md:px-24 lg:px-48">
+                <h2 className="mb-8 text-center text-3xl">
+                    <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Festivals</span> in Surigao del Sur
+                </h2>
+                <div className="overflow-x-auto shadow-lg rounded-lg">
+                    <table className="w-full border-collapse text-left">
+                        <thead className="bg-gradient-to-r from-red-500 to-red-700 text-white">
+                            <tr>
+                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">City/Municipality</th>
+                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">Festivals/Events</th>
+                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-200 bg-white">
+                            {festivals.map((festival, index) => (
+                                <tr
+                                    key={index}
+                                    className={`hover:bg-gray-100 ${
+                                        index % 2 === 0 ? 'bg-gray-50' : 'bg-white'
+                                    } transition-colors duration-200`}
+                                >
+                                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{festival.city}</td>
+                                    <td className="px-6 py-4 text-sm text-gray-700">{festival.festival}</td>
+                                    <td className="px-6 py-4 text-sm text-gray-700">{festival.date}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             </div>
 

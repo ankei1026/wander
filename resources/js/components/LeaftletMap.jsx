@@ -7,6 +7,7 @@ import L from 'leaflet';
 import 'leaflet-routing-machine';
 import geoJsonData from '@/components/geodata';
 import pinlocation from '@/components/pin-location.svg';
+import redpinlocation from '@/components/red-pin-location.webp';
 import './MapComponent.css'
 
 
@@ -20,9 +21,9 @@ const customIcon = L.icon({
 
 // Define custom icon for routing
 const routingIcon = L.icon({
-    iconUrl: pinlocation, // Ensure the path is correct
-    iconSize: [32, 32], // Adjust size as needed
-    iconAnchor: [16, 32], // Center bottom of icon
+    iconUrl: redpinlocation, // Ensure the path is correct
+    iconSize: [32, 52], // Adjust size as needed
+    iconAnchor: [16, 52], // Center bottom of icon
     popupAnchor: [0, -32], // Adjust popup position
 });
 
