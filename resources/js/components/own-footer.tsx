@@ -1,3 +1,4 @@
+import { Link } from "lucide-react";
 import React from "react";
 
 const LandingFooter: React.FC = () => {
@@ -71,6 +72,7 @@ const LandingFooter: React.FC = () => {
 
                         <ul className="mt-6 space-y-4">
                             <li>Provincial Tourism</li>
+                            <li>Mary Vil C. Chan</li>
                         </ul>
                     </div>
 
@@ -81,6 +83,18 @@ const LandingFooter: React.FC = () => {
 
                         <ul className="mt-6 space-y-4">
                             <li>Andrei Varela</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p className="text-sm font-semibold tracking-widest text-gray-400 uppercase">
+                            Provincial Tourism Office
+                        </p>
+
+                        <ul className="mt-6 space-y-4">
+                            <li>(086) 211-3947</li>
+                            <li>tourismdivision2016@gmail.com</li>
+                            <Link href="https://www.facebook.com/ProvincialTourismOfficeofSurSur">Facebook - Provincial Tourism Office of Surigao del Sur</Link>
                         </ul>
                     </div>
                 </div>
