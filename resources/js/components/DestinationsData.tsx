@@ -72,6 +72,16 @@ const destinationsData = [
     },
     {
         typesOfAttraction: 'Nature',
+        name: 'Tinuy an  Falls',
+        image: 'assets/images/tinuy an falls.jpg',
+        image_source: 'https://www.travelingmorion.com/2013/09/travel-diaries-tinuy-falls-of-bislig.html#google_vignette',
+        municipality: 'Bislig',
+        latitude: 8.1813,
+        longitude: 126.2056,
+        Reviews: '4.6 (1,295)',
+    },
+    {
+        typesOfAttraction: 'Nature',
         name: 'Green Falls',
         image: 'assets/images/Green Falls.jpg',
         image_source: 'https://www.facebook.com/photo/?fbid=3791990414224648&set=pb.100063629988364.-2207520000',
@@ -107,8 +117,8 @@ const destinationsData = [
         image: 'assets/images/Magkawas Falls & Green Paradise.jpg',
         image_source:
             'https://www.google.com/search?q=Magkawas+Falls+%26+Green+Paradise&rlz=1C1KNTJ_enPH1033PH1033&oq=Magkawas+Falls+%26+Green+Paradise&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MgYIARBFGEAyCggCEAAYgAQYogQyCggDEAAYgAQYogQyCggEEAAYgAQYogQyBwgFEAAY7wUyBwgGEAAY7wXSAQc0MjNqMGo0qAIAsAIA&sourceid=chrome&ie=UTF-8&lqi=Ch9NYWdrYXdhcyBGYWxscyAmIEdyZWVuIFBhcmFkaXNlWiEiH21hZ2thd2FzIGZhbGxzICYgZ3JlZW4gcGFyYWRpc2WSARJ0b3VyaXN0X2F0dHJhY3Rpb26qAW0QASojIh9tYWdrYXdhcyBmYWxscyAmIGdyZWVuIHBhcmFkaXNlKAAyHxABIhul7ZUsszbp-i-V3vsfM4fHQmzCtKnTXF5VD8IyIxACIh9tYWdrYXdhcyBmYWxscyAmIGdyZWVuIHBhcmFkaXNl#rlimm=11882150448413651432&lpg=cid:CgIgAQ%3D%3D,ik:CAoSFkNJSE0wb2dLRUlDQWdJRGpoYlhDT1E%3D',
-        latitude: 9.2336,
-        longitude: 126.0604,
+        latitude: 9.24,
+        longitude: 126.083,
         Reviews: '4.0 (2)',
     },
     {
@@ -137,10 +147,9 @@ const destinationsData = [
         municipality: 'Cantilan',
         image: 'assets/images/LIBTONG COVE.jpg',
         image_source: 'https://libtongcoveinsurigaodelsur.wordpress.com/2017/10/05/the-splendid-libtong-cove-in-cantilan-surigao-del-sur/',
-        latitude: 9.4,
-        longitude: 125.95,
+        latitude: 9.41,
+        longitude: 125.925,
         Reviews: 'None',
-        // Unchange
     },
     {
         typesOfAttraction: 'Nature',
@@ -188,57 +197,6 @@ const destinationsData = [
         longitude: 126.1247148,
         Reviews: '4.5 (140)',
     },
-    {
-        typesOfAttraction: 'Nature',
-        name: 'Calangat Ginha Wall & River',
-        municipality: 'San Miguel',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 8.99,
-        longitude: 126.29,
-        Reviews: 'None',
-        // Unchange
-    },
-
-    {
-        typesOfAttraction: 'Nature',
-        name: ' WATER DAMSAGBAYAN',
-        municipality: 'SAN MIGUEL SDS',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 8.3876,
-        longitude: 126.3586,
-        Reviews: 'None',
-        // Unchange
-    },
-    // {
-    //     typesOfAttraction: "Nature",
-    //     name: "TINA GREEN LAGOON",
-    //     municipality: "SAN MIGUEL SDS",
-    //     latitude: 8.635,
-    //     longitude: 126.445,
-    // },
-    // {
-    //   typesOfAttraction: "Nature",
-    //   name: "UMALAG SEA OF FOG",
-    //   municipality: "SAN MIGUEL SDS",
-    //   latitude: null,
-    //   longitude: null
-    // },
-    // {
-    //     typesOfAttraction: "Nature",
-    //     name: "HUBASON ADVENTURE TRAIL",
-    //     municipality: "CARMEN",
-    //     latitude: 8.7894,
-    //     longitude: 126.5447,
-    // },
-    // {
-    //   typesOfAttraction: "Nature",
-    //   name: "LIBAS SU SUD HOT & COLD SPRING",
-    //   municipality: "SAN MIGUEL SDS",
-    //   latitude: null,
-    //   longitude: null
-    // },
     {
         typesOfAttraction: 'Nature',
         name: 'MARIHATAG TREE PARK',
@@ -291,18 +249,17 @@ const destinationsData = [
         longitude: 126.1578,
         Reviews: '4.6 (26)',
     },
-
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Landong Bay',
-        municipality: 'Hinatuan',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 8.383715,
-        longitude: 126.371475,
-        Reviews: 'None',
-        // Unchange
-    },
+    // {
+    //     typesOfAttraction: 'Sports and Recreational Facilities',
+    //     name: 'Landong Bay',
+    //     municipality: 'Hinatuan',
+    //     image: 'assets/images/',
+    //     image_source: '',
+    //     latitude: 8.383715,
+    //     longitude: 126.371475,
+    //     Reviews: 'None',
+    //     // Unchange
+    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'Harip Ocean Side Beach',
@@ -408,17 +365,6 @@ const destinationsData = [
     },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Cagwait Cove',
-        municipality: 'Cagwait',
-        image: 'assets/images/CagwaitWhiteBeach.jpg',
-        image_source: 'https://en.wikipedia.org/wiki/Cagwait#/media/File:Cagwait_White_Beach.jpg',
-        latitude: 8.881,
-        longitude: 126.29,
-        Reviews: '4.5 (66)',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'SeaPark Fishpen & Resort ',
         municipality: 'Cagwait',
         image: 'assets/images/SeaPark Fishpen & Resort .jpg',
@@ -440,16 +386,6 @@ const destinationsData = [
     },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
-        name: "Eliza's Lodging House",
-        municipality: 'Cagwait',
-        image: 'assets/images/Elizas Lodging House.jpg',
-        image_source: 'https://www.facebook.com/eliza.lodginghouse/photos/pb.100064051929941.-2207520000/1021219727896422/?type=3',
-        latitude: 8.9108,
-        longitude: 126.2954,
-        Reviews: '3.0 (1)',
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'CocoCay Beach Resort',
         municipality: 'Tago',
         image: 'assets/images/CocoCay Beach Resort.jpg',
@@ -465,19 +401,10 @@ const destinationsData = [
         image: 'assets/images/Lanuza Surfing Paradise.webp',
         image_source:
             'https://www.google.com/search?sca_esv=c4814c8ed9710a8a&rlz=1C1KNTJ_enPH1033PH1033&sxsrf=AHTn8zqiIWpn6mLDUHvVFf7zRI9k3xhsyQ:1742126474640&q=lanuza+surigao+del+sur+Lanuza+Surfing+Paradise&uds=ABqPDvztZD_Nu18FR6tNPw2cK_RR9Vr91xAgBlmI-XBXTHfZbMz_LL2Lyj8BsO_nFnT9lpmstIuuBB_qNPUJbk-Q2vza-U6Ur1NsG9r93dgEs3kwqUfzqsiK6ng2tWXw7mLQq10uY4-1sbro2uN47pALUACZ7UeoK8lZmSy54-S5vsdDWXkgTbg&udm=2&sa=X&ved=2ahUKEwjp2rLtxo6MAxW9dfUHHTdDBsQQxKsJegQIDRAB&ictx=0&biw=1600&bih=811&dpr=1#vhid=oTDjlHC6uAuLFM&vssid=mosaic',
-        latitude: 9.2333,
+        latitude: 9.2378,
         longitude: 126.0667,
         Reviews: '4.2 (19)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "Bayod sa Badjang Surfing Paradise",
-    //     municipality: "Lanuza",
-    //     latitude: 9.7578,
-    //     longitude: 126.0528,
-    //     Reviews: "4.3 (4)"
-
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'Calmares Beach',
@@ -488,61 +415,17 @@ const destinationsData = [
         longitude: 126.0604,
         Reviews: '4.7 (3)',
     },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Beatriz Resort',
-        municipality: 'Lanuza',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 9.233,
-        longitude: 126.083,
-        Reviews: 'None',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Zarraga Beach',
-        municipality: 'Lanuza',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 9.233,
-        longitude: 126.083,
-        Reviews: 'None',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Jackie & Cris Beach',
-        municipality: 'Lanuza',
-        image: 'assets/images/Jackie and Cris Beach.jpg',
-        image_source: 'https://www.facebook.com/photo/?fbid=2614346648752184&set=a.127220997464774',
-        latitude: 9.233,
-        longitude: 126.083,
-        Reviews: 'None',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Eya-Castillo Resort',
-        municipality: 'Lanuza',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 9.233,
-        longitude: 126.083,
-        Reviews: '5.0 (1)',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Simple Sandy Shore',
-        municipality: 'Lanuza',
-        image: 'assets/images/',
-        image_source: '',
-        latitude: 9.233,
-        longitude: 126.083,
-        Reviews: 'None',
-        // Unchange
-    },
+    // {
+    //     typesOfAttraction: 'Sports and Recreational Facilities',
+    //     name: 'Zarraga Beach',
+    //     municipality: 'Lanuza',
+    //     image: 'assets/images/',
+    //     image_source: '',
+    //     latitude: 9.24,
+    //     longitude: 126.083,
+    //     Reviews: 'None',
+    //     // Unchange
+    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: "Tata's Viewdeck",
@@ -557,19 +440,12 @@ const destinationsData = [
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'Punta Leaf Resort',
         municipality: 'Lanuza',
-        image: 'assets/images/',
+        image: 'assets/images/punta leaf beach resort.png',
         image_source: '',
-        latitude: 9.2333,
-        longitude: 126.0667,
+        latitude: 9.2339,
+        longitude: 126.0604,
         Reviews: '4.0 (5)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "Eduardo Ronquillo Beach Resort",
-    //     municipality: "Lanuza",
-    //     latitude: 9.233,
-    //     longitude: 126.083,
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'La Vecchia Spiaggia Glamping',
@@ -588,8 +464,8 @@ const destinationsData = [
         image: '/assets/images/Agila White Beach Resort.jpg',
         image_source:
             'https://www.google.com/search?gs_ssp=eJzj4tVP1zc0zElLSqk0y64yYLRSNagwNjYwTrE0NjQ0NE5NNksxtzKosEhMM7U0TzO0TDM0SjJLNfCSSEzPzElUKM_ILElVSEpNTM5QKEotzi8qAQCdBBha&q=agila+white+beach+resort&oq=&gs_lcrp=EgZjaHJvbWUqGwgAEC4YJxivARjHARi6Ahi7AhjqAhiMBBiOBTIbCAAQLhgnGK8BGMcBGLoCGLsCGOoCGIwEGI4FMgwIARAjGCcY6gIYjAQyDAgCECMYJxjqAhiMBDIMCAMQIxgnGOoCGIwEMgwIBBAjGCcY6gIYjAQyDAgFECMYJxjqAhiMBDIMCAYQIxgnGOoCGIwEMgwIBxAjGCcY6gIYjAQyEggIEC4YJxjHARjqAhjRAxiMBDIMCAkQIxgnGOoCGIwEMgwIChAjGCcY6gIYjAQyDAgLECMYJxjqAhiMBDIMCAwQIxgnGOoCGIwEMgwIDRAjGCcY6gIYjAQyDAgOECMYJxjqAhiMBNIBBi0xajBqOagCD7ACAQ&client=ms-android-huawei-rev1&sourceid=chrome-mobile&ie=UTF-8#ebo=0 ',
-        latitude: 9.3356,
-        longitude: 125.9769,
+        latitude: 9.39694,
+        longitude: 125.98672,
         Reviews: '4.4 (51)',
     },
     {
@@ -620,8 +496,8 @@ const destinationsData = [
         image: 'assets/images/Buyayo Beach Resort.jpg',
         image_source:
             'https://www.google.com/search?sca_esv=aa4709d8f74669be&sxsrf=AHTn8zrvVZCql_zigsRYkjd3DTq4gpRR9w:1739206763139&q=buyayao+beach+resort+cantilan+surigao+del+sur&source=lnms&fbs=ABzOT_DnPN66xNYYiVBYF80MNa9-sQi9rm73-sjQ_mHDoWVwrqH_WiEf0n1GV4y1E_REuGJIjoVxUNvkpx0-XLVTK5FFO2e5HAMxyfy6g5CjFjyh-9pwCHqx-meCXVwT5RQeYKyl874laeBmoBWzZACElpNE6q39b_XZZWz8LMkdQuof_IQI04Z3uznTdD5OURq_NjYjVwmGJgMRj5qu9aaIbasfAm4zny2OxY4UEQesyKrzsQusBGg&sa=X&ved=2ahUKEwiI-7qKyrmLAxWFsVYBHcMzAhoQ0pQJegQIEBAB&biw=396&bih=730&dpr=2.73#ebo=0',
-        latitude: 9.3348914,
-        longitude: 125.9757016,
+        latitude: 9.3787478,
+        longitude: 125.9837054,
         Reviews: '4.6 (11)',
     },
     {
@@ -661,19 +537,10 @@ const destinationsData = [
         municipality: 'Cantilan',
         image: 'assets/images/Ininjakan Beach Resort.jpeg',
         image_source: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7ZeGVdBigdVxDgZS323kmp3wFMFIx4dpySSfuBf69ja3z2K0YpkFrzHLR&s=10 ',
-        latitude: 9.3356,
-        longitude: 125.9769,
+        latitude: 9.419,
+        longitude: 126.025,
         Reviews: '4.3 (15)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "JUANA-IRENIA BEACH RESORT",
-    //     municipality: "Cantilan",
-    //     latitude: 8.885,
-    //     longitude: 126.695,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'MAHAYAHAY BEACH',
@@ -685,15 +552,6 @@ const destinationsData = [
         longitude: 125.9784054,
         Reviews: '4.4 (16)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "MC TABIN'S BEACH RESORT",
-    //     municipality: "Cantilan",
-    //     latitude: 8.895,
-    //     longitude: 126.705,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'SAN PEDRO COUNTRY FARM RESORT & EVENT CENTER, INC.',
@@ -701,8 +559,8 @@ const destinationsData = [
         image: '/assets/images/San Pedro Country Farm Resort and Event Center Inc.jpeg',
         image_source:
             'https//www.google.com/search?sca_esv=aa4709d8f74669be&q=san+pedro+country+farm&udm=2&fbs=ABzOT_BF2BQKolEz0Jz2KKb_4ZjDZ8R99aiy1vHXPUvKlMD_owXJuSJp1BvNBFRzUG6jPnRll_oK9AwN1BDA7MTyTS5JfpPuqtQiJ8NGRyLTvOAs1hoTS7WE93rheOMF4U1VADGnCqxh83YCaYhe64CpD0iiFmH67SaCKxDCqbTdRzhjrA-Ubk_7pjwakvxnXzEK9Gnslb7s73iNdONFHoHhGyhx3yT5yrHTkukn1aRsAd3cpghiMp4&sa=X&ved=2ahUKEwjkpuqqu7mLAxWYr1YBHY82HJUQtKgLegQIDhAB&biw=424&bih=784&dpr=2.55#vhid=-c8n9djSx2vAgM&vssid=mosaic ',
-        latitude: 9.3356,
-        longitude: 125.9769,
+        latitude: 9.3477,
+        longitude: 125.9687,
         Reviews: '4.5 (171)',
     },
     {
@@ -838,27 +696,19 @@ const destinationsData = [
         municipality: 'Lianga',
         image: 'assets/images/Gran Ola Surf Camp Inc..jpg',
         image_source: 'https://www.facebook.com/photo/?fbid=891507106325569&set=a.416514110491540',
-        latitude: 8.6333,
-        longitude: 126.0833,
+        latitude: 8.643,
+        longitude: 126.096113,
         Reviews: '4.0 (101)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "GY'S BEACH RESORT",
-    //     municipality: "Lianga",
-    //     latitude: 8.97,
-    //     longitude: 126.78,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
+
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'SIMPLICIO BEACH RESORT',
         municipality: 'LIANGA',
         image: 'assets/images/SIMPLICIO BEACH RESORT.jpg',
         image_source: 'https://www.facebook.com/105542108488681/photos/pb.100071050013815.-2207520000/170687858640772/?type=3',
-        latitude: 8.6333,
-        longitude: 126.1,
+        latitude: 8.6324,
+        longitude: 126.094113,
         Reviews: '4.5 (10)',
     },
     {
@@ -877,8 +727,8 @@ const destinationsData = [
         municipality: 'LIANGA',
         image: 'assets/images/SEA HOI BEACH RESORT.jpg',
         image_source: 'https://www.facebook.com/photo?fbid=481590567309487&set=pb.100063756437624.-2207520000',
-        latitude: 8.6333,
-        longitude: 126.1,
+        latitude: 8.6163,
+        longitude: 126.0843,
         Reviews: '4.0 (10)',
     },
     {
@@ -887,8 +737,8 @@ const destinationsData = [
         municipality: 'LIANGA',
         image: 'assets/images/VILLA GREATA BEACH RESORT.jpg',
         image_source: 'https://www.facebook.com/photo/?fbid=507467538194842&set=pb.100067947999258.-2207520000',
-        latitude: 8.6333,
-        longitude: 126.1,
+        latitude: 8.66793,
+        longitude: 126.13236,
         Reviews: '2.6 (14)',
     },
     {
@@ -901,13 +751,6 @@ const destinationsData = [
         longitude: 126.0935,
         Reviews: '4.0 (7)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "MARIA'S BEACH RESORT",
-    //     municipality: "LIANGA",
-    //     latitude: 9.0,
-    //     longitude: "None"
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'QUENCEES BEACH RESORT',
@@ -919,33 +762,7 @@ const destinationsData = [
         longitude: 126.0935,
         Reviews: '4.0 (1)',
     },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "JUNMERL BEACH RESORT",
-    //     municipality: "LIANGA",
-    //     latitude: 9.01,
-    //     longitude: 126.82,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "ELDAO BEACH RESORT",
-    //     municipality: "LIANGA",
-    //     latitude: 9.015,
-    //     longitude: 126.825,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
-    // {
-    //     typesOfAttraction: "Sports and Recreational Facilities",
-    //     name: "HITOMA BEACH RESORT",
-    //     municipality: "CORTES",
-    //     latitude: 9.09,
-    //     longitude: 126.9,
-    //     Reviews: "None"
-    //     // Unchange
-    // },
+
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'CRESTITA BEACH RESORT',
@@ -957,14 +774,6 @@ const destinationsData = [
         longitude: 126.15,
         Reviews: '5,0 (7)',
     },
-    // {
-    //     typesOfAttraction: "Health and Wellness",
-    //     name: "SILOP COLD SPRING",
-    //     municipality: "LANUZA",
-    //     latitude: 9.757131,
-    //     longitude: 125.513763,
-    //     Reviews: "4.5 (2)"
-    // },
     {
         typesOfAttraction: 'Health and Wellness',
         name: 'MALINAWA COOL SPRING',
@@ -977,20 +786,6 @@ const destinationsData = [
         Reviews: '3.5 (3)',
     },
 
-    // {
-    //     typesOfAttraction: "Health and Wellness",
-    //     name: "SIAGAO DAMAGAN SPRING",
-    //     municipality: "SAN MIGUEL SDS",
-    //     latitude: 9.155,
-    //     longitude: 126.965,
-    // },
-    // {
-    //     typesOfAttraction: "Health and Wellness",
-    //     name: "CASTILLO HOT AND COLD SPRING",
-    //     municipality: "SAN MIGUEL SDS",
-    //     latitude: 9.16,
-    //     longitude: 126.97,
-    // },
     {
         typesOfAttraction: 'Customs and Tradition',
         name: 'KUBO KAFÉ',

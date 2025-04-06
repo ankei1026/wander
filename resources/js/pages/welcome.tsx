@@ -36,7 +36,68 @@ export default function Welcome() {
         { city: 'Hinatuan', festival: 'Paladong Festival', date: 'August 28' },
         { city: 'Bislig City', festival: 'Tinuy-an Sayaw Festival', date: '3rd week of September' },
         { city: 'Lingig', festival: 'Sidong Festival', date: 'August 10' },
+    ];
 
+    const establishments = [
+        { type: 'Hotel', name: 'Villa Maria Luisa Inc.', location: 'San Agustin Sur, Tandag City', contact_number: '09308888801' },
+
+        // Mabuhay Accommodation
+        { type: 'Mabuhay Accommodation', name: 'G and A Seaside Resort', location: 'Poblacion, Cagwait', contact_number: '09177025674' },
+        { type: 'Mabuhay Accommodation', name: 'Monica del Sol Resort', location: 'Cagwait', contact_number: '09161017861' },
+        { type: 'Mabuhay Accommodation', name: 'JPL Sandscape Resort', location: 'Lactudan, Cagwait', contact_number: '09270322630' },
+        { type: 'Mabuhay Accommodation', name: 'Kaliguan Beach Resort', location: 'Poblacion, Cagwait', contact_number: '09317475915' },
+        { type: 'Mabuhay Accommodation', name: 'Hinatuan Adventure Park', location: 'Talisay, Hinatuan', contact_number: '09381192885' },
+        { type: 'Mabuhay Accommodation', name: 'Kamayo Hostel', location: 'Zone II, Hinatuan', contact_number: '09564057923' },
+        { type: 'Mabuhay Accommodation', name: 'DaVince Hidden Paradise Resort', location: 'Hinatuan', contact_number: '09182469155' },
+        { type: 'Mabuhay Accommodation', name: 'Avisha Suites', location: 'Hinatuan', contact_number: '09993881828' },
+        { type: 'Mabuhay Accommodation', name: 'La Entrada Resort and Restaurant', location: 'Britania, San Agustin', contact_number: '09178132783' },
+        { type: 'Mabuhay Accommodation', name: 'Mapane Sotirela Beach Resort', location: 'Salvacion, San Agustin', contact_number: '09212923884' },
+        {
+            type: 'Mabuhay Accommodation',
+            name: "Ysha's RestoHouse and Catering Services",
+            location: 'Britania, San Agustin',
+            contact_number: '09614845631',
+        },
+        { type: 'Mabuhay Accommodation', name: "O's Landing Beach Resort", location: 'Britania, San Agustin', contact_number: '09672118467' },
+
+        // Agri Tourism Camp / Farm Stay
+        { type: 'Agri Tourism Camp / Farm Stay', name: 'Alameda Farm, Inc.', location: 'Cala, San Agustin', contact_number: '09172092077' },
+
+        // Agri Tourism Farm Site
+        {
+            type: 'Agri Tourism Farm Site',
+            name: 'City Organic Agri-fishery Tourism Complex',
+            location: 'Santa Cruz, Bislig City',
+            contact_number: '09399146198',
+        },
+
+        // Homestay
+        { type: 'Homestay', name: 'Filomena Leisure Parks CO', location: 'Britania, San Agustin', contact_number: '09399146198' },
+
+        // Tour Guide (Community Guide)
+        { type: 'Tour Guide (Community Guide)', name: 'Monaliza Costuya Baliguat', location: 'Carrascal', contact_number: '09562247776' },
+        { type: 'Tour Guide (Community Guide)', name: 'Marissa De Castro Manzano', location: 'Maharlika, Hinatuan', contact_number: '09064605722' },
+        { type: 'Tour Guide (Community Guide)', name: 'Angelina Nazareno Martizano', location: 'Hinatuan', contact_number: '09088630621' },
+
+        // Tourist Land Transport
+        {
+            type: 'Tourist Land Transport',
+            name: 'JODAB Transport Service Cooperative',
+            location: 'Mangagoy, Bislig City',
+            contact_number: '09480340576',
+        },
+        {
+            type: 'Tourist Land Transport',
+            name: 'Carrascal-Cantilan-Madrid-Carmen-Lanuza Transport Cooperative',
+            location: 'Pag Antayan, Cantilan',
+            contact_number: '09700393773',
+        },
+
+        // Travel Agency
+        { type: 'Travel Agency', name: 'JVP International Travel and Tours', location: 'Tandag City', contact_number: '09999977865' },
+
+        // Travel and Tour Agency
+        { type: 'Travel and Tour Agency', name: 'CMCCL Travel and Tours', location: 'Pag Antayan, Cantilan', contact_number: '09700393773' },
     ];
 
     return (
@@ -56,7 +117,7 @@ export default function Welcome() {
             </div>
 
             <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-8 text-2xl font-bold">
+                <h2 className="mb-8 text-3xl font-bold">
                     Welcome to <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Surigao del Sur</span> Where
                     Adventure Meets Serenity!
                 </h2>
@@ -64,6 +125,44 @@ export default function Welcome() {
                     Your Gateway to Nature’s Hidden Treasures! Discover pristine beaches, majestic waterfalls, and lush forests that offer a perfect
                     escape from the hustle and bustle of city life. Immerse yourself in the rich cultural heritage and warm hospitality of the locals
                     as you explore this hidden gem.
+                </p>
+            </div>
+
+            <div className="bg-gray-100 px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
+                <h2 className="mb-8 text-3xl font-bold">
+                    Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">History</span> ⏳
+                </h2>
+                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
+                    Old folks still like to recount how some Visayan fishermen, forced by strong currents in what is now Surigao Strait, sought refuge
+                    in one of the huts somewhere in the province. The locals or Mamanwas thought the fishermen wanted to take the hut by force or by
+                    “agaw”. This term was given the prefix “suri” and “Suriagaw” was formed. In time, it was shortened to Surigao. Still another
+                    version recounts that, before the Spaniards came, the original inhabitants were the Mamanwas and Manobos. The Visayans then came
+                    and settled on the island with the natives. One of the natives was Saliagao, who lived by the mouth of the river. From his name
+                    came “Surigao”.
+                </p>
+                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
+                    But no matter how Surigao got its name, it is a fact that Surigao del Sur being a marvel in terms of natural resources, is already
+                    an indispensable part of the Philippine Map.
+                </p>
+
+                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
+                    Surigao del Sur was created as the 56th independent Philippine province on June 19, 1960 by virtue of House Bill No. 3058 also
+                    known as Republic Act No. 2786 authored by then Representative Reynaldo P. Honrado. It was formally created and inaugurated on
+                    September 18, 1960 at the capital town of Tandag, the seat of the Provincial government. Its first appointed and elected Governor
+                    was the late Recaredo B. Castillo, followed by the late Gov. Adela Serra Ty.
+                </p>
+            </div>
+
+            <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
+            <h2 className="mb-8 text-3xl font-bold">
+                    Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Geography</span> 🌍
+                </h2>
+                <p className="mt-4 text-lg sm:px-0 md:px-0 lg:px-0">
+                    Surigao del Sur is naturally advantaged. It is located at the northeastern coast of Mindanao facing the Pacific Ocean. It is
+                    approximately 300 kilometers in length and 50 kilometers at its widest stretch. It is bounded on the Northwest by the Province of
+                    Surigao del Norte; on the Southeast by Davao Oriental; on the East by the Pacific Ocean; and on the West and Southwest by the
+                    provinces of Agusan del Norte and Agusan del Sur. The Diwata Mountain Range lines the northwestern boundaries of the province.
+                    Surigao del Sur is a province of the infant CARAGA REGION.
                 </p>
             </div>
 
@@ -99,26 +198,58 @@ export default function Welcome() {
                 <h2 className="mb-8 text-center text-3xl">
                     <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Festivals</span> in Surigao del Sur
                 </h2>
-                <div className="overflow-x-auto shadow-lg rounded-lg">
+                <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left">
                         <thead className="bg-gradient-to-r from-red-500 to-red-700 text-white">
                             <tr>
-                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">City/Municipality</th>
-                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">Festivals/Events</th>
-                                <th className="px-6 py-4 text-sm font-semibold uppercase tracking-wider">Date</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">City/Municipality</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Festivals/Events</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Date</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 bg-white">
                             {festivals.map((festival, index) => (
                                 <tr
                                     key={index}
-                                    className={`hover:bg-gray-100 ${
-                                        index % 2 === 0 ? 'bg-gray-50' : 'bg-white'
-                                    } transition-colors duration-200`}
+                                    className={`hover:bg-gray-100 ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'} transition-colors duration-200`}
                                 >
                                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{festival.city}</td>
                                     <td className="px-6 py-4 text-sm text-gray-700">{festival.festival}</td>
                                     <td className="px-6 py-4 text-sm text-gray-700">{festival.date}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div className="flex flex-col justify-center bg-gray-100 px-2 py-8 pt-16 text-center sm:px-6 md:px-24 lg:px-48">
+                <h2 className="mb-8 text-center text-3xl">
+                    Tourism Related{' '}
+                    <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">
+                        Estabhlishments and City Tour Guides
+                    </span>
+                </h2>
+                <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left">
+                        <thead className="bg-gradient-to-r from-red-500 to-red-700 text-white">
+                            <tr>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Type</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Name</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Location</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Contact Number</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-200 bg-white">
+                            {establishments.map((establishments, index) => (
+                                <tr
+                                    key={index}
+                                    className={`hover:bg-gray-100 ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'} transition-colors duration-200`}
+                                >
+                                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{establishments.type}</td>
+                                    <td className="px-6 py-4 text-sm font-medium text-gray-900">{establishments.name}</td>
+                                    <td className="px-6 py-4 text-sm text-gray-700">{establishments.location}</td>
+                                    <td className="px-6 py-4 text-sm text-gray-700">{establishments.contact_number}</td>
                                 </tr>
                             ))}
                         </tbody>
