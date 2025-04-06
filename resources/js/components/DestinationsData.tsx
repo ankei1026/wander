@@ -56,9 +56,20 @@ const destinationsData = [
         image: '/assets/images/Japanese Rock Formationjpg.jpg',
         image_source:
             'https://lh3.googleusercontent.com/gps-cs-s/AB5caB9duYWb8DVnz16xEbeaGyIp14mtv97bIVshFZIi9rUmaA-s7_il9yjN8exeRh6_Xy1NngBZerytDL7DDNa0wA_JRyxkA2AMbkKpdDMbWegAPwU41tD8j0V6ecvsFxyrvln2Cq8=s1360-w1360-h1020',
-        latitude: 8.9108,
-        longitude: 126.2954,
+        latitude: 8.93708,
+        longitude: 126.3094,
         Reviews: '4.0 (22)',
+    },
+    {
+        typesOfAttraction: 'Nature',
+        name: 'Cagwait White Sand Beach',
+        municipality: 'Cagwait',
+        image: '/assets/images/cagwait white sand beach.avif',
+        image_source:
+            'https://lh3.googleusercontent.com/gps-cs-s/AB5caB9duYWb8DVnz16xEbeaGyIp14mtv97bIVshFZIi9rUmaA-s7_il9yjN8exeRh6_Xy1NngBZerytDL7DDNa0wA_JRyxkA2AMbkKpdDMbWegAPwU41tD8j0V6ecvsFxyrvln2Cq8=s1360-w1360-h1020',
+        latitude: 8.9188,
+        longitude: 126.3095,
+        Reviews: '4.6 (113)',
     },
     {
         typesOfAttraction: 'Nature',
@@ -370,8 +381,8 @@ const destinationsData = [
         image: 'assets/images/SeaPark Fishpen & Resort .jpg',
         image_source:
             'https://www.google.com/search?q=Seapark+Resort&rlz=1C1KNTJ_enPH1033PH1033&oq=Seapark+Resort&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQIxgnMgcIAhAAGIAEMggIAxAAGBYYHjIICAQQABgWGB4yCggFEAAYChgWGB4yBggGEEUYPDIGCAcQRRg80gEHMjk0ajBqNKgCALACAA&sourceid=chrome&ie=UTF-8#lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcE4yeHpjUmY5N3loWURLQkRuemwtTUV4MnBHVTc5cVVyVEVVcE5r',
-        latitude: 8.9108,
-        longitude: 126.2954,
+        latitude: 8.896,
+        longitude: 126.3154,
         Reviews: '4.6 (7)',
     },
     {
@@ -380,8 +391,8 @@ const destinationsData = [
         municipality: 'Cagwait',
         image: 'assets/images/Lizvil Beach Resort.jpg',
         image_source: 'https://www.facebook.com/photo?fbid=903721041759548&set=pcb.903721781759474',
-        latitude: 8.9108,
-        longitude: 126.2954,
+        latitude: 8.9158,
+        longitude: 126.3104,
         Reviews: '4.2 (18)',
     },
     {
