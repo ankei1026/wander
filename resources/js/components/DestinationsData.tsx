@@ -66,7 +66,7 @@ const destinationsData = [
         municipality: 'Cagwait',
         image: '/assets/images/cagwait white sand beach.avif',
         image_source:
-            'https://lh3.googleusercontent.com/gps-cs-s/AB5caB9duYWb8DVnz16xEbeaGyIp14mtv97bIVshFZIi9rUmaA-s7_il9yjN8exeRh6_Xy1NngBZerytDL7DDNa0wA_JRyxkA2AMbkKpdDMbWegAPwU41tD8j0V6ecvsFxyrvln2Cq8=s1360-w1360-h1020',
+            'https://mustachioventures.blogspot.com/2014/02/cagwait-surigao-del-sur.html',
         latitude: 8.9188,
         longitude: 126.3095,
         Reviews: '4.6 (113)',
@@ -107,8 +107,8 @@ const destinationsData = [
         image: 'assets/images/Lubcon Falls.jpg',
         image_source: 'https://www.facebook.com/photo.php?fbid=1154737574565758&id=114983288541197&set=a.159361540770038&locale=et_EE',
         municipality: 'Cortes',
-        latitude: 9.194,
-        longitude: 126.17,
+        latitude: 9.174,
+        longitude: 126.166,
         Reviews: '4.3 (7)',
     },
     {
@@ -649,13 +649,13 @@ const destinationsData = [
     },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
-        name: ' BEACH RESORTTAGPUPURAN BLUEWATERS',
+        name: ' BEACH RESORT TAGPUPURAN BLUEWATERS',
         municipality: 'Lingig',
         image: 'assets/images/BEACH RESORTTAGPUPURAN BLUEWATERS.jpg',
         image_source:
             'https://www.google.com/search?q=beach+resort+tagpupuran+blue+waters+lingig+surigao+del+sur&rlz=1C1KNTJ_enPH1033PH1033&oq=BEACH+RESORTTAGPUPURAN+BLUEWATERS+lingig&gs_lcrp=EgZjaHJvbWUqCQgBECEYChigATIGCAAQRRg5MgkIARAhGAoYoAEyCQgCECEYChigATIJCAMQIRgKGKABMgcIBBAhGI8C0gEJMTEwODZqMGo0qAIAsAIA&sourceid=chrome&ie=UTF-8#lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcE9HRk00STdUaGZJU0g4bjRBMHRhRnotN1VEaG1nMU5LdnIzek9f',
-        latitude: 8.1346,
-        longitude: 126.4053,
+        latitude: 8.1236,
+        longitude: 126.4353,
         Reviews: '4.2 (50)',
     },
     {
@@ -781,8 +781,8 @@ const destinationsData = [
         image: 'assets/images/CRESTITA BEACH RESORT.jpg',
         image_source:
             'https://www.google.com/search?q=CRESTITA+BEACH+RESORT+cortes&rlz=1C1KNTJ_enPH1033PH1033&oq=CRESTITA+BEACH+RESORT+cortes&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIKCAEQABiABBiiBDIKCAIQABiABBiiBDIKCAMQABiABBiiBDIKCAQQABiABBiiBDIKCAUQABiABBiiBNIBCDc4MzdqMGo5qAIAsAIA&sourceid=chrome&ie=UTF-8#lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcE5Eck1yUmU1SGtCQTlTSDk5c19lOGRqLVkzY2VrZS1OS3I4VVpX',
-        latitude: 9.2333,
-        longitude: 126.15,
+        latitude: 9.161,
+        longitude: 126.1785,
         Reviews: '5,0 (7)',
     },
     {
