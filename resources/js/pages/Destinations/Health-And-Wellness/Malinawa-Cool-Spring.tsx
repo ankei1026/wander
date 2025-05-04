@@ -111,7 +111,7 @@ export default function Index() {
 
                 <div className="flex justify-between gap-4 px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p className="flex items-center gap-2">
-                        Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
+                        Online Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
                     <form onSubmit={handleWishlistSubmit}>
                         <button
@@ -152,8 +152,8 @@ export default function Index() {
                         <p className="pb-4 text-lg md:text-base">
                             Malinawa Cool Spring is a refreshing natural attraction located in Cantilan, Surigao del Sur, Philippines. Known for its
                             crystal-clear waters and serene surroundings, this spring is a popular destination for both locals and tourists seeking
-                            relaxation and a cool escape from the tropical heat. The spring's natural beauty is complemented by the lush greenery
-                            and tranquil ambiance, making it an ideal spot for a peaceful retreat.
+                            relaxation and a cool escape from the tropical heat. The spring's natural beauty is complemented by the lush greenery and
+                            tranquil ambiance, making it an ideal spot for a peaceful retreat.
                         </p>
 
                         <p className="text-lg md:text-base">

@@ -110,7 +110,7 @@ export default function Index() {
 
                 <div className="flex justify-between gap-4 px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p className="flex items-center gap-2">
-                        Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
+                        Online Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
                     <form onSubmit={handleWishlistSubmit}>
                         <button

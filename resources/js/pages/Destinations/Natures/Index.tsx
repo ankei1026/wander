@@ -53,90 +53,60 @@ const DestinationCardContainer: React.FC = () => {
             href: '/destinations/natures/rock-island',
         },
         {
-            image: "/assets/images/Turtle IslandVanishing Island.jpg",
-            title: "Turtle Island/Vanishing Island",
-            href: "/destinations/natures/vanishing-island",
+            image: '/assets/images/Turtle IslandVanishing Island.jpg',
+            title: 'Turtle Island/Vanishing Island',
+            href: '/destinations/natures/vanishing-island',
         },
         {
-            image: "/assets/images/Britania Group of Islets.jpg",
-            title: "Britania Group of Islets",
-            href: "/destinations/natures/britania-group-of-islets",
+            image: '/assets/images/Britania Group of Islets.jpg',
+            title: 'Britania Group of Islets',
+            href: '/destinations/natures/britania-group-of-islets',
         },
         {
-            image: "/assets/images/Japanese Rock Formationjpg.jpg",
-            title: "Japanese Rock Formation",
-            href: "/destinations/natures/japanese-rock-formation",
+            image: '/assets/images/Japanese Rock Formationjpg.jpg',
+            title: 'Japanese Rock Formation',
+            href: '/destinations/natures/japanese-rock-formation',
         },
-        // {
-        //     image: "/assets/images/Davao.jpeg",
-        //     title: "Puting Buhangin Beach",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Butuan.webp",
-        //     title: "Villa Azarcon",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Green Falls",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Laswitan Lagoon",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Enchanted-River.jpg",
-        //     title: "Magkawas Falls & Green Paradise",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Davao.jpeg",
-        //     title: "Lanuza Marine Park & Sanctuary",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Butuan.webp",
-        //     title: "Lubcon Falls",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Vanishing Island",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Britania Group of Islet",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Enchanted-River.jpg",
-        //     title: "Japanese Rock Formation",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Davao.jpeg",
-        //     title: "Puting Buhangin Beach",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Butuan.webp",
-        //     title: "Villa Azarcon",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Green Falls",
-        //     href: "/",
-        // },
-        // {
-        //     image: "/assets/images/Surigao.jpg",
-        //     title: "Laswitan Lagoon",
-        //     href: "/",
-        // },
+        {
+            image: '/assets/images/cagwait white sand beach.avif',
+            title: 'Cagwait White Sand Beach',
+            href: '/destinations/natures/cagwait-white-sand-beach',
+        },
+        {
+            image: '/assets/images/tinuy an falls.jpg',
+            title: 'Tinuy-an Falls',
+            href: '/destinations/natures/tinuy-an-falls',
+        },
+        {
+            image: '/assets/images/Green Falls.jpg',
+            title: 'Green Falls',
+            href: '/destinations/natures/green-falls',
+        },
+        {
+            image: '/assets/images/Lubcon Falls.jpg',
+            title: 'Lubcon Falls',
+            href: '/destinations/natures/lubcon-falls',
+        },
+        {
+            image: '/assets/images/Laswitan Lagoon.jpg',
+            title: 'Laswitan Lagoon',
+            href: '/destinations/natures/laswitan-lagoon',
+        },
+        {
+            image: '/assets/images/Magkawas Falls & Green Paradise.jpg',
+            title: 'Magkawas Falls & Green Paradise',
+            href: '/destinations/natures/magkawas-falls-and-green-paradise',
+        },
+        {
+            image: '/assets/images/Lanuza Marine Park & Sanctuary.JPG',
+            title: 'Lanuza Marine Park & Sanctuary',
+            href: '/destinations/natures/lanuza-marine-park-and-sanctuary',
+        },
+        {
+            image: '/assets/images/LIBTONG COVE.jpg',
+            title: 'Libtong Cove',
+            href: '/destinations/natures/libtong-cove',
+        },
     ];
 
     return (
@@ -159,7 +129,7 @@ export default function Index() {
         <>
             <Head title="Natures" />
             <LandingNavbar />
-            <div className="px-3 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
+            <div className="px-3 pt-24 pb-8 sm:px-3 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home

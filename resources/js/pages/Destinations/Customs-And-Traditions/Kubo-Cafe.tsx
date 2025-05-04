@@ -110,7 +110,7 @@ export default function Index() {
 
                 <div className="flex justify-between gap-4 px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p className="flex items-center gap-2">
-                        Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
+                        Online Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
                     <form onSubmit={handleWishlistSubmit}>
                         <button
@@ -155,11 +155,11 @@ export default function Index() {
                         </p>
 
                         <p className="text-lg md:text-base">
-                            Known for its delicious local delicacies and refreshing beverages, Kubo Kafé offers a variety of menu options that cater to
-                            different tastes. Guests can savor traditional Filipino snacks, freshly brewed coffee, and other delightful treats while
-                            enjoying the serene surroundings. The café also serves as a great venue for small gatherings and events, making it a
-                            beloved destination in Tagbina. Whether you're looking to unwind with a cup of coffee or indulge in some tasty treats, Kubo
-                            Kafé provides a warm and inviting experience.
+                            Known for its delicious local delicacies and refreshing beverages, Kubo Kafé offers a variety of menu options that cater
+                            to different tastes. Guests can savor traditional Filipino snacks, freshly brewed coffee, and other delightful treats
+                            while enjoying the serene surroundings. The café also serves as a great venue for small gatherings and events, making it a
+                            beloved destination in Tagbina. Whether you're looking to unwind with a cup of coffee or indulge in some tasty treats,
+                            Kubo Kafé provides a warm and inviting experience.
                         </p>
                     </div>
                 </div>

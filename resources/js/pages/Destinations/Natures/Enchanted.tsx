@@ -23,7 +23,7 @@ export default function Index() {
     const SpotData = [
         {
             typesOfAttraction: 'Nature',
-            name: 'Enchanted River & Underwater Cave System (HERCUS)',
+            name: 'Enchanted River & Underwater Cave System (HERUCS)',
             municipality: 'Hinatuan',
             image: '/assets/images/Enchanted-River.jpg',
             image_source: 'https://www.taraletsanywhere.com/wp-content/uploads/2022/11/enchanted-river.jpg',
@@ -110,7 +110,7 @@ export default function Index() {
 
                 <div className="flex justify-between gap-4 px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p className="flex items-center gap-2">
-                        Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
+                        Online Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
                     <form onSubmit={handleWishlistSubmit}>
                         <button

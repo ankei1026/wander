@@ -110,7 +110,7 @@ export default function Index() {
 
                 <div className="flex justify-between gap-4 px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <p className="flex items-center gap-2">
-                        Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
+                        Online Reviews: <FaStar className="text-yellow-400" /> <span className="font-bold">{SpotData[0].Reviews}</span>
                     </p>
                     <form onSubmit={handleWishlistSubmit}>
                         <button
@@ -149,11 +149,11 @@ export default function Index() {
                 <div className="px-3 pt-8 sm:px-3 md:px-24 xl:px-[13.2rem]">
                     <div>
                         <p className="pb-4 text-lg md:text-base">
-                            Turtle Island/Vanishing Island are stunning natural attractions located in Barobo, Surigao del Sur, in the
-                            Philippines. These picturesque islands offer visitors an unforgettable experience of serene beaches, crystal-clear waters,
-                            and vibrant marine life. Turtle Island is named for its turtle-like shape, and it serves as a peaceful spot for relaxation
-                            and exploration. Meanwhile, Vanishing Island lives up to its name by appearing and disappearing with the tides, providing
-                            a unique and magical sight for tourists.
+                            Turtle Island/Vanishing Island are stunning natural attractions located in Barobo, Surigao del Sur, in the Philippines.
+                            These picturesque islands offer visitors an unforgettable experience of serene beaches, crystal-clear waters, and vibrant
+                            marine life. Turtle Island is named for its turtle-like shape, and it serves as a peaceful spot for relaxation and
+                            exploration. Meanwhile, Vanishing Island lives up to its name by appearing and disappearing with the tides, providing a
+                            unique and magical sight for tourists.
                         </p>
 
                         <p className="text-lg md:text-base">

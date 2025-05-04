@@ -1,7 +1,7 @@
 const destinationsData = [
     {
         typesOfAttraction: 'Nature',
-        name: 'Enchanted River & Underwater Cave System (HERCUS)',
+        name: 'Enchanted River & Underwater Cave System (HERUCS)',
         municipality: 'Hinatuan',
         image: '/assets/images/Enchanted-River.jpg',
         image_scource: 'https://www.taraletsanywhere.com/wp-content/uploads/2022/11/enchanted-river.jpg',
@@ -65,21 +65,10 @@ const destinationsData = [
         name: 'Cagwait White Sand Beach',
         municipality: 'Cagwait',
         image: '/assets/images/cagwait white sand beach.avif',
-        image_source:
-            'https://mustachioventures.blogspot.com/2014/02/cagwait-surigao-del-sur.html',
+        image_source: 'https://mustachioventures.blogspot.com/2014/02/cagwait-surigao-del-sur.html',
         latitude: 8.9188,
         longitude: 126.3095,
         Reviews: '4.6 (113)',
-    },
-    {
-        typesOfAttraction: 'Nature',
-        name: 'Villa Azarcon',
-        image: 'assets/images/Villa Azarcon.jpg',
-        image_source: 'https://www.facebook.com/photo/?fbid=324661826124378&set=a.324661786124382',
-        municipality: 'Tago',
-        latitude: 8.9719515,
-        longitude: 126.1049391,
-        Reviews: '3.8 (26)',
     },
     {
         typesOfAttraction: 'Nature',

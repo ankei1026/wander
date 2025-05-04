@@ -42,13 +42,44 @@ Route::middleware([
         return Inertia::render('Destinations/Natures/Japanese-Rock');
     });
 
-
     Route::get('/destinations/natures/britania-group-of-islets', function () {
         return Inertia::render('Destinations/Natures/Britania-Island');
     });
 
     Route::get('destinations/natures/vanishing-island', function () {
         return Inertia::render('Destinations/Natures/Vanishing-Island');
+    });
+
+    Route::get('/destinations/natures/cagwait-white-sand-beach', function () {
+        return Inertia::render('Destinations/Natures/Cagwait-White-Sand-Beach');
+    });
+
+    Route::get('/destinations/natures/tinuy-an-falls', function () {
+        return Inertia::render('Destinations/Natures/Tinuyan-Falls');
+    });
+
+    Route::get('/destinations/natures/green-falls', function () {
+        return Inertia::render('Destinations/Natures/Green-Falls');
+    });
+
+    Route::get('/destinations/natures/lubcon-falls', function () {
+        return Inertia::render('Destinations/Natures/Lubcon-Falls');
+    });
+
+    Route::get('/destinations/natures/laswitan-lagoon', function () {
+        return Inertia::render('Destinations/Natures/Laswitan-Lagoon');
+    });
+
+    Route::get('/destinations/natures/magkawas-falls-and-green-paradise', function () {
+        return Inertia::render('Destinations/Natures/Magkawas-Falls');
+    });
+
+    Route::get('/destinations/natures/lanuza-marine-park-and-sanctuary', function () {
+        return Inertia::render('Destinations/Natures/Lanuza-Marine-Park-and-Sanctuary');
+    });
+
+    Route::get('/destinations/natures/libtong-cove', function () {
+        return Inertia::render('Destinations/Natures/Libtong-Cove');
     });
 
     Route::get('destinations/industrial-tourism', function () {
@@ -63,7 +94,6 @@ Route::middleware([
         return Inertia::render('Destinations/Customs-And-Traditions/Index');
     });
 
-
     Route::get('destinations/health-and-wellness/kubo-kafe', function () {
         return Inertia::render('Destinations/Customs-And-Traditions/Kubo-Cafe');
     });
@@ -71,7 +101,6 @@ Route::middleware([
     Route::get('destinations/health-and-wellness', function () {
         return Inertia::render('Destinations/Health-And-Wellness/Index');
     });
-
 
     Route::get('destinations/health-and-wellness/malinawa-cool-spring', function () {
         return Inertia::render('Destinations/Health-And-Wellness/Malinawa-Cool-Spring');
