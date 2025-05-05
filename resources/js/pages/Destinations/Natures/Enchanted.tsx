@@ -27,7 +27,7 @@ export default function Index() {
             municipality: 'Hinatuan',
             image: '/assets/images/Enchanted-River.jpg',
             image_source: 'https://www.taraletsanywhere.com/wp-content/uploads/2022/11/enchanted-river.jpg',
-            route: '/destinations/natures/enchanted',
+            route: '/destinations/natures/enchanted-river',
             latitude: 8.4588191,
             longitude: 126.3547751,
             Reviews: '4.6 (1, 696)',

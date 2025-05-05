@@ -42,6 +42,17 @@ const DestinationCardContainer: React.FC = () => {
             title: 'Amparitas Integrated Nature Park',
             href: '/destinations/industrial-tourism/amparitas-integrated-nature-park',
         },
+        {
+            image: '/assets/images/ALAMEDA FARM.jpg',
+            title: 'Alameda Farm',
+            href: '/destinations/industrial-tourism/alameda-farm',
+        },
+        {
+            image: '/assets/images/RP Botanical Garden.jpg',
+            title: 'RP Botanical Garden',
+            href: '/destinations/industrial-tourism/rp-botanical-garden',
+        },
+
     ];
 
     return (
@@ -64,7 +75,7 @@ export default function Index() {
         <>
             <Head title="Industrial Tourism" />
             <LandingNavbar />
-            <div className="px-24 pt-24 sm:px-3 pb-8 md:px-6 xl:px-[13.2rem]">
+            <div className="px-24 pt-24 pb-8 sm:px-3 md:px-6 xl:px-[13.2rem]">
                 <div className="flex flex-row items-center gap-2">
                     <Link href="/" className="hover:underline">
                         Home

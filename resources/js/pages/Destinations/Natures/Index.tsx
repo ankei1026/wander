@@ -107,6 +107,27 @@ const DestinationCardContainer: React.FC = () => {
             title: 'Libtong Cove',
             href: '/destinations/natures/libtong-cove',
         },
+        {
+            image: '/assets/images/Magroyong Inadjasan Tagbalogo Falls.jpg',
+            title: 'Magroyong Inadjasan Tagbalogo Falls',
+            href: '/destinations/natures/magroyong-inadjasan-tagbalogo-falls',
+        },
+        {
+            image: '/assets/images/Bao-bao Falls.jpg',
+            title: 'Bao-bao Falls',
+            href: '/destinations/natures/baobao-falls',
+        },
+        {
+            image: '/assets/images/MARIHATAG TREE PARK.jpg',
+            title: 'Marihatag Tree Park',
+            href: '/destinations/natures/marihatag-tree-park',
+        },
+        {
+            image: '/assets/images/LIBUACAN FALLS.jpg',
+            title: 'Libuacan Falls',
+            href: '/destinations/natures/libuacan-falls',
+        },
+
     ];
 
     return (

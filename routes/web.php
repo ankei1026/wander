@@ -82,12 +82,36 @@ Route::middleware([
         return Inertia::render('Destinations/Natures/Libtong-Cove');
     });
 
+    Route::get('/destinations/natures/magroyong-inadjasan-tagbalogo-falls', function () {
+        return Inertia::render('Destinations/Natures/Magroyong-Inadjasan-Tagbalogo-Falls');
+    });
+
+    Route::get('/destinations/natures/baobao-falls', function () {
+        return Inertia::render('Destinations/Natures/Baobao-Falls');
+    });
+
+    Route::get('/destinations/natures/marihatag-tree-park', function () {
+        return Inertia::render('Destinations/Natures/Marihatag-Tree-Park');
+    });
+
+    Route::get('/destinations/natures/libuacan-falls', function () {
+        return Inertia::render('Destinations/Natures/Libuacan-Falls');
+    });
+
     Route::get('destinations/industrial-tourism', function () {
         return Inertia::render('Destinations/Industrial-Tourism/Index');
     });
 
     Route::get('/destinations/industrial-tourism/amparitas-integrated-nature-park', function () {
         return Inertia::render('Destinations/Industrial-Tourism/Amparitas-Intergrated-Nature-Park');
+    });
+
+    Route::get('/destinations/industrial-tourism/alameda-farm', function () {
+        return Inertia::render('Destinations/Industrial-Tourism/Alameda-Farm');
+    });
+
+    Route::get('/destinations/industrial-tourism/rp-botanical-garden', function () {
+        return Inertia::render('Destinations/Industrial-Tourism/RP-Botanical-Garden');
     });
 
     Route::get('destinations/customs-and-traditions', function () {
@@ -112,6 +136,34 @@ Route::middleware([
 
     Route::get('destinations/recreational-facilities/harip-ocean-side-beach', function () {
         return Inertia::render('Destinations/Recreational-Facilities/Harip-Ocean-Beach');
+    });
+
+    Route::get('/destinations/recreational-facilities/davince-hidden-paradise', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Davince-Hidden Paradise');
+    });
+
+    Route::get('/destinations/recreational-facilities/hinatuan-adventure-park', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Hinatuan-Adventure-Park');
+    });
+
+    Route::get('/destinations/recreational-facilities/bogac-cold-spring-&-bito-lagoon', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Bogac-Cold-Spring');
+    });
+
+    Route::get('/destinations/recreational-facilities/3As-resort', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/3As-Resort');
+    });
+
+    Route::get('/destinations/recreational-facilities/don-chenlie-beach-resort', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Don-Chenlie-Beach-Resort');
+    });
+
+    Route::get('/destinations/recreational-facilities/panaraga-beach', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Panaraga-Beach');
+    });
+
+    Route::get('/destinations/recreational-facilities/sea-park-fishpen-&-resort', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/SeaPark-Fishpen-&-Resort');
     });
 
     Route::get('survey', function () {

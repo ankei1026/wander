@@ -42,6 +42,42 @@ const DestinationCardContainer: React.FC = () => {
             title: 'Harip Ocean Side Beach',
             href: '/destinations/recreational-facilities/harip-ocean-side-beach',
         },
+        {
+            image: '/assets/images/Davince Hidden Paradise.jpg',
+            title: 'Davince Hidden Paradise',
+            href: '/destinations/recreational-facilities/davince-hidden-paradise',
+        },
+        {
+            image: '/assets/images/Hinatuan adventure park .jpg',
+            title: 'Hinatuan Adventure Park',
+            href: '/destinations/recreational-facilities/hinatuan-adventure-park',
+        },
+        {
+            image: '/assets/images/bogac.jpg',
+            title: 'Bogac Cold Spring & Bito Lagoon',
+            href: '/destinations/recreational-facilities/bogac-cold-spring-&-bito-lagoon',
+        },
+        {
+            image: '/assets/images/3as resort .jpg',
+            title: '3A’s Resort',
+            href: '/destinations/recreational-facilities/3As-resort',
+        },
+        {
+            image: '/assets/images/Don Chenlie Beach Resort.jpg',
+            title: 'Don Chenlie Beach Resort',
+            href: '/destinations/recreational-facilities/don-chenlie-beach-resort',
+        },
+        {
+            image: '/assets/images/panaraga beach.jpg',
+            title: 'Panaraga Beach',
+            href: '/destinations/recreational-facilities/panaraga-beach',
+        },
+        {
+            image: '/assets/images/SeaPark Fishpen & Resort .jpg',
+            title: 'Sea Park Fishpen & Resort',
+            href: '/destinations/recreational-facilities/sea-park-fishpen-&-resort',
+        },
+
     ];
 
     return (

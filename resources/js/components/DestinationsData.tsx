@@ -163,29 +163,29 @@ const destinationsData = [
         Reviews: 'None',
         // Unchange
     },
-    {
-        typesOfAttraction: 'Nature',
-        name: 'Bagyang Malag-ay Falls',
-        municipality: 'San Miguel',
-        image: 'assets/images/Bagyang Malag-ay Falls.jpg',
-        image_source: 'https://www.facebook.com/p/Brg-Bagyang-San-Miguel-Surigao-del-sur-100063958068382/',
-        latitude: 8.96,
-        longitude: 126.26,
-        Reviews: 'None',
-        // Unchange
-    },
-    {
-        typesOfAttraction: 'Nature',
-        name: 'Bulhoon Mandaguhong Falls',
-        municipality: 'San Miguel',
-        image: 'assets/images/Bulhoon Mandaguhong Falls.jpg',
-        image_source:
-            'https://www.google.com/search?q=Bulhoon+Mandaguhong+Falls&rlz=1C1KNTJ_enPH1033PH1033&oq=Bulhoon+Mandaguhong+Falls&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIKCAEQABiABBiiBDIKCAIQABiABBiiBDIHCAMQABjvBTIKCAQQABiABBiiBDIKCAUQABiiBBiJBdIBBzkwM2owajSoAgCwAgA&sourceid=chrome&ie=UTF-8&lqi=ChlCdWxob29uIE1hbmRhZ3Vob25nIEZhbGxzSJ6385iTu4CACFolEAAQARACGAEYAiIZYnVsaG9vbiBtYW5kYWd1aG9uZyBmYWxsc5IBEnRvdXJpc3RfYXR0cmFjdGlvbg#rlimm=2848920829812494626&lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcFB6QTVEQ0dTa3RIbWZjRjJId01pVkdvUkdvWXpKOFQzeEdXM0I4',
-        latitude: 8.97,
-        longitude: 126.27,
-        Reviews: '5.0 (4)',
-        // Unchange
-    },
+    // {
+    //     typesOfAttraction: 'Nature',
+    //     name: 'Bagyang Malag-ay Falls',
+    //     municipality: 'San Miguel',
+    //     image: 'assets/images/Bagyang Malag-ay Falls.jpg',
+    //     image_source: 'https://www.facebook.com/p/Brg-Bagyang-San-Miguel-Surigao-del-sur-100063958068382/',
+    //     latitude: 8.96,
+    //     longitude: 126.26,
+    //     Reviews: 'None',
+    //     // Unchange
+    // },
+    // {
+    //     typesOfAttraction: 'Nature',
+    //     name: 'Bulhoon Mandaguhong Falls',
+    //     municipality: 'San Miguel',
+    //     image: 'assets/images/Bulhoon Mandaguhong Falls.jpg',
+    //     image_source:
+    //         'https://www.google.com/search?q=Bulhoon+Mandaguhong+Falls&rlz=1C1KNTJ_enPH1033PH1033&oq=Bulhoon+Mandaguhong+Falls&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIKCAEQABiABBiiBDIKCAIQABiABBiiBDIHCAMQABjvBTIKCAQQABiABBiiBDIKCAUQABiiBBiJBdIBBzkwM2owajSoAgCwAgA&sourceid=chrome&ie=UTF-8&lqi=ChlCdWxob29uIE1hbmRhZ3Vob25nIEZhbGxzSJ6385iTu4CACFolEAAQARACGAEYAiIZYnVsaG9vbiBtYW5kYWd1aG9uZyBmYWxsc5IBEnRvdXJpc3RfYXR0cmFjdGlvbg#rlimm=2848920829812494626&lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcFB6QTVEQ0dTa3RIbWZjRjJId01pVkdvUkdvWXpKOFQzeEdXM0I4',
+    //     latitude: 8.97,
+    //     longitude: 126.27,
+    //     Reviews: '5.0 (4)',
+    //     // Unchange
+    // },
     {
         typesOfAttraction: 'Nature',
         name: 'Bao-bao Falls',
@@ -271,16 +271,16 @@ const destinationsData = [
         Reviews: '4.5 (125)',
         // Unchange
     },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Baculin Amazing Sand Bar',
-        image: 'assets/images/Baculin Amazing Sand Bar.jpg',
-        image_source: 'https://www.facebook.com/photo/?fbid=677133794569597&set=pcb.677133921236251&locale=it_IT',
-        municipality: 'Hinatuan',
-        latitude: 8.3837,
-        longitude: 126.3715,
-        Reviews: '4.4 (114)',
-    },
+    // {
+    //     typesOfAttraction: 'Sports and Recreational Facilities',
+    //     name: 'Baculin Amazing Sand Bar',
+    //     image: 'assets/images/Baculin Amazing Sand Bar.jpg',
+    //     image_source: 'https://www.facebook.com/photo/?fbid=677133794569597&set=pcb.677133921236251&locale=it_IT',
+    //     municipality: 'Hinatuan',
+    //     latitude: 8.3837,
+    //     longitude: 126.3715,
+    //     Reviews: '4.4 (114)',
+    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'Davince Hidden Paradise',
@@ -291,27 +291,27 @@ const destinationsData = [
         longitude: 126.3715,
         Reviews: '4.5 (97)',
     },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Mamaon Sunview Beach',
-        municipality: 'Hinatuan',
-        image: 'assets/images/Mamaon Sunview Beach.jpg',
-        image_source: 'https://www.facebook.com/photo.php?fbid=631862708963195&set=pb.100064184135621.-2207520000&type=3',
-        latitude: 8.383715,
-        longitude: 126.371475,
-        Reviews: '4.6 (10)',
-    },
-    {
-        typesOfAttraction: 'Sports and Recreational Facilities',
-        name: 'Sibadan Fish Cage',
-        municipality: 'Hinatuan',
-        image: 'assets/images/Sibadan Fish Cage.jpg',
-        image_source:
-            'https://www.google.com/search?sca_esv=ed9d3596700ef35f&rlz=1C1KNTJ_enPH1033PH1033&sxsrf=AHTn8zopmeG8fIiVLeijXnrvjmmQeuiG1g:1742124629687&q=Sibadan+Fish+Cage&source=lnms&fbs=ABzOT_DnPN66xNYYiVBYF80MNa9-WXlx6-Gn4F9E0LjJnsdErY6d3lM7N6bLR2WFHEj4oQND2qRHXXgQLuA5kjF0nzjT8d5RFgWYyaERAJXU_bo6-kXaF10LYrKfHQnTSxD9xCyZFRxsx8oK90gLqMMgfHtiELiSH5SsMQSuY8V24ypramNVW11uLyLi7egslFFktA_qb7Z1zpE4ohET2EomlhmQzjbm1wFCLyxdsL6Z_FKCZF-x69s&sa=X&ved=2ahUKEwiZx9P9v46MAxUus1YBHf3_GbMQ0pQJegQIFBAB&biw=1600&bih=811&dpr=1#lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcE1nMHZoemJvY1puMXdic2lkN2VvY09LQTFJUEU1VW9UX2I2R2w4',
-        latitude: 8.3837,
-        longitude: 126.3715,
-        Reviews: '4.4 (243)',
-    },
+    // {
+    //     typesOfAttraction: 'Sports and Recreational Facilities',
+    //     name: 'Mamaon Sunview Beach',
+    //     municipality: 'Hinatuan',
+    //     image: 'assets/images/Mamaon Sunview Beach.jpg',
+    //     image_source: 'https://www.facebook.com/photo.php?fbid=631862708963195&set=pb.100064184135621.-2207520000&type=3',
+    //     latitude: 8.383715,
+    //     longitude: 126.371475,
+    //     Reviews: '4.6 (10)',
+    // },
+    // {
+    //     typesOfAttraction: 'Sports and Recreational Facilities',
+    //     name: 'Sibadan Fish Cage',
+    //     municipality: 'Hinatuan',
+    //     image: 'assets/images/Sibadan Fish Cage.jpg',
+    //     image_source:
+    //         'https://www.google.com/search?sca_esv=ed9d3596700ef35f&rlz=1C1KNTJ_enPH1033PH1033&sxsrf=AHTn8zopmeG8fIiVLeijXnrvjmmQeuiG1g:1742124629687&q=Sibadan+Fish+Cage&source=lnms&fbs=ABzOT_DnPN66xNYYiVBYF80MNa9-WXlx6-Gn4F9E0LjJnsdErY6d3lM7N6bLR2WFHEj4oQND2qRHXXgQLuA5kjF0nzjT8d5RFgWYyaERAJXU_bo6-kXaF10LYrKfHQnTSxD9xCyZFRxsx8oK90gLqMMgfHtiELiSH5SsMQSuY8V24ypramNVW11uLyLi7egslFFktA_qb7Z1zpE4ohET2EomlhmQzjbm1wFCLyxdsL6Z_FKCZF-x69s&sa=X&ved=2ahUKEwiZx9P9v46MAxUus1YBHf3_GbMQ0pQJegQIFBAB&biw=1600&bih=811&dpr=1#lpg=cid:CgIgAQ%3D%3D,ik:CAoSLEFGMVFpcE1nMHZoemJvY1puMXdic2lkN2VvY09LQTFJUEU1VW9UX2I2R2w4',
+    //     latitude: 8.3837,
+    //     longitude: 126.3715,
+    //     Reviews: '4.4 (243)',
+    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: 'Hinatuan Adventure Park',
