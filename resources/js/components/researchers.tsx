@@ -152,7 +152,7 @@ export default function ResearchersAndDeveloper() {
             quote: 'Developing efficient web applications with a focus on clean code and performance.',
             name: 'Errol Sabanal',
             designation: 'FullStack Developer',
-            src: '/assets/images/ErrolGwapo.png',
+            src: '/assets/images/Sabanal.jpg',
         },
         {
             quote: 'Researching the facts so you don’t have to! Data-driven, coffee-fueled, and always one step ahead.',

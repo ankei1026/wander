@@ -166,6 +166,22 @@ Route::middleware([
         return Inertia::render('Destinations/Recreational-Facilities/SeaPark-Fishpen-&-Resort');
     });
 
+    Route::get('/destinations/recreational-facilities/lizvil-beach-resort', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Lizvil-Beach-Resort');
+    });
+
+    Route::get('/destinations/recreational-facilities/cococay-beach-resort', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Cococay-Beach-Resort');
+    });
+
+    Route::get('/destinations/recreational-facilities/lanuza-surfing-paradise', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Lanuza-Surfing-Paradise');
+    });
+
+    Route::get('/destinations/recreational-facilities/calmares-beach', function () {
+        return Inertia::render('Destinations/Recreational-Facilities/Calmares-Beach');
+    });
+
     Route::get('survey', function () {
         return Inertia::render('Survey/Survey');
     });

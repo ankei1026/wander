@@ -77,6 +77,26 @@ const DestinationCardContainer: React.FC = () => {
             title: 'Sea Park Fishpen & Resort',
             href: '/destinations/recreational-facilities/sea-park-fishpen-&-resort',
         },
+        {
+            image: '/assets/images/Lizvil Beach Resort.jpg',
+            title: 'Lizvil Beach Resort',
+            href: '/destinations/recreational-facilities/lizvil-beach-resort',
+        },
+        {
+            image: '/assets/images/CocoCay Beach Resort.jpg',
+            title: 'CocoCay Beach Resort',
+            href: '/destinations/recreational-facilities/cococay-beach-resort',
+        },
+        {
+            image: '/assets/images/Lanuza Surfing Paradise.webp',
+            title: 'Lanuza Surfing Paradise',
+            href: '/destinations/recreational-facilities/lanuza-surfing-paradise',
+        },
+        {
+            image: '/assets/images/Calmares Beach.jpg',
+            title: 'Calmares Beach',
+            href: '/destinations/recreational-facilities/calmares-beach',
+        },
 
     ];
 

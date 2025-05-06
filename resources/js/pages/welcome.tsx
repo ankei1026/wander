@@ -154,7 +154,7 @@ export default function Welcome() {
             </div>
 
             <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-            <h2 className="mb-8 text-3xl font-bold">
+                <h2 className="mb-8 text-3xl font-bold">
                     Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Geography</span> 🌍
                 </h2>
                 <p className="mt-4 text-lg sm:px-0 md:px-0 lg:px-0">
@@ -227,7 +227,7 @@ export default function Welcome() {
                 <h2 className="mb-8 text-center text-3xl">
                     Tourism Related{' '}
                     <span className="font-bold text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">
-                        Estabhlishments and City Tour Guides
+                        Establishment and City Tour Guides
                     </span>
                 </h2>
                 <div className="overflow-x-auto">

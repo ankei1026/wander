@@ -153,7 +153,7 @@ const MapConstructor = () => {
                                         .slice(0, 5)
                                         .map((destination, index) => (
                                             <li key={index}>
-                                                {destination.name} - {destination.distance.toFixed(2)} km
+                                                {destination.name}
                                             </li>
                                         ))}
                                 </ul>
