@@ -26,7 +26,7 @@ export default function Index() {
             name: 'Panaraga Beach',
             municipality: 'Barobo',
             route: '/destinations/recreational-facilities/panaraga-beach',
-            image: '/assets/images/panaraga beach.jpg',
+            image: '/assets/images/Panaraga Beach.jpg',
             image_source: 'https://www.facebook.com/PanaragaBeachGamut/',
             latitude: 8.5487008,
             longitude: 126.2375271,

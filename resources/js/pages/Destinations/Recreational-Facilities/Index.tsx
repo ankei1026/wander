@@ -68,7 +68,7 @@ const DestinationCardContainer: React.FC = () => {
             href: '/destinations/recreational-facilities/don-chenlie-beach-resort',
         },
         {
-            image: '/assets/images/panaraga beach.jpg',
+            image: '/assets/images/Panaraga Beach.jpg',
             title: 'Panaraga Beach',
             href: '/destinations/recreational-facilities/panaraga-beach',
         },
