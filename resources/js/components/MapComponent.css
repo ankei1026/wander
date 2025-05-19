@@ -1,12 +1,18 @@
 .leaflet-routing-container {
-    background-color: rgba(255, 255, 255, 0.7);
-    border-radius: 12px;
-    padding: 10px;
-    color: #120000;
-    font-size: 10px;
-    width: 320px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
+  background-color: rgba(255, 255, 255, 0.95); /* Slightly more opaque for better readability */
+  padding: 20px 18px;
+  color: #222;
+  width: 100%; /* Responsive width */
+  max-width: 380px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  margin: 12px auto;
+  box-sizing: border-box;
+  overflow-y: auto; /* Allows scrolling if content exceeds the container height */
+  max-height: 250px; /* Set a max height for larger screens */
+  height: auto; /* Allow height to adapt to the content */
+}
 
   .leaflet-routing-container h3 {
     color: #007bff;
@@ -22,3 +28,19 @@
     font-size: 3px;
     color: #333;
   }
+
+@media (max-width: 600px) {
+  .leaflet-routing-container {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    top: auto;
+    margin: 0;
+    border-radius: 12px 12px 0 0;
+    width: 90vw;
+    max-width: none;
+    box-shadow: 0 -2px 18px rgba(0,0,0,0.18);
+    z-index: 9999;
+  }
+}

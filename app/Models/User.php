@@ -20,6 +20,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role', // Fixed syntax error
         'workos_id',
         'avatar',
     ];
@@ -32,6 +33,15 @@ class User extends Authenticatable
     protected $hidden = [
         'workos_id',
         'remember_token',
+    ];
+
+    /**
+     * The model's default values for attributes.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'role' => 'user',
     ];
 
     /**

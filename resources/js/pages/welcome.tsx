@@ -1,5 +1,4 @@
 import ComparativeChart from '@/components/comparativechart';
-import DestinationCarouselContainer from '@/components/destinationcategory';
 import FAQAccordion from '@/components/faq';
 import LandingFooter from '@/components/own-footer';
 import Navbar from '@/components/own-navbar';
@@ -140,6 +139,7 @@ export default function Welcome() {
                     and settled on the island with the natives. One of the natives was Saliagao, who lived by the mouth of the river. From his name
                     came “Surigao”.
                 </p>
+
                 <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
                     But no matter how Surigao got its name, it is a fact that Surigao del Sur being a marvel in terms of natural resources, is already
                     an indispensable part of the Philippine Map.
@@ -151,27 +151,43 @@ export default function Welcome() {
                     September 18, 1960 at the capital town of Tandag, the seat of the Provincial government. Its first appointed and elected Governor
                     was the late Recaredo B. Castillo, followed by the late Gov. Adela Serra Ty.
                 </p>
+                <p className="mt-4 text-justify text-lg italic sm:px-0 md:px-0 lg:px-0">From - Provincial Tourism</p>
             </div>
 
             <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
                 <h2 className="mb-8 text-3xl font-bold">
                     Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Geography</span> 🌍
                 </h2>
-                <p className="mt-4 text-lg sm:px-0 md:px-0 lg:px-0">
+                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
                     Surigao del Sur is naturally advantaged. It is located at the northeastern coast of Mindanao facing the Pacific Ocean. It is
                     approximately 300 kilometers in length and 50 kilometers at its widest stretch. It is bounded on the Northwest by the Province of
                     Surigao del Norte; on the Southeast by Davao Oriental; on the East by the Pacific Ocean; and on the West and Southwest by the
                     provinces of Agusan del Norte and Agusan del Sur. The Diwata Mountain Range lines the northwestern boundaries of the province.
                     Surigao del Sur is a province of the infant CARAGA REGION.
                 </p>
+                <p className="mt-4 text-justify text-lg italic sm:px-0 md:px-0 lg:px-0">From - Provincial Tourism</p>
             </div>
 
             <div className="bg-gray-100">
-                <DestinationCarouselContainer />
+                <ThreeWaysCarouselContainer />
             </div>
 
-            <div className="bg-white">
-                <ThreeWaysCarouselContainer />
+            <div className="bg-white px-10 py-12 pb-8 sm:px-10 md:px-24 xl:px-[13.2rem] text-justify">
+                <h2 className="mb-4 text-3xl font-bold text-[#EC0001]">Ready to Explore?</h2>
+                <p className="mb-8 text-lg">
+                    Surigao del Sur invites you to experience its breathtaking natural wonders, from pristine beaches and majestic waterfalls to lush
+                    forests teeming with life. Discover the province’s growing industrial tourism, where local industries and crafts offer unique
+                    insights into the region’s progress and culture. Enjoy a variety of sports and recreational facilities, perfect for adventure
+                    seekers and families alike. Rejuvenate in health and wellness destinations that promise relaxation and tranquility. Immerse
+                    yourself in the vibrant customs and traditions of the locals, and let the rich cultural heritage of Surigao del Sur make your
+                    journey truly unforgettable.
+                </p>
+                <Button
+                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-6 py-3 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
+                    style={{ borderRadius: '0.8rem' }}
+                >
+                    <Link href="/destinations">See Destinations</Link>
+                </Button>
             </div>
 
             <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
@@ -236,8 +252,8 @@ export default function Welcome() {
                             <tr>
                                 <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Type</th>
                                 <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Name</th>
-                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Location</th>
                                 <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Contact Number</th>
+                                <th className="px-6 py-4 text-sm font-semibold tracking-wider uppercase">Location</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 bg-white">
@@ -248,8 +264,8 @@ export default function Welcome() {
                                 >
                                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{establishments.type}</td>
                                     <td className="px-6 py-4 text-sm font-medium text-gray-900">{establishments.name}</td>
-                                    <td className="px-6 py-4 text-sm text-gray-700">{establishments.location}</td>
                                     <td className="px-6 py-4 text-sm text-gray-700">{establishments.contact_number}</td>
+                                    <td className="px-6 py-4 text-sm text-gray-700">{establishments.location}</td>
                                 </tr>
                             ))}
                         </tbody>

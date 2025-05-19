@@ -16,11 +16,14 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('workos_id')->unique();
+            $table->string('password')->nullable(); // Needed for Filament; nullable if using WorkOS
+            $table->string('workos_id')->nullable(); // Only for WorkOS
+            $table->text('avatar')->nullable(); // Optional avatar
+            $table->string('role')->default('user'); // 'admin' or 'user'
             $table->rememberToken();
-            $table->text('avatar');
             $table->timestamps();
         });
+
 
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();

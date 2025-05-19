@@ -415,17 +415,6 @@ const destinationsData = [
         longitude: 126.0604,
         Reviews: '4.7 (3)',
     },
-    // {
-    //     typesOfAttraction: 'Sports and Recreational Facilities',
-    //     name: 'Zarraga Beach',
-    //     municipality: 'Lanuza',
-    //     image: 'assets/images/',
-    //     image_source: '',
-    //     latitude: 9.24,
-    //     longitude: 126.083,
-    //     Reviews: 'None',
-    //     // Unchange
-    // },
     {
         typesOfAttraction: 'Sports and Recreational Facilities',
         name: "Tata's Viewdeck",

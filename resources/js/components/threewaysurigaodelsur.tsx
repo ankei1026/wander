@@ -14,7 +14,7 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
 
     const renderModalContent = () => {
         switch (title) {
-            case 'Davao Region':
+            case 'Davao City':
                 return <Davao />;
             case 'Agusan del Norte':
                 return <Butuan />;
@@ -27,9 +27,9 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
 
     return (
         <>
-            <div className="mx-auto w-80 flex-shrink-0 border-1 border-black">
+            <div className="mx-auto w-80 flex-shrink-0 border-1 border-black text-left">
                 <img src={image} alt={title} className="h-48 w-full object-cover" />
-                <div className="py-2">
+                <div className="py-2 pl-5">
                     <h3 className="mt-2 mb-4 text-xl font-semibold">{title}</h3>
                     <Button
                         className="mb-[10px] border-1 border-black bg-white px-4 font-bold text-black transition-colors hover:cursor-auto hover:bg-black hover:text-[#f3f4f6]"
@@ -46,10 +46,11 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
             {showModal && (
                 <>
                     <div style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }} className="fixed inset-0 z-40 mt-16 flex items-center justify-center">
-                        <div className="relative w-full max-w-lg rounded-lg bg-white p-6">
+                        <div className="relative h-[80%] w-full max-w-lg rounded-lg bg-white p-6">
                             <img src={image} alt={title} className="mb-4 h-48 w-full object-cover" />
                             <h2 className="mb-4 text-2xl font-semibold">{title}</h2>
-                            {renderModalContent()}
+                            <div className="max-h-[46%] overflow-y-auto">{renderModalContent()}</div>
+
                             <div className="mt-4 flex justify-center">
                                 <Button className="bg-black px-4 py-2 font-bold text-white" onClick={() => setShowModal(false)}>
                                     Close
@@ -65,7 +66,7 @@ const ThreeWaysCarousel: React.FC<ThreeWaysCarouselProps> = ({ image, title }) =
 
 const ThreeWaysCarouselContainer: React.FC = () => {
     const carouselItems = [
-        { image: '/assets/images/Davao.jpeg', title: 'Davao Region' },
+        { image: '/assets/images/Davao.jpeg', title: 'Davao City' },
         { image: '/assets/images/Butuan.webp', title: 'Agusan del Norte' },
         { image: '/assets/images/Surigao.jpg', title: 'Surigao del Norte' },
     ];
