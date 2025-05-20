@@ -234,7 +234,7 @@ export default function Welcome() {
                                     style={{ borderRadius: '0.8rem' }}
                                     asChild
                                 >
-                                    <Link href="/entry/ssurigaodelnorte">Read more</Link>
+                                    <Link href="/entry/surigaodelnorte">Read more</Link>
                                 </Button>
                             </div>
                         </div>
