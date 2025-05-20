@@ -246,10 +246,10 @@ const Index = ({ destinations = [] }: Props) => {
                         <div className="p-4 text-sm">
                             <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
                             <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
-                            <p className='mt-2'>Image Source: <span className='text-gray-400'><a href={sidePanelData.image_source}>Click Here</a></span></p>
+                            <p className='mt-2 text-gray-600'>Image Source: <span className='text-gray-500'><a href={sidePanelData.image_source}>Click Here</a></span></p>
                             <div className="mt-2 flex items-center">
                                 <FaStar className="mr-1 text-yellow-400" />
-                                <span>Online Reviews: <span className='text-gray-400'>{sidePanelData.reviews}</span></span>
+                                <span className='text-gray-600'>Online Reviews: <span className='text-gray-500'>{sidePanelData.reviews}</span></span>
                             </div>
                             <p className="mt-4">{sidePanelData.description}</p>
                             {/* Comment Section */}
