@@ -127,31 +127,41 @@ export default function Welcome() {
                 </p>
             </div>
 
-            <div className="bg-gray-100 px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-8 text-3xl font-bold">
-                    Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">History</span> ⏳
-                </h2>
-                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
-                    Old folks still like to recount how some Visayan fishermen, forced by strong currents in what is now Surigao Strait, sought refuge
-                    in one of the huts somewhere in the province. The locals or Mamanwas thought the fishermen wanted to take the hut by force or by
-                    “agaw”. This term was given the prefix “suri” and “Suriagaw” was formed. In time, it was shortened to Surigao. Still another
-                    version recounts that, before the Spaniards came, the original inhabitants were the Mamanwas and Manobos. The Visayans then came
-                    and settled on the island with the natives. One of the natives was Saliagao, who lived by the mouth of the river. From his name
-                    came “Surigao”.
-                </p>
+            <div className="bg-gray-100 px-6 py-12 sm:px-10 md:px-24 xl:px-[13.2rem]">
+                <div className="rounded-2xl bg-white p-8 text-center shadow-md">
+                    <h2 className="mb-6 text-3xl font-bold text-gray-800">
+                        Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">History</span> ⏳
+                    </h2>
 
-                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
-                    But no matter how Surigao got its name, it is a fact that Surigao del Sur being a marvel in terms of natural resources, is already
-                    an indispensable part of the Philippine Map.
-                </p>
+                    <div className="space-y-6 text-justify text-lg text-gray-700">
+                        <p>
+                            Old folks still like to recount how some Visayan fishermen, forced by strong currents in what is now Surigao Strait,
+                            sought refuge in one of the huts somewhere in the province. The locals or Mamanwas thought the fishermen wanted to take
+                            the hut by force or by “agaw”. This term was given the prefix “suri” and “Suriagaw” was formed. In time, it was shortened
+                            to Surigao.
+                        </p>
 
-                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
-                    Surigao del Sur was created as the 56th independent Philippine province on June 19, 1960 by virtue of House Bill No. 3058 also
-                    known as Republic Act No. 2786 authored by then Representative Reynaldo P. Honrado. It was formally created and inaugurated on
-                    September 18, 1960 at the capital town of Tandag, the seat of the Provincial government. Its first appointed and elected Governor
-                    was the late Recaredo B. Castillo, followed by the late Gov. Adela Serra Ty.
-                </p>
-                <p className="mt-4 text-justify text-lg italic sm:px-0 md:px-0 lg:px-0">From - Provincial Tourism</p>
+                        <p>
+                            Still another version recounts that, before the Spaniards came, the original inhabitants were the Mamanwas and Manobos.
+                            The Visayans then came and settled on the island with the natives. One of the natives was Saliagao, who lived by the mouth
+                            of the river. From his name came “Surigao”.
+                        </p>
+
+                        <p>
+                            But no matter how Surigao got its name, it is a fact that Surigao del Sur, being a marvel in terms of natural resources,
+                            is already an indispensable part of the Philippine map.
+                        </p>
+
+                        <p>
+                            Surigao del Sur was created as the 56th independent Philippine province on June 19, 1960 by virtue of House Bill No. 3058,
+                            also known as Republic Act No. 2786, authored by then Representative Reynaldo P. Honrado. It was formally created and
+                            inaugurated on September 18, 1960, at the capital town of Tandag, the seat of the Provincial government. Its first
+                            appointed and elected Governor was the late Recaredo B. Castillo, followed by the late Gov. Adela Serra Ty.
+                        </p>
+
+                        <p className="text-right text-gray-500 italic">From - Provincial Tourism</p>
+                    </div>
+                </div>
             </div>
 
             <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
@@ -172,7 +182,7 @@ export default function Welcome() {
                 <ThreeWaysCarouselContainer />
             </div>
 
-            <div className="bg-white px-10 py-12 pb-8 sm:px-10 md:px-24 xl:px-[13.2rem] text-justify">
+            <div className="bg-white px-10 py-12 pb-8 text-justify sm:px-10 md:px-24 xl:px-[13.2rem]">
                 <h2 className="mb-4 text-3xl font-bold text-[#EC0001]">Ready to Explore?</h2>
                 <p className="mb-8 text-lg">
                     Surigao del Sur invites you to experience its breathtaking natural wonders, from pristine beaches and majestic waterfalls to lush

@@ -14,7 +14,7 @@ class CommentController extends Controller
     public function index()
     {
         $comments = Comment::with('user')->get(['id', 'destination_name', 'content', 'created_at', 'user_id']);
-        return inertia('Destinations/commentsection', ['comments' => $comments]);
+        return inertia('Maps/Commentsection', ['comments' => $comments]);
     }
 
 
@@ -31,18 +31,17 @@ class CommentController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'destination_name' => 'required|string',
-            'content' => 'required|string',
+            'content' => 'required|string|max:1000',
         ]);
-
-        Comment::create([
-            'destination_name' => $request->destination_name,
-            'content' => $request->content,
-            'user_id' => auth()->id(),
+        $comment = Comment::create([
+            'destination_name' => $validated['destination_name'],
+            'content' => $validated['content'],
+            'user_id' => Auth::id(),
         ]);
-
-        return redirect()->back()->with('success', 'Comment added successfully.')->withInput();
+        $comment->load('user');
+        return response()->json(['comment' => $comment], 201);
     }
 
     /**
@@ -74,12 +73,11 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
-        if ($comment->user_id === auth()->id()) {
-            $comment->delete();
-            return redirect()->back()->with('success', 'Comment deleted successfully.')->withInput();
+        if (Auth::id() !== $comment->user_id) {
+            return response()->json(['error' => 'Unauthorized'], 403);
         }
-
-        return redirect()->back()->withErrors(['error' => 'You are not authorized to delete this comment.'])->withInput();
+        $comment->delete();
+        return response()->json(['success' => true]);
     }
 
     /**
@@ -89,8 +87,8 @@ class CommentController extends Controller
     {
         $comments = Comment::with('user')
             ->where('destination_name', $destinationName)
+            ->orderBy('created_at', 'desc')
             ->get(['id', 'destination_name', 'content', 'created_at', 'user_id']);
-
-        return response()->json($comments);
+        return response()->json(['comments' => $comments]);
     }
 }

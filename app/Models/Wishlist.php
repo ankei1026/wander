@@ -13,8 +13,9 @@ class Wishlist extends Model
     protected $fillable = [
         'id',
         'destination_name',
-        'route',
         'image',
+        'municipality',
+        'reviews',
         'user_id',
     ];
 

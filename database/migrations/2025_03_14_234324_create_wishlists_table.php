@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('wishlists', function (Blueprint $table) {
             $table->id();
             $table->string('destination_name');
-            $table->string('route');
             $table->string('image');
+            $table->string('municipality');
+            $table->string('reviews');
             $table->unsignedBigInteger('user_id'); // Ensure user_id is an integer
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade'); // Foreign key constraint
             $table->timestamps();

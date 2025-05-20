@@ -1,12 +1,13 @@
+
 import React, { useEffect, useState, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, GeoJSON, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import 'leaflet-routing-machine';
 import geoJsonData from '@/components/geodata';
-import pinlocation from '@/components/location-pin-blue.svg';
-import redpinlocation from '@/components/location-pin-red.svg';
-import greenpinlocation from '@/components/location-pin-green.svg';
+import pinlocation from '@/components/squat-marker-cyan.svg';
+import redpinlocation from '@/components/squat-marker-red.svg';
+import greenpinlocation from '@/components/squat-marker-green.svg';
 import './MapComponent.css';
 
 const customIcon = L.icon({
@@ -56,6 +57,11 @@ const RoutingMachine = ({ from, to }) => {
 
 const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, activeMarker }) => {
     const [searchTerm, setSearchTerm] = useState('');
+
+    // Expose setMapSearchTerm globally so parent can clear search bar
+    if (typeof window !== 'undefined') {
+        window.setMapSearchTerm = setSearchTerm;
+    }
     const [suggestions, setSuggestions] = useState([]);
     const mapRef = useRef();
     const markerRefs = useRef([]);
@@ -92,12 +98,48 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
         // Only highlight marker and update search input, do NOT open side panel
         setSearchTerm(destination.name);
         setSuggestions([]);
+        // Open the marker popup when marker is activated from sidebar or search
+        if (markerRefs.current[index]) {
+            markerRefs.current[index].openPopup();
+        }
         // Do NOT call onMarkerClick here
     };
 
+    // Remove search term and close popup if marker is not active
+    useEffect(() => {
+        if (activeMarker === null) {
+            setSearchTerm('');
+            // Close all popups if no marker is active
+            if (typeof window !== 'undefined' && window.closeMapMarkerPopup) {
+                markerRefs.current.forEach((ref, idx) => {
+                    if (ref) window.closeMapMarkerPopup(idx);
+                });
+            }
+        }
+    }, [activeMarker]);
+
+    // Only open side panel, do not set active marker here
     const handleMoreInfoClick = (destination, index) => {
-        if (onMarkerClick) onMarkerClick(destination, index);
+        if (typeof window !== 'undefined' && window.handleOpenSidePanel) {
+            window.handleOpenSidePanel(destination);
+        }
     };
+
+    // Expose global functions to open/close marker popup by index
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            window.openMapMarkerPopup = (index) => {
+                if (markerRefs.current[index]) {
+                    markerRefs.current[index].openPopup();
+                }
+            };
+            window.closeMapMarkerPopup = (index) => {
+                if (markerRefs.current[index]) {
+                    markerRefs.current[index].closePopup();
+                }
+            };
+        }
+    }, []);
 
     return (
         <div className="relative w-full z-10 h-[calc(100vh-80px)]">
@@ -152,7 +194,14 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
                                 eventHandlers={{
                                     click: () => {
                                         handleMarkerClick(destination, index);
-                                        if (onMarkerClick) onMarkerClick(destination, index); // Ensure activeMarker is set in parent
+                                        if (onMarkerClick) onMarkerClick(destination, index); // Only highlight marker
+                                    },
+                                    popupclose: () => {
+                                        // When popup is closed, deactivate marker if it was active
+                                        if (activeMarker === index && typeof onMarkerClick === 'function') {
+                                            // Deactivate marker
+                                            onMarkerClick(destination, null);
+                                        }
                                     },
                                 }}
                             >
@@ -175,9 +224,12 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
                                         </div>
                                         <button
                                             className="mt-3 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow"
-                                            onClick={() => handleMoreInfoClick(destination, index)}
+                                            onClick={e => {
+                                                e.stopPropagation();
+                                                handleMoreInfoClick(destination, index);
+                                            }}
                                         >
-                                            More Info
+                                            Click More
                                         </button>
                                     </div>
                                 </Popup>

@@ -24,7 +24,7 @@ class WishlistController extends Controller
         // Get authenticated user
         $user = Auth::user();
 
-        $wishlists = Wishlist::where('user_id', $user->id)->get(['id', 'destination_name', 'route', 'image']);
+        $wishlists = Wishlist::where('user_id', $user->id)->get(['id', 'destination_name', 'image', 'municipality', 'reviews']);
 
         // Retrieve wishlists for the user based on workos_id
         $wishlists = Wishlist::where('user_id', $user->id)->get();
@@ -50,15 +50,25 @@ class WishlistController extends Controller
     {
         $fields = $request->validate([
             'destination_name' => ['required'],
-            'route' => ['required'],
+            'reviews' => ['required'],
+            'municipality' => ['required'],
             'image' => ['required'],
         ]);
 
         $fields['user_id'] = auth()->id();
 
+        // Prevent duplicate wishlist entries for the same user and destination
+        $exists = Wishlist::where('user_id', $fields['user_id'])
+            ->where('destination_name', $fields['destination_name'])
+            ->exists();
+
+        if ($exists) {
+            return redirect()->route('wishlists.index')->with('success', 'Already in your wishlist.');
+        }
+
         $wishlist = Wishlist::create($fields);
 
-        return redirect()->route('wishlists.index');
+        return redirect()->route('wishlists.index')->with('success', 'Added to wishlist!');
     }
 
     /**

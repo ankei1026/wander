@@ -1,11 +1,12 @@
+import { useEffect, useState } from 'react';
+import { Head, usePage } from '@inertiajs/react';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+import { FaBars, FaHeart, FaStar, FaTimes } from 'react-icons/fa';
+import Commentsection from './Commentsection';
 import LeafletMap from '@/components/LeafletMap';
 import { municipalityData } from '@/components/MunicipalityData';
 import LandingNavbar from '@/components/own-navbar';
-import { Head } from '@inertiajs/react';
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
-import { useEffect, useState } from 'react';
-import { FaBars, FaHeart, FaStar, FaTimes } from 'react-icons/fa'; // Import FaBars, FaTimes, and FaStar
 
 type Destination = {
     id: number;
@@ -25,11 +26,15 @@ type Props = {
 };
 
 const Index = ({ destinations = [] }: Props) => {
-    console.log(destinations);
-
-    const uniqueTypes = [...new Set(destinations.map((destination) => destination.types_of_attraction))];
-    const municipalities = municipalityData.map((municipality) => municipality.municipality);
-    const destinationSpots = destinations.map((destination) => destination.name);
+    // Helper to get query params
+    function getQueryParam(param: string): string | null {
+        if (typeof window === 'undefined') return null;
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+    const uniqueTypes = [...new Set(destinations.map((d) => d.types_of_attraction))];
+    const municipalities = municipalityData.map((m) => m.municipality);
+    const destinationSpots = destinations.map((d) => d.name);
 
     const [selectedTypes, setSelectedTypes] = useState<string[]>(uniqueTypes);
     const [from, setFrom] = useState<string | null>(null);
@@ -38,234 +43,229 @@ const Index = ({ destinations = [] }: Props) => {
     const [time, setTime] = useState<string>('');
     const [fromCoordinates, setFromCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
     const [toCoordinates, setToCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
-    const [isSidebarVisible, setIsSidebarVisible] = useState<boolean>(false);
+    const [isSidebarVisible, setIsSidebarVisible] = useState(false);
     const [activeMarker, setActiveMarker] = useState<number | null>(null);
     const [sidePanelData, setSidePanelData] = useState<Destination | null>(null);
     const [isSidePanelCollapsed, setIsSidePanelCollapsed] = useState(false);
+    const [searchTerm, setSearchTerm] = useState<string>('');
 
-    const handleCheckboxChange = (type: string) => {
-        setSelectedTypes((prevSelectedTypes) =>
-            prevSelectedTypes.includes(type) ? prevSelectedTypes.filter((t) => t !== type) : [...prevSelectedTypes, type],
-        );
-    };
+    // Sync ?to= param in URL with state (works on mount and when URL changes)
+    useEffect(() => {
+        const toParam = getQueryParam('to');
+        if (toParam && destinationSpots.includes(toParam)) {
+            setTo((prev) => prev !== toParam ? toParam : prev);
+            setSearchTerm((prev) => prev !== toParam ? toParam : prev);
+        }
+    }, [typeof window !== 'undefined' ? window.location.search : '']);
 
+    // Utility: Haversine formula
     const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
-        const R = 6371; // Earth's radius in km
-        const dLat = (lat2 - lat1) * (Math.PI / 180);
-        const dLon = (lon2 - lon1) * (Math.PI / 180);
-        const a =
-            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const R = 6371;
+        const dLat = ((lat2 - lat1) * Math.PI) / 180;
+        const dLon = ((lon2 - lon1) * Math.PI) / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c; // Distance in km
+        return R * c;
     };
 
+    // Get K nearest destinations to "To"
+    const getKNearestDestinations = (target: Destination, k: number): Destination[] => {
+        return destinations
+            .filter((d) => d.name !== target.name)
+            .map((d) => ({ ...d, distance: calculateDistance(target.latitude, target.longitude, d.latitude, d.longitude) }))
+            .sort((a, b) => a.distance - b.distance)
+            .slice(0, k);
+    };
+
+    // Update Distance and Travel Time
     useEffect(() => {
-        if (from && to) {
-            console.log(`From: ${from}, To: ${to}`);
-            const fromMunicipality = municipalityData.find((municipality) => municipality.municipality === from);
-            const toDestination = destinations.find((destination) => destination.name === to);
-
-            if (fromMunicipality && toDestination) {
-                const dist = calculateDistance(
-                    fromMunicipality.latitude,
-                    fromMunicipality.longitude,
-                    toDestination.latitude,
-                    toDestination.longitude,
-                );
-                console.log(`Distance: ${dist}`);
-                setDistance(`${dist.toFixed(2)} km`);
-
-                const averageSpeed = 40; // km/h
-                const travelTime = dist / averageSpeed; // Time in hours
-                setTime(`${travelTime.toFixed(2)} hours`);
-            } else {
-                console.log('From or To destination not found');
-            }
+        const fromData = municipalityData.find((m) => m.municipality === from);
+        const toData = destinations.find((d) => d.name === to);
+        if (fromData && toData) {
+            const dist = calculateDistance(fromData.latitude, fromData.longitude, toData.latitude, toData.longitude);
+            const travelTime = dist / 40;
+            setDistance(`${dist.toFixed(2)} km`);
+            setTime(`${travelTime.toFixed(2)} hours`);
         }
     }, [from, to]);
 
+    // Set coordinates for routing
     useEffect(() => {
-        if (from) {
-            const fromMunicipality = municipalityData.find((municipality) => municipality.municipality === from);
-            if (fromMunicipality) {
-                setFromCoordinates({
-                    latitude: fromMunicipality.latitude,
-                    longitude: fromMunicipality.longitude,
-                });
-            }
-        }
-        if (to) {
-            const toDestination = destinations.find((destination) => destination.name === to);
-            if (toDestination) {
-                setToCoordinates({
-                    latitude: toDestination.latitude,
-                    longitude: toDestination.longitude,
-                });
-            }
-        }
+        const fromData = municipalityData.find((m) => m.municipality === from);
+        const toData = destinations.find((d) => d.name === to);
+        setFromCoordinates(fromData ? { latitude: fromData.latitude, longitude: fromData.longitude } : null);
+        setToCoordinates(toData ? { latitude: toData.latitude, longitude: toData.longitude } : null);
     }, [from, to]);
 
-    // Handler for marker click from LeafletMap
+    // Marker interaction: Toggle active marker, update searchbar, close side panel if deactivating
     const handleMarkerClick = (destination: Destination, index: number) => {
         if (activeMarker === index) {
+            // Deactivate marker, clear searchbar, close side panel
             setActiveMarker(null);
+            setSearchTerm('');
             setSidePanelData(null);
-            setIsSidePanelCollapsed(false);
+            if (typeof window !== 'undefined' && window.setMapSearchTerm) window.setMapSearchTerm('');
         } else {
+            // Activate marker, update searchbar, do not open side panel
             setActiveMarker(index);
-            setSidePanelData(destination);
-            setIsSidePanelCollapsed(false);
+            setSearchTerm(destination.name);
+            if (typeof window !== 'undefined' && window.setMapSearchTerm) window.setMapSearchTerm(destination.name);
+            // Do not open side panel here
         }
     };
 
-    // Handler for closing the side panel
-    const handleClosePanel = () => {
-        setActiveMarker(null);
-        setSidePanelData(null);
+
+
+    // Open side panel for a destination (e.g., from a 'Click More' button)
+    const handleOpenSidePanel = (destination: Destination) => {
+        setSidePanelData(destination);
         setIsSidePanelCollapsed(false);
+        // Do not change activeMarker or searchTerm here
     };
 
-    // Handler for collapsing/expanding the side panel
-    const handleCollapsePanel = () => {
-        setIsSidePanelCollapsed((prev) => !prev);
-    };
+    // Expose to window for LeafletMap popup button
+    if (typeof window !== 'undefined') {
+        window.handleOpenSidePanel = handleOpenSidePanel;
+    }
+
+    // Expose to window for LeafletMap popup button
+    if (typeof window !== 'undefined') {
+        window.handleOpenSidePanel = handleOpenSidePanel;
+    }
 
     return (
         <>
             <Head title="Maps" />
             <LandingNavbar />
+            <div className='mt-20'>
+                {/* Sidebar for filters and input */}
+                <aside
+                    className={`fixed top-0 left-0 z-40 h-full w-[300px] transform bg-white p-4 shadow-lg transition-transform duration-300 ${isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}`}
+                >
+                    <div className="mt-20 mb-4 flex items-center justify-between">
+                        <h2 className="text-base font-semibold">Filters</h2>
+                        <FaTimes onClick={() => setIsSidebarVisible(false)} className="cursor-pointer" />
+                    </div>
+                    <div className="space-y-2 text-sm">
+                        {uniqueTypes.map((type) => (
+                            <label key={type} className="block">
+                                <input
+                                    type="checkbox"
+                                    checked={selectedTypes.includes(type)}
+                                    onChange={() =>
+                                        setSelectedTypes((prev) => (prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]))
+                                    }
+                                    className="mr-2"
+                                />
+                                {type}
+                            </label>
+                        ))}
+                    </div>
 
-            <div className="mt-20 flex">
-                {/* Side Panel for Spot Details */}
+                    <div className="mt-6 text-sm">
+                        <p className="mb-2 font-medium">From-To Route</p>
+                        <Autocomplete
+                            options={municipalities}
+                            value={from}
+                            onChange={(e, v) => setFrom(v)}
+                            renderInput={(params) => <TextField {...params} label="From" variant="outlined" />}
+                            className="mb-3"
+                        />
+                        <Autocomplete
+                            options={destinationSpots}
+                            value={to}
+                            onChange={(e, v) => setTo(v)}
+                            renderInput={(params) => <TextField {...params} label="To" variant="outlined" />}
+                            className="mb-3"
+                        />
+
+                    </div>
+
+                    {to && (
+                        <div className="mt-5 text-left">
+                            <h3 className="text-sm font-semibold">Nearest Destinations</h3>
+                            <span className='text-gray-400 text-sm'>Click the Spots to Display</span>
+                            <ul className="list-inside list-disc space-y-1 text-sm mt-2">
+                                {getKNearestDestinations(destinations.find((d) => d.name === to)!, 5).map((dest, i) => {
+                                    // Find the index of the destination in the main destinations array
+                                    const destIndex = destinations.findIndex((d) => d.name === dest.name);
+                                    return (
+                                        <li key={i}>
+                                            <button
+                                                className="text-blue-600 hover:underline focus:outline-none marker-btn"
+                                                onClick={() => {
+                                                    if (activeMarker === destIndex) {
+                                                        handleMarkerClick(dest, destIndex);
+                                                        // Close the marker popup when deactivating
+                                                        if (typeof window !== 'undefined' && window.closeMapMarkerPopup) {
+                                                            window.closeMapMarkerPopup(destIndex);
+                                                        }
+                                                    } else {
+                                                        handleMarkerClick(dest, destIndex);
+                                                        if (typeof window !== 'undefined' && window.openMapMarkerPopup) {
+                                                            window.openMapMarkerPopup(destIndex);
+                                                        }
+                                                    }
+                                                }}
+                                            >
+                                                {dest.name}
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    )}
+                </aside>
+
+                {/* Sidebar Toggle Button */}
+                <button
+                    className="fixed top-1/2 left-0 z-30 -translate-y-1/2 rounded-r-lg bg-white p-2 shadow"
+                    onClick={() => setIsSidebarVisible(!isSidebarVisible)}
+                >
+                    {isSidebarVisible ? <FaTimes /> : <FaBars />}
+                </button>
+
+                {/* Side Panel for Destination Info */}
                 {sidePanelData && (
                     <div
-                        className={`fixed top-0 left-0 z-[1000] mt-[80px] flex transform flex-col border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} h-[calc(100vh-80px)] w-[380px] max-w-full`}
+                        className={`fixed top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
                     >
-                        {/* Close Button - Center Right */}
                         <button
-                            className="absolute top-1/2 right-0 z-[1120] flex h-10 w-10 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-2xl font-bold text-gray-400 shadow hover:text-gray-700 focus:outline-none"
-                            onClick={handleClosePanel}
-                            aria-label="Close"
+                            className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
+                            onClick={() => {
+                                setSidePanelData(null);
+                                // Do NOT clear activeMarker or searchTerm here
+                            }}
                         >
                             &times;
                         </button>
-                        {/* Image */}
                         {sidePanelData.image && (
-                            <img src={sidePanelData.image} alt={sidePanelData.name} className="h-48 w-full rounded-b-lg object-cover" />
+                            <img src={sidePanelData.image} alt={sidePanelData.name} className="h-48 w-full rounded-b object-cover" />
                         )}
-                        <div className="flex flex-1 flex-col overflow-y-auto p-6">
-                            <h2 className="mb-1 text-2xl font-bold text-black">{sidePanelData.name}</h2>
-                            <div className="mb-2 text-base text-gray-600">{sidePanelData.types_of_attraction}</div>
-                            <div className="flex gap-2">
-                                <button
-                                    className="flex items-center text-left gap-2 rounded py-2 font-semibold hover:underline hover:cursor-pointer"
-                                    aria-label="Add to Wishlist"
-                                >
-                                    <FaHeart className="text-red-600" />
-                                    Add to Wishlist
-                                </button>
-                            </div>
-                            <div className="mb-2 flex items-center">
-                                <span className="mr-2">Online Reviews:</span>
+                        <div className="p-4 text-sm">
+                            <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
+                            <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
+                            <button className="mt-2 flex items-center gap-2 text-red-600 hover:underline">
+                                <FaHeart /> Add to Wishlist
+                            </button>
+                            <div className="mt-2 flex items-center">
                                 <FaStar className="mr-1 text-yellow-400" />
-                                <span>{sidePanelData.reviews}</span>
+                                <span>Online Reviews: <span className='text-gray-400'>{sidePanelData.reviews}</span></span>
                             </div>
-
-                            <p className="pt-5">{sidePanelData.description}</p>
-                            <div className="pt-5">
-                                <h3 className="text-xl font-bold">Comments</h3>
-                                <textarea
-                                    className="mt-2 w-full rounded border border-gray-300 p-2 text-sm focus:border-blue-400 focus:outline-none"
-                                    rows={3}
-                                    placeholder="Add a comment..."
-                                    disabled
-                                ></textarea>
-                                <p className="mt-1 text-xs text-gray-400">Commenting feature coming soon.</p>
+                            <p className="mt-4">{sidePanelData.description}</p>
+                            {/* Comment Section */}
+                            <div className="mt-4">
+                                <Commentsection
+                                    destinationName={sidePanelData.name}
+                                    currentUserId={usePage().props.auth?.user?.id}
+                                />
                             </div>
                         </div>
                     </div>
                 )}
-                <aside
-                    className={`fixed top-0 left-0 z-40 h-full w-100 transform bg-white p-4 transition-transform duration-300 ease-in-out ${isSidebarVisible ? 'z-20 translate-x-0' : 'z-20 -translate-x-full'}`}
-                >
-                    <div className="mt-20 mb-2 flex items-center justify-between">
-                        <h2 className="text-sm font-semibold">Filters</h2>
-                        <button onClick={() => setIsSidebarVisible(false)} className="cursor-pointer text-black">
-                            <FaTimes size={20} />
-                        </button>
-                    </div>
-                    <div className="mb-2 border-1 border-gray-400 p-2 text-sm">
-                        {uniqueTypes.map((type, index) => (
-                            <div key={index} className="">
-                                <label className="flex items-center">
-                                    <input
-                                        type="checkbox"
-                                        checked={selectedTypes.includes(type)}
-                                        onChange={() => handleCheckboxChange(type)}
-                                        className="mr-2 text-red-500"
-                                    />
-                                    {type}
-                                </label>
-                            </div>
-                        ))}
-                    </div>
-                    <p className="mt-4 mb-4 text-sm">
-                        <strong>Direction:</strong> The From-To feature specifies the starting point of a selection, while the to feature specifies
-                        the ending point. Together, it calculates the shortest path of the destination.
-                    </p>
-                    <Autocomplete
-                        options={municipalities}
-                        value={from}
-                        onChange={(event, newValue) => setFrom(newValue)}
-                        renderInput={(params) => <TextField {...params} label="From" variant="outlined" />}
-                        className="mb-3"
-                    />
-                    <Autocomplete
-                        options={destinationSpots}
-                        value={to}
-                        onChange={(event, newValue) => setTo(newValue)}
-                        renderInput={(params) => <TextField {...params} label="To" variant="outlined" />}
-                    />
-                    <div>
-                        {/* Suggest 5 nearest locations to the 'To' input */}
-                        {to && destinations.length > 0 && destinations.find((d) => d.name === to) && (
-                            <div className="mt-4">
-                                <h3 className="mb-2 text-sm font-semibold">Nearest Locations:</h3>
-                                <ul className="gap-5 text-sm">
-                                    {destinations
-                                        .filter((destination) => destination.name !== to)
-                                        .map((destination) => {
-                                            const toDestination = destinations.find((d) => d.name === to);
-                                            if (!toDestination || !destination) return null; // Ensure destination isn't null
 
-                                            return {
-                                                ...destination,
-                                                distance: calculateDistance(
-                                                    toDestination.latitude,
-                                                    toDestination.longitude,
-                                                    destination.latitude,
-                                                    destination.longitude,
-                                                ),
-                                            };
-                                        })
-                                        .filter((destination) => destination !== null) // Ensure no nulls
-                                        .sort((a, b) => a.distance - b.distance)
-                                        .slice(0, 5)
-                                        .map((destination, index) => (
-                                            <li key={index}>{destination?.name}</li> // Safe access with `destination?.name`
-                                        ))}
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-                </aside>
-                <button
-                    className="fixed top-1/2 left-0 z-30 -translate-y-1/2 transform rounded-r-lg bg-gray-100 p-2 text-sm text-black shadow-md"
-                    onClick={() => setIsSidebarVisible(!isSidebarVisible)}
-                >
-                    {isSidebarVisible ? <FaTimes size={20} /> : <FaBars size={20} />}
-                </button>
+                {/* Main Map */}
                 <div className="relative z-10 w-full">
                     <LeafletMap
                         selectedTypes={selectedTypes}
