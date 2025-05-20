@@ -1,7 +1,8 @@
 import LandingNavbar from '@/components/own-navbar';
-import { Head, useForm } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
+import { Inertia } from '@inertiajs/inertia';
 import { useState } from 'react';
-import { FaHeart, FaStar } from 'react-icons/fa';
+import { FaHeart } from 'react-icons/fa';
 
 interface Destination {
     id: number;
@@ -25,29 +26,30 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
         {} as Record<string, Destination[]>,
     );
 
-    const { data, setData, post, processing } = useForm({
-        destination_name: '',
-        reviews: 0,
-        municipality: '',
-        image: '',
-    });
+    const [processing, setProcessing] = useState(false);
 
     const [addedIds, setAddedIds] = useState<number[]>([]);
 
     const handleAddToWishlist = (destination: Destination) => {
-        setData({
-            destination_name: destination.name,
-            reviews: destination.reviews,
-            municipality: destination.municipality,
-            image: destination.image,
-        });
-
-        post('/wishlists', {
-            preserveScroll: true,
-            onSuccess: () => {
-                setAddedIds((prev) => [...prev, destination.id]);
+        setProcessing(true);
+        Inertia.post(
+            '/wishlists',
+            {
+                destination_name: destination.name,
+                reviews: destination.reviews,
+                municipality: destination.municipality,
+                image: destination.image,
             },
-        });
+            {
+                onSuccess: () => {
+                    setAddedIds((prev) => [...prev, destination.id]);
+                    Inertia.visit('/wishlists');
+                },
+                onFinish: () => {
+                    setProcessing(false);
+                },
+            }
+        );
     };
 
     return (
@@ -74,12 +76,6 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                             {destination.name}
                                         </h3>
                                         <p className="text-sm text-gray-500">{destination.municipality}</p>
-                                        <div className="mt-2 flex items-center text-sm text-gray-500">
-                                            <FaStar className="mr-1 text-yellow-400" />
-                                            <span>
-                                                Online Reviews: <span className="text-gray-400">{destination.reviews}</span>
-                                            </span>
-                                        </div>
                                         <button
                                             className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
                                             onClick={() => handleAddToWishlist(destination)}
@@ -111,12 +107,6 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                             {destination.name}
                                         </h3>
                                         <p className="text-sm text-gray-500">{destination.municipality}</p>
-                                        <div className="mt-2 flex items-center text-sm text-gray-500">
-                                            <FaStar className="mr-1 text-yellow-400" />
-                                            <span>
-                                                Online Reviews: <span className="text-gray-400">{destination.reviews}</span>
-                                            </span>
-                                        </div>
                                         <button
                                             className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
                                             onClick={() => handleAddToWishlist(destination)}

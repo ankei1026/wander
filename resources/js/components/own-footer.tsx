@@ -6,7 +6,7 @@ const LandingFooter: React.FC = () => {
         <section
             className="bg-white pb-10"
         >
-            <div className="px-24 py-10 text-center border-b border-black-100 mb-20">
+            <div className="px-10 md:px-24 py-10 text-center border-b border-black-100 mb-20">
                 <p className="text-center italic">
                     <span className="font-bold text-red-600">Note:{" "}</span> Wander Surigao del Sur is a research project created
                     by students of North Eastern Mindanao State University. This

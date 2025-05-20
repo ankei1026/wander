@@ -20,6 +20,26 @@ Route::middleware([
         return Inertia::render('dashboard');
     });
 
+    Route::get('/history', function () {
+        return Inertia::render('history');
+    });
+
+    Route::get('/geography', function () {
+        return Inertia::render('geography');
+    });
+
+    Route::get('/entry/davaocity', function () {
+        return Inertia::render('davaocity');
+    });
+
+    Route::get('/entry/agusandelnorte', function () {
+        return Inertia::render('agusandelnorte');
+    });
+
+    Route::get('/entry/surigaodelnorte', function () {
+        return Inertia::render('surigaodelnorte');
+    });
+
     Route::get('/destinations',[DestinationController::class, 'destinationIndex']);
 
     Route::get('survey', function () {

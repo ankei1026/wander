@@ -3,7 +3,6 @@ import FAQAccordion from '@/components/faq';
 import LandingFooter from '@/components/own-footer';
 import Navbar from '@/components/own-navbar';
 import ResearchersAndDeveloper from '@/components/researchers';
-import ThreeWaysCarouselContainer from '@/components/threewaysurigaodelsur';
 import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
@@ -116,75 +115,137 @@ export default function Welcome() {
             </div>
 
             <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-8 text-3xl font-bold">
-                    Welcome to <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Surigao del Sur</span> Where
-                    Adventure Meets Serenity!
+                <h2 className="text-3xl font-bold">
+                    Welcome to <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Surigao del Sur</span>
                 </h2>
-                <p className="mt-4 text-lg sm:px-0 md:px-0 lg:px-0">
+                <h2 className="mb-8 text-xl text-gray-400">Where Adventure Meets Serenity!</h2>
+                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
                     Your Gateway to Nature’s Hidden Treasures! Discover pristine beaches, majestic waterfalls, and lush forests that offer a perfect
                     escape from the hustle and bustle of city life. Immerse yourself in the rich cultural heritage and warm hospitality of the locals
                     as you explore this hidden gem.
                 </p>
-            </div>
+                <div className="mt-8 text-left">
+                    <h2 className="mb-4 text-3xl font-bold">Learn About</h2>
+                    <div className="flex flex-col gap-6 md:flex-row">
+                        {/* https://www.facebook.com/watch/?v=1882161851840077 */}
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            {/* Image with rounded corners */}
+                            <div className="relative h-56">
+                                <img src="/assets/images/Mamanwas.jpeg" alt="Mamanwas" className="h-full w-full rounded-2xl object-cover" />
+                            </div>
 
-            <div className="bg-gray-100 px-6 py-12 sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <div className="rounded-2xl bg-white p-8 text-center shadow-md">
-                    <h2 className="mb-6 text-3xl font-bold text-gray-800">
-                        Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">History</span> ⏳
-                    </h2>
+                            {/* Text and Button */}
+                            <div className="items-left flex flex-1 flex-col justify-end bg-transparent py-4">
+                                <h3 className="mb-2 text-2xl font-bold text-gray-900">History</h3>
+                                <p className="mb-4 text-left text-gray-600">Brief History of Surigao del Sur</p>
+                                <Button
+                                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
+                                    style={{ borderRadius: '0.8rem' }}
+                                    asChild
+                                >
+                                    <Link href="/history">Read more</Link>
+                                </Button>
+                            </div>
+                        </div>
 
-                    <div className="space-y-6 text-justify text-lg text-gray-700">
-                        <p>
-                            Old folks still like to recount how some Visayan fishermen, forced by strong currents in what is now Surigao Strait,
-                            sought refuge in one of the huts somewhere in the province. The locals or Mamanwas thought the fishermen wanted to take
-                            the hut by force or by “agaw”. This term was given the prefix “suri” and “Suriagaw” was formed. In time, it was shortened
-                            to Surigao.
-                        </p>
+                        {/* You can add a second div here for the second card if needed */}
+                        {/* https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/ */}
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            {/* Image with rounded corners */}
+                            <div className="relative h-56">
+                                <img src="/assets/images/Geography.png" alt="Geography" className="h-full w-full rounded-2xl object-cover" />
+                            </div>
 
-                        <p>
-                            Still another version recounts that, before the Spaniards came, the original inhabitants were the Mamanwas and Manobos.
-                            The Visayans then came and settled on the island with the natives. One of the natives was Saliagao, who lived by the mouth
-                            of the river. From his name came “Surigao”.
-                        </p>
+                            {/* Text and Button */}
+                            <div className="items-left flex flex-1 flex-col justify-end bg-transparent py-4">
+                                <h3 className="mb-2 text-2xl font-bold text-gray-900">Geography</h3>
+                                <p className="mb-4 text-left text-gray-600">Explore the Geography of Surigao del Sur</p>
+                                <Button
+                                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
+                                    style={{ borderRadius: '0.8rem' }}
+                                    asChild
+                                >
+                                    <Link href="/geography">Read more</Link>
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                        <p>
-                            But no matter how Surigao got its name, it is a fact that Surigao del Sur, being a marvel in terms of natural resources,
-                            is already an indispensable part of the Philippine map.
-                        </p>
+                <div className="mt-8 text-left">
+                    <h2 className="text-3xl font-bold">Ways to Enter</h2>
+                    <p className="mb-4">
+                        Bachelor Express have daily trips from Tandag to Davao City, Butuan City, and Surigao city every hour on the hour.{' '}
+                    </p>
+                    <div className="flex flex-col gap-6 md:flex-row">
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            {/* Image with rounded corners */}
+                            <div className="relative h-56">
+                                <img src="/assets/images/Davao.jpeg" alt="Davao" className="h-full w-full rounded-2xl object-cover" />
+                            </div>
 
-                        <p>
-                            Surigao del Sur was created as the 56th independent Philippine province on June 19, 1960 by virtue of House Bill No. 3058,
-                            also known as Republic Act No. 2786, authored by then Representative Reynaldo P. Honrado. It was formally created and
-                            inaugurated on September 18, 1960, at the capital town of Tandag, the seat of the Provincial government. Its first
-                            appointed and elected Governor was the late Recaredo B. Castillo, followed by the late Gov. Adela Serra Ty.
-                        </p>
+                            {/* Text and Button */}
+                            <div className="items-left flex flex-1 flex-col justify-end bg-transparent py-4">
+                                <h3 className="mb-4 text-2xl font-bold text-gray-900">Davao City</h3>
+                                <Button
+                                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
+                                    style={{ borderRadius: '0.8rem' }}
+                                    asChild
+                                >
+                                    <Link href="/entry/davaocity">Read more</Link>
+                                </Button>
+                            </div>
+                        </div>
 
-                        <p className="text-right text-gray-500 italic">From - Provincial Tourism</p>
+                        {/* You can add a second div here for the second card if needed */}
+                        {/* https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/ */}
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            {/* Image with rounded corners */}
+                            <div className="relative h-56">
+                                <img src="/assets/images/Butuan.webp" alt="Butuan" className="h-full w-full rounded-2xl object-cover" />
+                            </div>
+
+                            {/* Text and Button */}
+                            <div className="items-left flex flex-1 flex-col justify-end bg-transparent py-4">
+                                <h3 className="mb-4 text-2xl font-bold text-gray-900">Agusan del Norte</h3>
+                                <Button
+                                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
+                                    style={{ borderRadius: '0.8rem' }}
+                                    asChild
+                                >
+                                    <Link href="/entry/agusandelnorte">Read more</Link>
+                                </Button>
+                            </div>
+                        </div>
+
+                        {/* You can add a second div here for the second card if needed */}
+                        {/* https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/ */}
+                        <div className="flex flex-1 flex-col overflow-hidden">
+                            {/* Image with rounded corners */}
+                            <div className="relative h-56">
+                                <img src="/assets/images/Surigao.jpg" alt="Surigao" className="h-full w-full rounded-2xl object-cover" />
+                            </div>
+
+                            {/* Text and Button */}
+                            <div className="items-left flex flex-1 flex-col justify-end bg-transparent py-4">
+                                <h3 className="mb-4 text-2xl font-bold text-gray-900">Surigao del Norte</h3>
+                                <Button
+                                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
+                                    style={{ borderRadius: '0.8rem' }}
+                                    asChild
+                                >
+                                    <Link href="/entry/ssurigaodelnorte">Read more</Link>
+                                </Button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div className="bg-white px-10 py-12 pb-8 text-center sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-8 text-3xl font-bold">
-                    Surigao del Sur's <span className="text-[#EC0001] underline decoration-[#EC0001] underline-offset-4">Geography</span> 🌍
-                </h2>
-                <p className="mt-4 text-justify text-lg sm:px-0 md:px-0 lg:px-0">
-                    Surigao del Sur is naturally advantaged. It is located at the northeastern coast of Mindanao facing the Pacific Ocean. It is
-                    approximately 300 kilometers in length and 50 kilometers at its widest stretch. It is bounded on the Northwest by the Province of
-                    Surigao del Norte; on the Southeast by Davao Oriental; on the East by the Pacific Ocean; and on the West and Southwest by the
-                    provinces of Agusan del Norte and Agusan del Sur. The Diwata Mountain Range lines the northwestern boundaries of the province.
-                    Surigao del Sur is a province of the infant CARAGA REGION.
-                </p>
-                <p className="mt-4 text-justify text-lg italic sm:px-0 md:px-0 lg:px-0">From - Provincial Tourism</p>
-            </div>
-
-            <div className="bg-gray-100">
-                <ThreeWaysCarouselContainer />
-            </div>
-
-            <div className="bg-white px-10 py-12 pb-8 text-justify sm:px-10 md:px-24 xl:px-[13.2rem]">
-                <h2 className="mb-4 text-3xl font-bold text-[#EC0001]">Ready to Explore?</h2>
-                <p className="mb-8 text-lg">
+            <div className="bg-white px-10 py-4 pb-8 text-justify sm:px-10 md:px-24 xl:px-[13.2rem]">
+                <h2 className="mb-2 text-3xl font-bold">Ready to Explore?</h2>
+                <img src="/assets/images/collage.png" alt="Destinations Collage" className="mb-4" />
+                <p className="mb-4 text-lg">
                     Surigao del Sur invites you to experience its breathtaking natural wonders, from pristine beaches and majestic waterfalls to lush
                     forests teeming with life. Discover the province’s growing industrial tourism, where local industries and crafts offer unique
                     insights into the region’s progress and culture. Enjoy a variety of sports and recreational facilities, perfect for adventure
@@ -193,18 +254,15 @@ export default function Welcome() {
                     journey truly unforgettable.
                 </p>
                 <Button
-                    className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-6 py-3 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
+                    className="w-[31.5%] rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
                     style={{ borderRadius: '0.8rem' }}
+                    asChild
                 >
-                    <Link href="/destinations">See Destinations</Link>
+                    <Link href="/destinations">Explore</Link>
                 </Button>
             </div>
 
-            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
-                <div className="justify-center md:flex md:w-1/2">
-                    <img src="/assets/images/SurigaodelSur.png" alt="Surigao del Sur" className="h-auto max-w-full sm:max-w-[80%] md:max-w-[80%]" />
-                </div>
-
+            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-10 py-10 md:px-48 md:flex-row">
                 <div className="text-center md:mt-0 md:ml-8 md:w-3/4 md:text-left">
                     <h2 className="mb-4 text-3xl font-bold">Surigao del Sur Maps</h2>
                     <p className="mb-10 text-lg">
@@ -212,11 +270,15 @@ export default function Welcome() {
                         nearest must-visit tourist spots from any location in easy steps.
                     </p>
                     <Button
-                        className="rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white transition-colors hover:bg-gray-100 hover:text-[#EC0001]"
+                        className="w-[50%] rounded-lg border-2 border-[#EC0001] bg-[#EC0001] px-4 py-2 font-bold text-white hover:bg-white hover:text-[#EC0001]"
                         style={{ borderRadius: '0.8rem' }}
+                        asChild
                     >
-                        <Link href="/maps">Check it out</Link>
+                        <Link href="/maps">Visit</Link>
                     </Button>
+                </div>
+                <div className="justify-center md:flex md:w-1/2">
+                    <img src="/assets/images/SurigaodelSur.png" alt="Surigao del Sur" className="h-auto max-w-full sm:max-w-[80%] md:max-w-[80%]" />
                 </div>
             </div>
 
@@ -291,7 +353,7 @@ export default function Welcome() {
                 <ComparativeChart />
             </div>
 
-            <div className="bg-gray-100 p-24">
+            <div className="bg-gray-100 py-24 px-10 md:px-24">
                 <h1 className="mb-10 text-3xl">
                     Surigao del Sur Tourist FAQs <span className="font-bold">(Frequently Asked Questions)</span>
                 </h1>
@@ -306,7 +368,7 @@ export default function Welcome() {
                 <ResearchersAndDeveloper />
             </div>
 
-            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-24 py-10 md:flex-row">
+            <div className="flex h-auto flex-col items-center justify-center bg-gray-100 px-10 md:px-24 py-10 md:flex-row">
                 <div className="justify-center md:flex md:w-1/2">
                     <img src="/assets/images/online-survey-icon.svg" className="size-70 text-red-900" />
                 </div>

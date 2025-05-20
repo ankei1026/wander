@@ -246,9 +246,7 @@ const Index = ({ destinations = [] }: Props) => {
                         <div className="p-4 text-sm">
                             <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
                             <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
-                            <button className="mt-2 flex items-center gap-2 text-red-600 hover:underline">
-                                <FaHeart /> Add to Wishlist
-                            </button>
+                            <p className='mt-2'>Image Source: <span className='text-gray-400'><a href={sidePanelData.image_source}>Click Here</a></span></p>
                             <div className="mt-2 flex items-center">
                                 <FaStar className="mr-1 text-yellow-400" />
                                 <span>Online Reviews: <span className='text-gray-400'>{sidePanelData.reviews}</span></span>

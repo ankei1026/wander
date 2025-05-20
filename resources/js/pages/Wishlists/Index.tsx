@@ -37,12 +37,6 @@ export default function Wishlist({ wishlists, message }) {
                                     <div className="p-4">
                                         <h3 className={`font-semibold ${wishlist.destination_name.length > 23 ? 'text-sm' : 'text-lg'}`}>{wishlist.destination_name}</h3>
                                         <p className="text-sm text-gray-500">{wishlist.municipality}</p>
-                                        <div className="mt-2 flex items-center text-sm">
-                                            <FaStar className="mr-1 text-yellow-400" />
-                                            <span className="text-gray-500">
-                                                Online Reviews: <span className="text-gray-400">{wishlist.reviews}</span>
-                                            </span>
-                                        </div>
                                         <form onSubmit={(e) => submit(e, wishlist.id)}>
                                             <button
                                                 className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline"

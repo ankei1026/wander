@@ -63,12 +63,12 @@ class WishlistController extends Controller
             ->exists();
 
         if ($exists) {
-            return redirect()->route('wishlists.index')->with('success', 'Already in your wishlist.');
+            return \Inertia\Inertia::location(route('wishlists.index'));
         }
 
         $wishlist = Wishlist::create($fields);
 
-        return redirect()->route('wishlists.index')->with('success', 'Added to wishlist!');
+        return \Inertia\Inertia::location(route('wishlists.index'));
     }
 
     /**
