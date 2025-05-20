@@ -229,7 +229,8 @@ const Index = ({ destinations = [] }: Props) => {
                 {/* Side Panel for Destination Info */}
                 {sidePanelData && (
                     <div
-                        className={`fixed top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
+                        className={`fixed top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel overflow-y-auto`}
+                        style={{ WebkitOverflowScrolling: 'touch' }}
                     >
                         <button
                             className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
