@@ -254,7 +254,7 @@ const Index = ({ destinations = [] }: Props) => {
                             </div>
                             <p className="mt-4">{sidePanelData.description}</p>
                             {/* Comment Section */}
-                            <div className="mt-4">
+                            <div className="mt-4 h-auto">
                                 <Commentsection
                                     destinationName={sidePanelData.name}
                                     currentUserId={usePage().props.auth?.user?.id}
