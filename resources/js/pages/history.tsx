@@ -1,6 +1,6 @@
-import { Head } from '@inertiajs/react';
-import Navbar from '@/components/own-navbar';
 import LandingFooter from '@/components/own-footer';
+import Navbar from '@/components/own-navbar';
+import { Head } from '@inertiajs/react';
 
 const History = () => {
     return (
@@ -47,9 +47,15 @@ const History = () => {
                         </p>
 
                         <p className="text-right text-gray-500 italic">From - Provincial Tourism</p>
-                        <p>Image Source: <span><a href="https://www.facebook.com/watch/?v=1882161851840077">https://www.facebook.com/watch/?v=1882161851840077</a></span>  </p>
                     </div>
+
                 </div>
+                <p className='text-left'>
+                        Image Source:{' '}
+                        <span>
+                            <a href="https://www.facebook.com/watch/?v=1882161851840077">https://www.facebook.com/watch/?v=1882161851840077</a>
+                        </span>{' '}
+                    </p>
             </div>
 
             <LandingFooter />
