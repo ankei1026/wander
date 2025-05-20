@@ -44,6 +44,12 @@ export default function SurigaoDelNorte() {
                                 </span>
                                 <img src="/assets/images/Bus.jpg" alt="Public bus" className="h-60 w-full max-w-xs rounded shadow" />
                             </div>
+                            <div className="flex flex-1 flex-col items-center">
+                                <span className="mb-2 font-medium text-gray-700">
+                                    <span className="font-bold">UV Express Van</span>
+                                </span>
+                                <img src="/assets/images/UV Express.jpeg" alt="UV Express.jpeg" className="h-60 w-full max-w-xs rounded shadow" />
+                            </div>
                         </div>
                     </div>
                 </section>
