@@ -53,7 +53,7 @@ export default function Geography() {
                                 <span className="font-bold">Bachelor Express</span>
                             </span>
                             <img
-                                src="/assets/images/bus.jpg"
+                                src="/assets/images/Bus.jpg"
                                 alt="Public bus"
                                 className="w-full max-w-xs h-60 rounded shadow"
                             />

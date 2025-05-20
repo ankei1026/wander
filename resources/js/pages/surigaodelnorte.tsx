@@ -42,7 +42,7 @@ export default function SurigaoDelNorte() {
                                 <span className="mb-2 font-medium text-gray-700">
                                     <span className="font-bold">Bachelor Express</span>
                                 </span>
-                                <img src="/assets/images/bus.jpg" alt="Public bus" className="h-60 w-full max-w-xs rounded shadow" />
+                                <img src="/assets/images/Bus.jpg" alt="Public bus" className="h-60 w-full max-w-xs rounded shadow" />
                             </div>
                         </div>
                     </div>
