@@ -25,7 +25,7 @@ export default function Geography() {
                     Surigao del Sur is a province of the infant CARAGA REGION.
                 </p>
                 <p className="text-right text-gray-500 italic">From - Provincial Tourism</p>
-                <p>Image Source: <span><a href="https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/">https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/</a></span></p>
+                {/* <p>Image Source: <span><a href="https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/">https://newsfeed.ph/news/surigao-del-sur-hit-by-magnitude-4-4-aftershock-phivolcs-reports/</a></span></p> */}
             </div>
             <LandingFooter />
         </>

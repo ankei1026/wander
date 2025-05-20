@@ -48,14 +48,13 @@ const History = () => {
 
                         <p className="text-right text-gray-500 italic">From - Provincial Tourism</p>
                     </div>
-
                 </div>
-                <p className='text-left'>
-                        Image Source:{' '}
-                        <span>
-                            <a href="https://www.facebook.com/watch/?v=1882161851840077">https://www.facebook.com/watch/?v=1882161851840077</a>
-                        </span>{' '}
-                    </p>
+                {/* <p className="text-left">
+                    Image Source:{' '}
+                    <span>
+                        <a href="https://www.facebook.com/watch/?v=1882161851840077">https://www.facebook.com/watch/?v=1882161851840077</a>
+                    </span>{' '}
+                </p> */}
             </div>
 
             <LandingFooter />
