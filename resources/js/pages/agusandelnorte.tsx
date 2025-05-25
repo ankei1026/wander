@@ -18,8 +18,8 @@ export default function AgusanDelNorte() {
                     className="h-[50vh] w-full max-w-5xl object-cover rounded-lg shadow"
                 />
                 <h3 className="mt-6 text-2xl font-bold text-gray-800">Butuan City Entry Point</h3>
-                <section className="mt-6 w-full max-w-3xl rounded-lg bg-white px-6 py-8">
-                    <div className="mb-6">
+                <section className="w-full max-w-3xl rounded-lg bg-white px-6 py-8">
+                    <div className="text-left mb-4">
                         <h3 className="flex items-center text-xl font-semibold text-gray-800">
                             <span className="mr-2">🚌</span> By Bus (Most Common & Affordable)
                         </h3>

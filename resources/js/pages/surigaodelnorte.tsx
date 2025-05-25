@@ -13,7 +13,7 @@ export default function SurigaoDelNorte() {
             <Navbar />
             <main className="mt-20 flex flex-col items-center">
                 <img src="/assets/images/Surigao.jpg" alt="Surigao City" className="h-[50vh] w-full max-w-5xl rounded-lg object-cover shadow" />
-                <h3 className="mt-6 text-2xl font-bold text-gray-800">Surigao del Norte Entry Point</h3>
+                <h3 className="text-2xl font-bold text-gray-800">Surigao del Norte Entry Point</h3>
                 <section className="mt-6 w-full max-w-3xl rounded-lg bg-white px-6 py-8">
                     <div className="text-left">
                         <h3 className="mb-2 text-xl font-semibold text-gray-800">
