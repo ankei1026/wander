@@ -22,8 +22,12 @@ export default function Wishlist({ wishlists, message }) {
             <Navbar />
             <div className="mx-auto mt-[80px] max-w-7xl px-4 py-8">
                 <h1 className="mb-6 text-center text-2xl font-bold">My Wishlist</h1>
-                {/* Show sign-in message if the user is not authenticated */}
-                {message ? (
+                {/* Show login prompt if not authenticated */}
+                {!auth.user ? (
+                    <div className="text-center">
+                        <p className="mb-4 text-lg text-black">Login to Add your Wishlist</p>
+                    </div>
+                ) : message ? (
                     <p className="text-center text-lg text-red-500">{message}</p>
                 ) : (
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

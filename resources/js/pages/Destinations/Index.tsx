@@ -1,5 +1,5 @@
 import LandingNavbar from '@/components/own-navbar';
-import { Head } from '@inertiajs/react';
+import { Head, usePage, Link } from '@inertiajs/react';
 import { Inertia } from '@inertiajs/inertia';
 import { useState } from 'react';
 import { FaHeart } from 'react-icons/fa';
@@ -14,6 +14,7 @@ interface Destination {
 }
 
 export default function Index({ destinations, mostWishlisted = [] }: { destinations: Destination[]; mostWishlisted?: Destination[] }) {
+    const { auth } = usePage().props;
     const groupedDestinations = destinations.reduce(
         (groups, destination) => {
             const type = destination.types_of_attraction;
@@ -58,7 +59,7 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
             <LandingNavbar />
 
             <div className="mx-auto mt-[80px] max-w-7xl px-4 py-8">
-                <h1 className="mb-6 text-center text-2xl font-bold">Top Recommended Destinations</h1>
+                <h1 className="mb-6 text-center text-2xl font-bold">Recommended Destinations</h1>
 
                 {/* Most Wishlisted Section */}
                 {mostWishlisted.length > 0 && (
@@ -76,14 +77,24 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                             {destination.name}
                                         </h3>
                                         <p className="text-sm text-gray-500">{destination.municipality}</p>
-                                        <button
-                                            className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
-                                            onClick={() => handleAddToWishlist(destination)}
-                                            disabled={processing || addedIds.includes(destination.id)}
-                                        >
-                                            <FaHeart />
-                                            {addedIds.includes(destination.id) ? 'Added!' : 'Add to Wishlist'}
-                                        </button>
+                                        {auth?.user ? (
+                                            <button
+                                                className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
+                                                onClick={() => handleAddToWishlist(destination)}
+                                                disabled={processing || addedIds.includes(destination.id)}
+                                            >
+                                                <FaHeart />
+                                                {addedIds.includes(destination.id) ? 'Added!' : 'Add to Wishlist'}
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                href="/login"
+                                                className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline"
+                                            >
+                                                <FaHeart />
+                                                Login to Add to Wishlist
+                                            </Link>
+                                        )}
                                     </div>
                                 </div>
                             ))}
@@ -107,14 +118,24 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                             {destination.name}
                                         </h3>
                                         <p className="text-sm text-gray-500">{destination.municipality}</p>
-                                        <button
-                                            className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
-                                            onClick={() => handleAddToWishlist(destination)}
-                                            disabled={processing || addedIds.includes(destination.id)}
-                                        >
-                                            <FaHeart />
-                                            {addedIds.includes(destination.id) ? 'Added!' : 'Add to Wishlist'}
-                                        </button>
+                                        {auth?.user ? (
+                                            <button
+                                                className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline disabled:opacity-50"
+                                                onClick={() => handleAddToWishlist(destination)}
+                                                disabled={processing || addedIds.includes(destination.id)}
+                                            >
+                                                <FaHeart />
+                                                {addedIds.includes(destination.id) ? 'Added!' : 'Add to Wishlist'}
+                                            </button>
+                                        ) : (
+                                            <Link
+                                                href="/login"
+                                                className="mt-2 flex items-center gap-2 text-sm text-red-600 hover:underline"
+                                            >
+                                                <FaHeart />
+                                                Login to Add to Wishlist
+                                            </Link>
+                                        )}
                                     </div>
                                 </div>
                             ))}

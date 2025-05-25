@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 
-Route::middleware([
-    'auth',
-    ValidateSessionWithWorkOS::class,
-])->group(function () {
+// Route::middleware([
+//     'auth',
+//     ValidateSessionWithWorkOS::class,
+// ])->group(function () {
     Route::get('/', function () {
         return Inertia::render('welcome');
     })->name('authenticated');
@@ -53,7 +53,7 @@ Route::middleware([
 
     Route::get('/comments/{destination_name}', [CommentController::class, 'index']);
     Route::get('/comments/fetch/{destinationName}', [CommentController::class, 'fetchComments']);
-});
+// });
 
 
 require __DIR__ . '/settings.php';

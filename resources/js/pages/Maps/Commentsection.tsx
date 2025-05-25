@@ -75,9 +75,9 @@ const Commentsection: React.FC<Props> = ({ destinationName, currentUserId }) => 
   };
 
   return (
-    <div className="bg-white rounded-lg shadow p-4 mt-4 max-w-xl mx-auto">
+    <div className="bg-white rounded-lg mt-4 max-w-xl mx-auto">
       <h3 className="text-lg font-semibold mb-2">Comments</h3>
-      {currentUserId && (
+      {currentUserId ? (
         <form onSubmit={handleSubmit} className="mb-4 flex flex-col gap-2">
           <textarea
             className="border rounded p-2 focus:outline-none focus:ring"
@@ -91,6 +91,23 @@ const Commentsection: React.FC<Props> = ({ destinationName, currentUserId }) => 
             type="submit"
             className="self-end bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 disabled:opacity-50"
             disabled={loading || !content.trim()}
+          >
+            Post
+          </button>
+        </form>
+      ) : (
+        <form className="mb-4 flex flex-col gap-2">
+          <textarea
+            className="border rounded p-2 focus:outline-none focus:ring bg-gray-100 text-gray-500"
+            rows={2}
+            value={''}
+            placeholder="Login to add your Comment"
+            disabled
+          />
+          <button
+            type="button"
+            className="self-end bg-blue-600 text-white px-4 py-1 rounded opacity-50 cursor-not-allowed"
+            disabled
           >
             Post
           </button>
