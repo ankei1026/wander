@@ -75,7 +75,7 @@ const Commentsection: React.FC<Props> = ({ destinationName, currentUserId }) => 
   };
 
   return (
-    <div className="bg-white rounded-lg mt-4 max-w-xl mx-auto">
+    <div className="bg-white rounded-lg mt-4 w-full mx-auto">
       <h3 className="text-lg font-semibold mb-2">Comments</h3>
       {currentUserId ? (
         <form onSubmit={handleSubmit} className="mb-4 flex flex-col gap-2">

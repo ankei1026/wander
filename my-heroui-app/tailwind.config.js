@@ -60,6 +60,6 @@ export default {
   		}
   	}
   },
-  darkMode: ["class", "class"],
+  darkMode: 'false',
   plugins: [heroui(), require("tailwindcss-animate")],
 }

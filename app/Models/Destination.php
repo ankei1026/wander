@@ -12,6 +12,7 @@ class Destination extends Model
         'municipality',
         'image',
         'image_source',
+        'description',
         'latitude',
         'longitude',
         'reviews',

@@ -12,48 +12,52 @@ use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 //     'auth',
 //     ValidateSessionWithWorkOS::class,
 // ])->group(function () {
-    Route::get('/', function () {
-        return Inertia::render('welcome');
-    })->name('authenticated');
+Route::get('/', function () {
+    return Inertia::render('welcome');
+})->name('authenticated');
 
-    Route::get('/wander/dashboard', function () {
-        return Inertia::render('dashboard');
-    });
+Route::get('/wander/dashboard', function () {
+    return Inertia::render('dashboard');
+});
 
-    Route::get('/history', function () {
-        return Inertia::render('history');
-    });
+Route::get('/history', function () {
+    return Inertia::render('history');
+});
 
-    Route::get('/geography', function () {
-        return Inertia::render('geography');
-    });
+Route::get('/geography', function () {
+    return Inertia::render('geography');
+});
 
-    Route::get('/entry/davaocity', function () {
-        return Inertia::render('davaocity');
-    });
+Route::get('/entry/davaocity', function () {
+    return Inertia::render('davaocity');
+});
 
-    Route::get('/entry/agusandelnorte', function () {
-        return Inertia::render('agusandelnorte');
-    });
+Route::get('/entry/agusandelnorte', function () {
+    return Inertia::render('agusandelnorte');
+});
 
-    Route::get('/entry/surigaodelnorte', function () {
-        return Inertia::render('surigaodelnorte');
-    });
+Route::get('/entry/surigaodelnorte', function () {
+    return Inertia::render('surigaodelnorte');
+});
 
-    Route::get('/destinations',[DestinationController::class, 'destinationIndex']);
+Route::get('/destinations', [DestinationController::class, 'destinationIndex']);
 
-    Route::get('survey', function () {
-        return Inertia::render('Survey/Survey');
-    });
+Route::get('survey', function () {
+    return Inertia::render('Survey/Survey');
+});
 
-    Route::resource('wishlists', WishlistController::class);
-    Route::resource('comments', CommentController::class)->except('index');
+Route::resource('wishlists', WishlistController::class);
+Route::resource('comments', CommentController::class)->except('index');
 
-    Route::get('/maps', [DestinationController::class, 'mapsIndex']);
+Route::get('/maps', [DestinationController::class, 'mapsIndex']);
 
-    Route::get('/comments/{destination_name}', [CommentController::class, 'index']);
-    Route::get('/comments/fetch/{destinationName}', [CommentController::class, 'fetchComments']);
+Route::get('/comments/{destination_name}', [CommentController::class, 'index']);
+Route::get('/comments/fetch/{destinationName}', [CommentController::class, 'fetchComments']);
 // });
+
+Route::get('/login/admin', function () {
+    return redirect('/auth/login');
+});
 
 
 require __DIR__ . '/settings.php';

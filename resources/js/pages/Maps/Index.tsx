@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Head, usePage } from '@inertiajs/react';
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
-import { FaBars, FaHeart, FaStar, FaTimes } from 'react-icons/fa';
-import Commentsection from './Commentsection';
 import LeafletMap from '@/components/LeafletMap';
 import { municipalityData } from '@/components/MunicipalityData';
 import LandingNavbar from '@/components/own-navbar';
+import { Head, usePage } from '@inertiajs/react';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+import { useEffect, useState } from 'react';
+import { FaBars, FaStar, FaTimes } from 'react-icons/fa';
+import Commentsection from './Commentsection';
 
 type Destination = {
     id: number;
@@ -53,8 +53,8 @@ const Index = ({ destinations = [] }: Props) => {
     useEffect(() => {
         const toParam = getQueryParam('to');
         if (toParam && destinationSpots.includes(toParam)) {
-            setTo((prev) => prev !== toParam ? toParam : prev);
-            setSearchTerm((prev) => prev !== toParam ? toParam : prev);
+            setTo((prev) => (prev !== toParam ? toParam : prev));
+            setSearchTerm((prev) => (prev !== toParam ? toParam : prev));
         }
     }, [typeof window !== 'undefined' ? window.location.search : '']);
 
@@ -68,7 +68,7 @@ const Index = ({ destinations = [] }: Props) => {
         return R * c;
     };
 
-    // Get K nearest destinations to "To"
+    // Get K nearest neighbors to destination
     const getKNearestDestinations = (target: Destination, k: number): Destination[] => {
         return destinations
             .filter((d) => d.name !== target.name)
@@ -114,8 +114,6 @@ const Index = ({ destinations = [] }: Props) => {
         }
     };
 
-
-
     // Open side panel for a destination (e.g., from a 'Click More' button)
     const handleOpenSidePanel = (destination: Destination) => {
         setSidePanelData(destination);
@@ -137,7 +135,7 @@ const Index = ({ destinations = [] }: Props) => {
         <>
             <Head title="Maps" />
             <LandingNavbar />
-            <div className='mt-20'>
+            <div className="mt-20">
                 {/* Sidebar for filters and input */}
                 <aside
                     className={`fixed top-0 left-0 z-40 h-full w-[300px] transform bg-white p-4 shadow-lg transition-transform duration-300 ${isSidebarVisible ? 'translate-x-0' : '-translate-x-full'}`}
@@ -178,21 +176,20 @@ const Index = ({ destinations = [] }: Props) => {
                             renderInput={(params) => <TextField {...params} label="To" variant="outlined" />}
                             className="mb-3"
                         />
-
                     </div>
 
                     {to && (
                         <div className="mt-5 text-left">
                             <h3 className="text-sm font-semibold">Nearest Destinations</h3>
-                            <span className='text-gray-400 text-sm'>Click the Spots to Display</span>
-                            <ul className="list-inside list-disc space-y-1 text-sm mt-2">
+                            <span className="text-sm text-gray-400">Click the Spots to Display</span>
+                            <ul className="mt-2 list-inside list-disc space-y-1 text-sm">
                                 {getKNearestDestinations(destinations.find((d) => d.name === to)!, 5).map((dest, i) => {
                                     // Find the index of the destination in the main destinations array
                                     const destIndex = destinations.findIndex((d) => d.name === dest.name);
                                     return (
                                         <li key={i}>
                                             <button
-                                                className="text-blue-600 hover:underline focus:outline-none marker-btn"
+                                                className="marker-btn text-blue-600 hover:underline focus:outline-none"
                                                 onClick={() => {
                                                     if (activeMarker === destIndex) {
                                                         handleMarkerClick(dest, destIndex);
@@ -229,10 +226,10 @@ const Index = ({ destinations = [] }: Props) => {
                 {/* Side Panel for Destination Info */}
                 {sidePanelData && (
                     <div
-                        className={`fixed top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
+                        className={`fixed overflow-auto top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
                     >
                         <button
-                            className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
+                            className="fixed top-1/4 right-4 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
                             onClick={() => {
                                 setSidePanelData(null);
                                 // Do NOT clear activeMarker or searchTerm here
@@ -246,18 +243,22 @@ const Index = ({ destinations = [] }: Props) => {
                         <div className="p-4 text-sm">
                             <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
                             <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
-                            <p className='mt-2 text-gray-600'>Image Source: <span className='text-gray-500'><a href={sidePanelData.image_source}>Click Here</a></span></p>
+                            <p className="mt-2 text-gray-600">
+                                Image Source:{' '}
+                                <span className="text-gray-500">
+                                    <a href={sidePanelData.image_source}>Click Here</a>
+                                </span>
+                            </p>
                             <div className="mt-2 flex items-center">
                                 <FaStar className="mr-1 text-yellow-400" />
-                                <span className='text-gray-600'>Online Reviews: <span className='text-gray-500'>{sidePanelData.reviews}</span></span>
+                                <span className="text-gray-600">
+                                    Online Reviews: <span className="text-gray-500">{sidePanelData.reviews}</span>
+                                </span>
                             </div>
                             <p className="mt-4">{sidePanelData.description}</p>
                             {/* Comment Section */}
                             <div className="mt-4">
-                                <Commentsection
-                                    destinationName={sidePanelData.name}
-                                    currentUserId={usePage().props.auth?.user?.id}
-                                />
+                                <Commentsection destinationName={sidePanelData.name} currentUserId={usePage().props.auth?.user?.id} />
                             </div>
                         </div>
                     </div>
