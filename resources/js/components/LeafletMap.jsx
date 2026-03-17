@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, GeoJSON, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -168,7 +167,7 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
             </div>
 
             {/* Map */}
-            <div classwelc="flex-1">
+            <div className="flex-1">
                 <MapContainer
                     center={[8.6972, 126.3518]}
                     zoom={10}
@@ -187,7 +186,7 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
                         .filter((destination) => selectedTypes.includes(destination.types_of_attraction))
                         .map((destination, index) => (
                             <Marker
-                                key={index}
+                                key={destination.id || index}
                                 ref={(ref) => (markerRefs.current[index] = ref)}
                                 position={[destination.latitude, destination.longitude]}
                                 icon={activeMarker === index ? clickedIcon : customIcon}
@@ -207,12 +206,38 @@ const LeafletMap = ({ selectedTypes, from, to, destinations, onMarkerClick, acti
                             >
                                 <Popup>
                                     <div className="h-auto w-[200px] p-2">
-                                        {destination.image && (
+                                        {/* UPDATED: Use display_image with fallback */}
+                                        {destination.display_image ? (
                                             <img
-                                                src={destination.image}
+                                                src={destination.display_image}
                                                 alt={destination.name}
                                                 className="h-28 w-full object-cover rounded-md shadow-md mb-3"
+                                                onError={(e) => {
+                                                    console.log('Image failed to load:', destination.display_image);
+                                                    // Try fallback to image_source if available
+                                                    if (destination.image_source && e.target.src !== destination.image_source) {
+                                                        e.target.src = destination.image_source;
+                                                    } else {
+                                                        // Set placeholder
+                                                        e.target.src = '/images/placeholder.jpg';
+                                                        e.target.alt = 'Image not available';
+                                                    }
+                                                }}
                                             />
+                                        ) : destination.image_source ? (
+                                            <img
+                                                src={destination.image_source}
+                                                alt={destination.name}
+                                                className="h-28 w-full object-cover rounded-md shadow-md mb-3"
+                                                onError={(e) => {
+                                                    e.target.src = '/images/placeholder.jpg';
+                                                    e.target.alt = 'Image not available';
+                                                }}
+                                            />
+                                        ) : (
+                                            <div className="h-28 w-full bg-gray-200 rounded-md shadow-md mb-3 flex items-center justify-center">
+                                                <span className="text-gray-400 text-sm">No image</span>
+                                            </div>
                                         )}
                                         <div className="text-left leading-tight space-y-0">
                                             <h3 className="font-bold text-lg text-gray-800 mb-4 leading-none">

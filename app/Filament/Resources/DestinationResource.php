@@ -149,11 +149,17 @@ class DestinationResource extends Resource
                         }
                     }),
 
-                Forms\Components\FileUpload::make('image')
-                    ->label('Image')
+                                Forms\Components\FileUpload::make('image')
+                    ->label('Upload Image')
                     ->image()
                     ->directory('image')
-                    ->required(),
+                    ->imageResizeMode('cover')
+                    ->imageResizeTargetWidth(1200)
+                    ->imageResizeTargetHeight(800)
+                    ->imageCropAspectRatio('16:9')
+                    ->visibility('public') // This ensures files are publicly accessible
+                    ->storeFileNamesIn('original_image_name') // Store original filename
+                    ->required(), // Made required, but you might want to make it nullable if image_source can be used instead
             ]);
     }
 

@@ -15,6 +15,8 @@ type Destination = {
     municipality: string;
     description: string;
     image: string;
+    image_url: string;        // Add this
+    display_image: string;     // Add this
     image_source: string;
     latitude: number;
     longitude: number;
@@ -224,45 +226,68 @@ const Index = ({ destinations = [] }: Props) => {
                 </button>
 
                 {/* Side Panel for Destination Info */}
-                {sidePanelData && (
-                    <div
-                        className={`fixed overflow-auto top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
-                    >
-                        <button
-                            className="fixed top-1/4 right-4 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
-                            onClick={() => {
-                                setSidePanelData(null);
-                                // Do NOT clear activeMarker or searchTerm here
-                            }}
-                        >
-                            &times;
-                        </button>
-                        {sidePanelData.image && (
-                            <img src={sidePanelData.image} alt={sidePanelData.name} className="h-48 w-full rounded-b object-cover" />
-                        )}
-                        <div className="p-4 text-sm">
-                            <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
-                            <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
-                            <p className="mt-2 text-gray-600">
-                                Image Source:{' '}
-                                <span className="text-gray-500">
-                                    <a href={sidePanelData.image_source}>Click Here</a>
-                                </span>
-                            </p>
-                            <div className="mt-2 flex items-center">
-                                <FaStar className="mr-1 text-yellow-400" />
-                                <span className="text-gray-600">
-                                    Online Reviews: <span className="text-gray-500">{sidePanelData.reviews}</span>
-                                </span>
-                            </div>
-                            <p className="mt-4">{sidePanelData.description}</p>
-                            {/* Comment Section */}
-                            <div className="mt-4">
-                                <Commentsection destinationName={sidePanelData.name} currentUserId={usePage().props.auth?.user?.id} />
-                            </div>
-                        </div>
-                    </div>
-                )}
+               {/* Side Panel for Destination Info */}
+{sidePanelData && (
+    <div
+        className={`fixed overflow-auto top-0 left-0 z-40 mt-20 h-[calc(100vh-80px)] w-[380px] bg-white shadow-xl transition-transform duration-300 ease-in-out ${isSidePanelCollapsed ? '-translate-x-full' : 'translate-x-0'} side-panel`}
+    >
+        <button
+            className="fixed top-1/4 right-4 translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white p-2 shadow"
+            onClick={() => {
+                setSidePanelData(null);
+            }}
+        >
+            &times;
+        </button>
+        
+        {/* Updated image section with storage link support */}
+        {sidePanelData.display_image ? (
+            <img 
+                src={sidePanelData.display_image} 
+                alt={sidePanelData.name} 
+                className="h-48 w-full rounded-b object-cover"
+                onError={(e) => {
+                    // Fallback if image fails to load
+                    console.log('Image failed to load:', sidePanelData.display_image);
+                    e.currentTarget.src = '/images/placeholder.jpg'; // Make sure you have a placeholder
+                }}
+            />
+        ) : (
+            <div className="h-48 w-full rounded-b bg-gray-200 flex items-center justify-center">
+                <span className="text-gray-400">No image available</span>
+            </div>
+        )}
+        
+        <div className="p-4 text-sm">
+            <h2 className="text-xl font-bold">{sidePanelData.name}</h2>
+            <p className="text-gray-600">{sidePanelData.types_of_attraction}</p>
+            {sidePanelData.image_source && (
+                <p className="mt-2 text-gray-600">
+                    Image Source:{' '}
+                    <span className="text-gray-500">
+                        <a href={sidePanelData.image_source} target="_blank" rel="noopener noreferrer">
+                            Click Here
+                        </a>
+                    </span>
+                </p>
+            )}
+            <div className="mt-2 flex items-center">
+                <FaStar className="mr-1 text-yellow-400" />
+                <span className="text-gray-600">
+                    Online Reviews: <span className="text-gray-500">{sidePanelData.reviews}</span>
+                </span>
+            </div>
+            <p className="mt-4">{sidePanelData.description}</p>
+            {/* Comment Section */}
+            <div className="mt-4">
+                <Commentsection 
+                    destinationName={sidePanelData.name} 
+                    currentUserId={usePage().props.auth?.user?.id} 
+                />
+            </div>
+        </div>
+    </div>
+)}
 
                 {/* Main Map */}
                 <div className="relative z-10 w-full">

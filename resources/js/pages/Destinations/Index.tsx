@@ -1,7 +1,7 @@
 import LandingNavbar from '@/components/own-navbar';
 import { Head, usePage, Link } from '@inertiajs/react';
 import { Inertia } from '@inertiajs/inertia';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FaHeart } from 'react-icons/fa';
 
 interface Destination {
@@ -10,11 +10,27 @@ interface Destination {
     municipality: string;
     types_of_attraction: string;
     image: string;
+    image_url?: string;        // Add these optional fields
+    display_image?: string;     // Add these optional fields
+    image_source?: string;      // Add these optional fields
     reviews: number;
 }
 
 export default function Index({ destinations, mostWishlisted = [] }: { destinations: Destination[]; mostWishlisted?: Destination[] }) {
     const { auth } = usePage().props;
+    
+    // Debug: Check what image data we're receiving
+    useEffect(() => {
+        if (destinations.length > 0) {
+            console.log('First destination image data:', {
+                image: destinations[0].image,
+                image_url: destinations[0].image_url,
+                display_image: destinations[0].display_image,
+                image_source: destinations[0].image_source
+            });
+        }
+    }, [destinations]);
+
     const groupedDestinations = destinations.reduce(
         (groups, destination) => {
             const type = destination.types_of_attraction;
@@ -28,7 +44,6 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
     );
 
     const [processing, setProcessing] = useState(false);
-
     const [addedIds, setAddedIds] = useState<number[]>([]);
 
     const handleAddToWishlist = (destination: Destination) => {
@@ -39,7 +54,7 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                 destination_name: destination.name,
                 reviews: destination.reviews,
                 municipality: destination.municipality,
-                image: destination.image,
+                image: destination.image, // This will store the path, not the URL
             },
             {
                 onSuccess: () => {
@@ -51,6 +66,31 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                 },
             }
         );
+    };
+
+    // Helper function to get the best available image
+    const getImageSrc = (destination: Destination): string => {
+        // Priority: display_image -> image_url -> image -> image_source -> placeholder
+        if (destination.display_image) {
+            return destination.display_image;
+        }
+        if (destination.image_url) {
+            return destination.image_url;
+        }
+        if (destination.image) {
+            // If it's just a path, convert to storage URL
+            return `/storage/${destination.image}`;
+        }
+        if (destination.image_source) {
+            return destination.image_source;
+        }
+        return '/images/placeholder.jpg';
+    };
+
+    // Image error handler
+    const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+        console.log('Image failed to load:', e.currentTarget.src);
+        e.currentTarget.src = '/images/placeholder.jpg';
     };
 
     return (
@@ -71,7 +111,12 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                     key={destination.id}
                                     className="overflow-hidden rounded-2xl bg-white shadow transition duration-300 hover:shadow-lg"
                                 >
-                                    <img src={destination.image} alt={destination.name} className="h-48 w-full object-cover" />
+                                    <img 
+                                        src={getImageSrc(destination)} 
+                                        alt={destination.name} 
+                                        className="h-48 w-full object-cover"
+                                        onError={handleImageError}
+                                    />
                                     <div className="p-4">
                                         <h3 className={`font-semibold ${destination.name.length > 23 ? 'text-sm' : 'text-lg'}`}>
                                             {destination.name}
@@ -101,6 +146,7 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                         </div>
                     </div>
                 )}
+                
                 <h1 className="mb-6 text-center text-2xl font-bold">Destinations in Surigao del Sur</h1>
 
                 {Object.entries(groupedDestinations).map(([type, group]) => (
@@ -112,7 +158,12 @@ export default function Index({ destinations, mostWishlisted = [] }: { destinati
                                     key={destination.id}
                                     className="overflow-hidden rounded-2xl bg-white shadow transition duration-300 hover:shadow-lg"
                                 >
-                                    <img src={destination.image} alt={destination.name} className="h-48 w-full object-cover" />
+                                    <img 
+                                        src={getImageSrc(destination)} 
+                                        alt={destination.name} 
+                                        className="h-48 w-full object-cover"
+                                        onError={handleImageError}
+                                    />
                                     <div className="p-4">
                                         <h3 className={`font-semibold ${destination.name.length > 23 ? 'text-sm' : 'text-lg'}`}>
                                             {destination.name}
